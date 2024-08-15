@@ -17,6 +17,18 @@ link home manager config
 ln -s home.nix /home/$USER/.config/home-manager/
 ```
 
+## create username file
+
+```bash
+touch username.nix
+```
+
+fill it up
+
+```nix
+"user"
+```
+
 ## switch
 ```bash
 home-manager switch

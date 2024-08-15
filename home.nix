@@ -38,7 +38,13 @@ in
     #   echo "Hello, ${config.home.username}!"
     # '')
     # pkgs.zsh
+
+    # TOOLS
     pkgs.btop
+
+    # C/C++ DEV
+    pkgs.clang-tools
+    pkgs.lldb
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
@@ -79,6 +85,7 @@ in
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 
+  # IMPORTS
   imports = [ ./programs ];
 
 }
