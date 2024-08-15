@@ -5,6 +5,12 @@
     enable = true;
     settings = {
       theme = "dracula";
+      editor = {
+        bufferline = "multiple";
+        indent-guides = {
+          render = true;
+        };
+      };
     };
     languages.language = [
       {

@@ -44,6 +44,8 @@ in
     pkgs.aria2
     pkgs.fd
     pkgs.ripgrep
+    pkgs.hexyl
+    pkgs.ghidra
 
     # C/C++ DEV
     pkgs.clang-tools
