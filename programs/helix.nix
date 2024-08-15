@@ -11,6 +11,12 @@
           render = true;
         };
       };
+      keys = {
+        normal = {
+          # space.w = ":w";
+          space.q = ":wq";
+        };
+      };
     };
     languages.language = [
       {
@@ -19,14 +25,14 @@
         formatter.command = "${pkgs.nixfmt-rfc-style}/bin/nixfmt";
         indent = {
           tab-width = 4;
-          unit = "  ";
+          unit = "\t";
         };
       }
       {
         name = "c";
         indent = {
           tab-width = 4;
-          unit = "  ";
+          unit = "\t";
         };
       }
     ];

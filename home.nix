@@ -46,6 +46,8 @@ in
     pkgs.ripgrep
     pkgs.hexyl
     pkgs.ghidra
+    pkgs.tldr
+    pkgs.firefox
 
     # C/C++ DEV
     pkgs.clang-tools
@@ -117,6 +119,7 @@ in
   #
   home.sessionVariables = {
     EDITOR = "hx";
+    BROWSER = "firefox";
   };
 
   # Let Home Manager install and manage itself.
