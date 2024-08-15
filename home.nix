@@ -51,6 +51,35 @@ in
     pkgs.gcc
     pkgs.valgrind
     pkgs.norminette
+
+    # PYTHON DEV
+    pkgs.python3
+    pkgs.python311Packages.python-lsp-server
+
+    # JS DEV
+    pkgs.nodejs_20 # LTS
+    pkgs.nodePackages.typescript-language-server
+
+    # BASH DEV
+    pkgs.nodePackages.bash-language-server
+
+    # HTML/CSS/JSON DEV
+    pkgs.vscode-langservers-extracted
+
+    # DOCKER DEV
+    pkgs.docker-compose-language-service
+    pkgs.dockerfile-language-server-nodejs
+
+    # MARKDOWN DEV
+    pkgs.markdown-oxide
+
+    # NIX DEV
+    pkgs.nil
+
+    # RUST DEV
+    pkgs.rustc
+    pkgs.cargo
+    pkgs.rust-analyzer
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
@@ -93,5 +122,4 @@ in
 
   # IMPORTS
   imports = [ ./programs ];
-
 }
