@@ -41,10 +41,16 @@ in
 
     # TOOLS
     pkgs.btop
+    pkgs.aria2
+    pkgs.fd
+    pkgs.ripgrep
 
     # C/C++ DEV
     pkgs.clang-tools
     pkgs.lldb
+    pkgs.gcc
+    pkgs.valgrind
+    pkgs.norminette
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage

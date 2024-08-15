@@ -9,6 +9,7 @@
     shellAliases = {
       ll = "ls -l";
       update = "home-manager switch";
+      cca = "cc -Wall -Wextra -Werror";
     };
     history = {
       size = 10000;
