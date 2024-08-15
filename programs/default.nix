@@ -1,8 +1,9 @@
-{ config, pkgs, ... }
+{ config, pkgs, ... }:
 
 {
 	imports = [
 		./git.nix
 		./zsh.nix
+		./neovim.nix
 	];
 }

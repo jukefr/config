@@ -35,8 +35,6 @@
     #   echo "Hello, ${config.home.username}!"
     # '')
     # pkgs.zsh
-    pkgs.neovim
-    pkgs.lunarvim
 	pkgs.btop
   ];
 

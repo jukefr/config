@@ -16,3 +16,8 @@ link home manager config
 ```bash
 ln -s home.nix /home/$USER/.config/home-manager/
 ```
+
+## switch
+```bash
+home-manager switch
+```
