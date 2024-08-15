@@ -16,9 +16,9 @@
     };
 
     oh-my-zsh = {
-    	enable = true;
-    	# plugins = [ "git" "thefuck" ];
-    	theme = "robbyrussell";
+      enable = true;
+      # plugins = [ "git" "thefuck" ];
+      theme = "robbyrussell";
     };
   };
 }

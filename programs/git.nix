@@ -1,17 +1,17 @@
-{ config, pkgs, ...}:
+{ config, pkgs, ... }:
 
 {
   programs.git = {
     enable = true;
-    userName  = "kate";
+    userName = "kate";
     userEmail = "kate@juke.fr";
-	extraConfig = { 
-	  core = { 
-	    editor = "nvim"; 
-	  };
-	  pull = {
-	    rebase = false; 
-	  }; 
-	};
+    extraConfig = {
+      core = {
+        editor = "hx";
+      };
+      pull = {
+        rebase = false;
+      };
+    };
   };
 }

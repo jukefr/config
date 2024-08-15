@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 let
-	username = import ./username.nix;
+  username = import ./username.nix;
 in
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -38,7 +38,7 @@ in
     #   echo "Hello, ${config.home.username}!"
     # '')
     # pkgs.zsh
-	pkgs.btop
+    pkgs.btop
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
@@ -73,15 +73,12 @@ in
   #  /etc/profiles/per-user/kate/etc/profile.d/hm-session-vars.sh
   #
   home.sessionVariables = {
-    EDITOR = "nvim";
+    EDITOR = "hx";
   };
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 
-  imports = 
-    [
-	  ./programs
-	];
+  imports = [ ./programs ];
 
 }
