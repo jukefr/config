@@ -1,0 +1,18 @@
+# config
+
+## nix
+install nix
+
+https://nixos.org/download/
+
+## home-manager
+install home manager
+
+https://nix-community.github.io/home-manager/index.xhtml#ch-installation
+
+## link
+link home manager config
+
+```bash
+ln -s home.nix /home/$USER/.config/home-manager/
+```
