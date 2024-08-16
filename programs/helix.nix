@@ -10,6 +10,9 @@
         indent-guides = {
           render = true;
         };
+        soft-wrap = {
+          enable = true;
+        };
       };
       keys = {
         normal = {
@@ -21,7 +24,7 @@
     languages.language = [
       {
         name = "nix";
-        auto-format = true;
+        # auto-format = true;
         formatter.command = "${pkgs.nixfmt-rfc-style}/bin/nixfmt";
         indent = {
           tab-width = 4;

@@ -16,10 +16,21 @@
       # path = "${config.xdg.dataHome}/zsh/history";
     };
 
+    zplug = {
+      enable = false;
+      plugins = [
+        { name = "dracula/zsh"; tags = [ "as:theme" ]; }
+      ];
+    };
+
     oh-my-zsh = {
-      enable = true;
+      enable = false;
       # plugins = [ "git" "thefuck" ];
       theme = "robbyrussell";
     };
+
+    initExtra = ''
+      eval "$(oh-my-posh init zsh --config https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/dracula.omp.json)"
+    '';
   };
 }

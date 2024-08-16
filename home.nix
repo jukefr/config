@@ -39,16 +39,11 @@ in
     # '')
 
     # TOOLS
-    pkgs.btop
-    pkgs.aria2
-    pkgs.fd
-    pkgs.ripgrep
     pkgs.hexyl
     pkgs.ghidra
     pkgs.tldr
-    # pkgs.firefox
     pkgs.ncdu
-    pkgs.bat
+    pkgs.oh-my-posh
 
     # C/C++ DEV
     pkgs.clang-tools
