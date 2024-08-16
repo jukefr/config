@@ -10,10 +10,13 @@
       ll = "ls -l";
       update = "home-manager switch";
       cca = "cc -Wall -Wextra -Werror";
+      vim = "hx";
+      vi = "hx";
+      nvim = "hx";
+      lvim = "hx";
     };
     history = {
       size = 10000;
-      # path = "${config.xdg.dataHome}/zsh/history";
     };
 
     zplug = {
@@ -25,8 +28,6 @@
 
     oh-my-zsh = {
       enable = true;
-      # plugins = [ "git" "thefuck" ];
-      theme = "robbyrussell";
     };
 
     # initExtra = ''

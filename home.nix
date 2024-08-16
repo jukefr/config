@@ -43,12 +43,16 @@ in
     pkgs.ghidra
     pkgs.tldr
     pkgs.ncdu
-    # pkgs.oh-my-posh
     pkgs.pfetch-rs
+    pkgs.radare2
+
+    # DEPS
+    pkgs.openssl
 
     # C/C++ DEV
     pkgs.clang-tools
     pkgs.lldb
+    pkgs.lld
     pkgs.gcc
     pkgs.valgrind
     pkgs.norminette
@@ -81,6 +85,8 @@ in
     pkgs.rustc
     pkgs.cargo
     pkgs.rust-analyzer
+    pkgs.rustfmt
+    pkgs.clippy
 
     # JAVA DEV
     pkgs.jdt-language-server
