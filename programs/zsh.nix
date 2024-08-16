@@ -14,6 +14,7 @@
       vi = "hx";
       nvim = "hx";
       lvim = "hx";
+      cat = "bat";
     };
     history = {
       size = 10000;
