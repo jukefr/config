@@ -43,7 +43,8 @@ in
     pkgs.ghidra
     pkgs.tldr
     pkgs.ncdu
-    pkgs.oh-my-posh
+    # pkgs.oh-my-posh
+    pkgs.pfetch-rs
 
     # C/C++ DEV
     pkgs.clang-tools

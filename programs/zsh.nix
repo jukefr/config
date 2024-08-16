@@ -17,20 +17,20 @@
     };
 
     zplug = {
-      enable = false;
+      enable = true;
       plugins = [
         { name = "dracula/zsh"; tags = [ "as:theme" ]; }
       ];
     };
 
     oh-my-zsh = {
-      enable = false;
+      enable = true;
       # plugins = [ "git" "thefuck" ];
       theme = "robbyrussell";
     };
 
-    initExtra = ''
-      eval "$(oh-my-posh init zsh --config https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/dracula.omp.json)"
-    '';
+    # initExtra = ''
+    #   eval "$(oh-my-posh init zsh --config https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/dracula.omp.json)"
+    # '';
   };
 }
