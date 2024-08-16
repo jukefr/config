@@ -14,7 +14,7 @@ https://nix-community.github.io/home-manager/index.xhtml#ch-installation
 link home manager config
 
 ```bash
-ln -s home.nix /home/$USER/.config/home-manager/
+ln -s $PWD/home.nix /home/$USER/.config/home-manager/
 ```
 
 ## create username file
