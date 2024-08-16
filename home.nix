@@ -37,7 +37,6 @@ in
     # (pkgs.writeShellScriptBin "my-hello" ''
     #   echo "Hello, ${config.home.username}!"
     # '')
-    # pkgs.zsh
 
     # TOOLS
     pkgs.btop
@@ -47,7 +46,9 @@ in
     pkgs.hexyl
     pkgs.ghidra
     pkgs.tldr
-    pkgs.firefox
+    # pkgs.firefox
+    pkgs.ncdu
+    pkgs.bat
 
     # C/C++ DEV
     pkgs.clang-tools
@@ -84,6 +85,12 @@ in
     pkgs.rustc
     pkgs.cargo
     pkgs.rust-analyzer
+
+    # JAVA DEV
+    pkgs.jdt-language-server
+
+    # YAML DEV
+    pkgs.yaml-language-server
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
