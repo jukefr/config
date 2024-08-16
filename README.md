@@ -33,3 +33,6 @@ fill it up
 ```bash
 home-manager switch
 ```
+
+## cool site
+https://home-manager-options.extranix.com/
