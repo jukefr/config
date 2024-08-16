@@ -21,6 +21,7 @@
         normal = {
           # space.w = ":w";
           space.q = ":wq";
+          space.space = ":fmt";
         };
       };
     };

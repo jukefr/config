@@ -46,16 +46,14 @@ in
     pkgs.pfetch-rs
     pkgs.radare2
 
-    # DEPS
-    pkgs.openssl
-
     # C/C++ DEV
     pkgs.clang-tools
     pkgs.lldb
     pkgs.lld
-    pkgs.gcc
+    # pkgs.gcc
     pkgs.valgrind
     pkgs.norminette
+    pkgs.clang
 
     # PYTHON DEV
     pkgs.python3
@@ -93,6 +91,9 @@ in
 
     # YAML DEV
     pkgs.yaml-language-server
+
+    # TOML
+    pkgs.taplo
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
