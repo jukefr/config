@@ -65,7 +65,7 @@ in
     pkgs.clang-tools
     pkgs.lldb
     pkgs.lld
-    # pkgs.gcc
+    # pkgs.gcc # EVIL
     pkgs.valgrind
     pkgs.norminette
     pkgs.clang
