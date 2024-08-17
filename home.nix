@@ -49,13 +49,14 @@ in
     pkgs.radare2
 
     # GAMES
-    pkgs.lutris
+    # pkgs.lutris
     # pkgs.steam
 
     # GUI APPS
     pkgs.gnome.gnome-terminal
     pkgs.ghidra
     pkgs.firefox
+    pkgs.discord
 
     # GNOME EXTENSIONS
     pkgs.gnomeExtensions.pop-shell

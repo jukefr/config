@@ -8,7 +8,8 @@
     syntaxHighlighting.enable = true;
     shellAliases = {
       ll = "ls -l";
-      update = "home-manager switch";
+      update = "nix-channel --update && home-manager switch";
+      system-update = "sudo nix-channel --update && sudo nixos-rebuild switch";
       cca = "cc -Wall -Wextra -Werror";
       vim = "hx";
       vi = "hx";
