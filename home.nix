@@ -50,7 +50,7 @@ in
 
     # GAMES
     pkgs.lutris
-    pkgs.steam
+    # pkgs.steam
 
     # GUI APPS
     pkgs.gnome.gnome-terminal
