@@ -51,6 +51,8 @@ in
     # GAMES
     # pkgs.lutris
     # pkgs.steam
+    pkgs.mangohud
+    pkgs.gamemode
 
     # GUI APPS
     pkgs.gnome.gnome-terminal
@@ -61,6 +63,7 @@ in
     # GNOME EXTENSIONS
     pkgs.gnomeExtensions.pop-shell
     pkgs.gnomeExtensions.dash-to-panel
+    pkgs.gnomeExtensions.appindicator
 
     # C/C++ DEV
     pkgs.clang-tools
