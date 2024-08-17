@@ -18,6 +18,9 @@ in
   # release notes.
   home.stateVersion = "24.05"; # Please read the comment before changing.
 
+  # ALLOW UNFREE
+  nixpkgs.config.allowUnfree = true;
+
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = [
@@ -130,6 +133,7 @@ in
   home.sessionVariables = {
     EDITOR = "hx";
     BROWSER = "firefox";
+    XDG_DATA_DIRS = "$HOME/.nix-profile/share:$XDG_DATA_DIRS";
   };
 
   # Let Home Manager install and manage itself.
@@ -137,4 +141,16 @@ in
 
   # IMPORTS
   imports = [ ./programs ];
+
+  # targets.genericLinux.enable = true;
+  # home.activation = {
+  #   linkDesktopApplications = {
+  #     after = [
+  #       "writeBoundary"
+  #       "createXdgUserDirectories"
+  #     ];
+  #     before = [ ];
+  #     data = "/usr/bin/sudo /usr/bin/chmod -R 777 $HOME/.nix-profile/share/applications && /usr/bin/update-desktop-database $HOME/.nix-profile/share/applications";
+  #   };
+  # };
 }
