@@ -43,11 +43,23 @@ in
 
     # TOOLS
     pkgs.hexyl
-    pkgs.ghidra
     pkgs.tldr
     pkgs.ncdu
     pkgs.pfetch-rs
     pkgs.radare2
+
+    # GAMES
+    pkgs.lutris
+    pkgs.steam
+
+    # GUI APPS
+    pkgs.gnome.gnome-terminal
+    pkgs.ghidra
+    pkgs.firefox
+
+    # GNOME EXTENSIONS
+    pkgs.gnomeExtensions.pop-shell
+    pkgs.gnomeExtensions.dash-to-panel
 
     # C/C++ DEV
     pkgs.clang-tools
@@ -142,6 +154,7 @@ in
   # IMPORTS
   imports = [ ./programs ];
 
+  # UGLY FIX FOR DESKTOP ICONS
   # targets.genericLinux.enable = true;
   # home.activation = {
   #   linkDesktopApplications = {
@@ -150,7 +163,7 @@ in
   #       "createXdgUserDirectories"
   #     ];
   #     before = [ ];
-  #     data = "/usr/bin/sudo /usr/bin/chmod -R 777 $HOME/.nix-profile/share/applications && /usr/bin/update-desktop-database $HOME/.nix-profile/share/applications";
+  #     data = "/run/wrappers/bin/sudo /run/current-system/sw/bin/chmod -R 777 $HOME/.nix-profile/share/applications && update-desktop-database $HOME/.nix-profile/share/applications";
   #   };
   # };
 }
