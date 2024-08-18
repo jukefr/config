@@ -47,6 +47,7 @@ in
     pkgs.ncdu
     pkgs.pfetch-rs
     pkgs.radare2
+    pkgs.nvtopPackages.full
 
     # GAMES
     # pkgs.lutris
@@ -55,10 +56,12 @@ in
     pkgs.gamemode
 
     # GUI APPS
+    pkgs.gnome.gnome-tweaks
     pkgs.gnome.gnome-terminal
     pkgs.ghidra
     pkgs.firefox
     pkgs.discord
+    pkgs.protonvpn-gui
 
     # GNOME EXTENSIONS
     pkgs.gnomeExtensions.pop-shell
