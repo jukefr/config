@@ -17,9 +17,13 @@ let
   };
 in
 {
-  imports = [
-    (import "${home-manager-source}/nixos")
-  ] ++ lib.optionals (hostname == "nixos-home") [ ./gnome.nix ];
+  imports =
+    [ (import "${home-manager-source}/nixos") ]
+    ++ lib.optionals (hostname == "nixos-home") [
+      ./gnome.nix
+      ./steam.nix
+      ./sunshine.nix
+    ];
 
   # Home Manager Config
   home-manager.users."${username}" =
@@ -37,14 +41,6 @@ in
   # Allow Unfree
   nixpkgs.config.allowUnfree = true;
 
-  # Enable Steam
-  programs.steam = {
-    enable = true;
-    remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
-    dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
-    localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
-  };
-
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
   services.openssh.settings.PermitRootLogin = "no";
@@ -52,12 +48,4 @@ in
   users.users."${username}".openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEw2w2QRlsB+7vF473xIgR9Iu9Hfppomv8/vChi0km0/ contact@juke.fr"
   ];
-
-  # SunShine
-  services.sunshine = {
-    enable = true;
-    autoStart = true;
-    capSysAdmin = true;
-    openFirewall = true;
-  };
 }
