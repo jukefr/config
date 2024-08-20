@@ -1,38 +1,21 @@
 # config
+my nixos and home-manager config
 
-## nix
-install nix
-
-https://nixos.org/download/
-
-## home-manager
-install home manager
-
-https://nix-community.github.io/home-manager/index.xhtml#ch-installation
-
-## link
-link home manager config
-
-```bash
-ln -s $PWD/home.nix /home/$USER/.config/home-manager/
+## 1. common
+```shell
+touch username.nix # fill it up
+touch hostname.nix # fill it up
 ```
 
-## create username file
-
-```bash
-touch username.nix
+## 2.a. nixos + home-manager combo
+```shell
+sudo ln -s $PWD/nixos/custom.nix /etc/nixos/
+sudo nano /etc/nixos/configuration.nix # add import of custom.nix
+sudo nixos-rebuild switch
 ```
 
-fill it up
-
-```nix
-"user"
-```
-
-## switch
-```bash
+## 2.b. home-manager only
+```shell
+ln -s $PWD/home-manager/home.nix ~/.config/home-manager/
 home-manager switch
 ```
-
-## cool site
-https://home-manager-options.extranix.com/
