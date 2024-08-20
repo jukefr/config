@@ -23,6 +23,9 @@ in
       ./gnome.nix
       ./steam.nix
       ./sunshine.nix
+    ]
+    ++ lib.optionals (hostname == "nixos-oracle") [
+      ./headscale.nix
     ];
 
   # Home Manager Config
