@@ -121,6 +121,8 @@ in
       pkgs.firefox
       pkgs.discord
       pkgs.protonvpn-gui
+      pkgs.orca-slicer
+      pkgs.bambu-studio
 
       # GNOME EXTENSIONS
       pkgs.gnomeExtensions.pop-shell
