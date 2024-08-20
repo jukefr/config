@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -20,102 +25,105 @@
 
   # The home.packages option allows you to install Nix packages into your
   # environment.
-  home.packages = [
-    # # Adds the 'hello' command to your environment. It prints a friendly
-    # # "Hello, world!" when run.
-    # pkgs.hello
+  home.packages =
+    [
+      # # Adds the 'hello' command to your environment. It prints a friendly
+      # # "Hello, world!" when run.
+      # pkgs.hello
 
-    # # It is sometimes useful to fine-tune packages, for example, by applying
-    # # overrides. You can do that directly here, just don't forget the
-    # # parentheses. Maybe you want to install Nerd Fonts with a limited number of
-    # # fonts?
-    # (pkgs.nerdfonts.override { fonts = [ "FantasqueSansMono" ]; })
+      # # It is sometimes useful to fine-tune packages, for example, by applying
+      # # overrides. You can do that directly here, just don't forget the
+      # # parentheses. Maybe you want to install Nerd Fonts with a limited number of
+      # # fonts?
+      # (pkgs.nerdfonts.override { fonts = [ "FantasqueSansMono" ]; })
 
-    # # You can also create simple shell scripts directly inside your
-    # # configuration. For example, this adds a command 'my-hello' to your
-    # # environment:
-    # (pkgs.writeShellScriptBin "my-hello" ''
-    #   echo "Hello, ${config.home.username}!"
-    # '')
+      # # You can also create simple shell scripts directly inside your
+      # # configuration. For example, this adds a command 'my-hello' to your
+      # # environment:
+      # (pkgs.writeShellScriptBin "my-hello" ''
+      #   echo "Hello, ${config.home.username}!"
+      # '')
 
-    # TOOLS
-    pkgs.hexyl
-    pkgs.tldr
-    pkgs.ncdu
-    pkgs.pfetch-rs
-    pkgs.radare2
-    pkgs.nvtopPackages.full
-    pkgs.boinc
-    pkgs.tmux
+      # TOOLS
+      pkgs.hexyl
+      pkgs.tldr
+      pkgs.ncdu
+      pkgs.pfetch-rs
+      pkgs.radare2
+      pkgs.nvtopPackages.full
+      pkgs.boinc
+      pkgs.tmux
+      pkgs.trash-cli
 
-    # GAMES
-    # pkgs.lutris
-    # pkgs.steam
-    pkgs.mangohud
-    pkgs.gamemode
+      # C/C++ DEV
+      pkgs.clang-tools
+      pkgs.lldb
+      pkgs.lld
+      # pkgs.gcc # EVIL
+      pkgs.valgrind
+      pkgs.norminette
+      pkgs.clang
 
-    # GUI APPS
-    pkgs.gnome.gnome-tweaks
-    pkgs.gnome.gnome-terminal
-    pkgs.ghidra
-    pkgs.firefox
-    pkgs.discord
-    pkgs.protonvpn-gui
+      # PYTHON DEV
+      pkgs.python3
+      pkgs.python311Packages.python-lsp-server
 
-    # GNOME EXTENSIONS
-    pkgs.gnomeExtensions.pop-shell
-    pkgs.gnomeExtensions.dash-to-panel
-    pkgs.gnomeExtensions.appindicator
+      # JS DEV
+      pkgs.nodejs_20 # LTS
+      pkgs.nodePackages.typescript-language-server
 
-    # C/C++ DEV
-    pkgs.clang-tools
-    pkgs.lldb
-    pkgs.lld
-    # pkgs.gcc # EVIL
-    pkgs.valgrind
-    pkgs.norminette
-    pkgs.clang
+      # BASH DEV
+      pkgs.nodePackages.bash-language-server
 
-    # PYTHON DEV
-    pkgs.python3
-    pkgs.python311Packages.python-lsp-server
+      # HTML/CSS/JSON DEV
+      pkgs.vscode-langservers-extracted
 
-    # JS DEV
-    pkgs.nodejs_20 # LTS
-    pkgs.nodePackages.typescript-language-server
+      # DOCKER DEV
+      pkgs.docker-compose-language-service
+      pkgs.dockerfile-language-server-nodejs
 
-    # BASH DEV
-    pkgs.nodePackages.bash-language-server
+      # MARKDOWN DEV
+      pkgs.markdown-oxide
 
-    # HTML/CSS/JSON DEV
-    pkgs.vscode-langservers-extracted
+      # NIX DEV
+      pkgs.nil
 
-    # DOCKER DEV
-    pkgs.docker-compose-language-service
-    pkgs.dockerfile-language-server-nodejs
+      # RUST DEV
+      pkgs.rustc
+      pkgs.cargo
+      pkgs.rust-analyzer
+      pkgs.rustfmt
+      pkgs.clippy
 
-    # MARKDOWN DEV
-    pkgs.markdown-oxide
+      # JAVA DEV
+      pkgs.jdt-language-server
 
-    # NIX DEV
-    pkgs.nil
+      # YAML DEV
+      pkgs.yaml-language-server
 
-    # RUST DEV
-    pkgs.rustc
-    pkgs.cargo
-    pkgs.rust-analyzer
-    pkgs.rustfmt
-    pkgs.clippy
+      # TOML
+      pkgs.taplo
+    ]
+    ++ lib.optionals (builtins.getEnv "HOSTNAME" == "nixos-home") [
+      # GAMES
+      # pkgs.lutris
+      # pkgs.steam
+      pkgs.mangohud
+      pkgs.gamemode
 
-    # JAVA DEV
-    pkgs.jdt-language-server
+      # GUI APPS
+      pkgs.gnome.gnome-tweaks
+      pkgs.gnome.gnome-terminal
+      pkgs.ghidra
+      pkgs.firefox
+      pkgs.discord
+      pkgs.protonvpn-gui
 
-    # YAML DEV
-    pkgs.yaml-language-server
-
-    # TOML
-    pkgs.taplo
-  ];
+      # GNOME EXTENSIONS
+      pkgs.gnomeExtensions.pop-shell
+      pkgs.gnomeExtensions.dash-to-panel
+      pkgs.gnomeExtensions.appindicator
+    ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
