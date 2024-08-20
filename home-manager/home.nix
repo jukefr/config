@@ -53,7 +53,6 @@ in
       pkgs.ncdu
       pkgs.pfetch-rs
       pkgs.radare2
-      pkgs.nvtopPackages.full
       pkgs.boinc
       pkgs.tmux
       pkgs.trash-cli
@@ -108,6 +107,9 @@ in
       pkgs.taplo
     ]
     ++ lib.optionals (hostname == "nixos-home") [
+      # TOOLS
+      pkgs.nvtopPackages.full
+
       # GAMES
       # pkgs.lutris
       # pkgs.steam
