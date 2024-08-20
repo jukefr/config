@@ -11,5 +11,6 @@
     ./fd.nix
     ./ripgrep.nix
     ./fastfetch.nix
+    ./ssh.nix
   ];
 }
