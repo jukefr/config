@@ -5,7 +5,7 @@
   ...
 }:
 let
-  domain = "vps.juke.fr";
+  domain = "juke.fr";
 in
 {
   services = {
@@ -13,16 +13,22 @@ in
       enable = true;
       address = "0.0.0.0";
       port = 8080;
-      server_url = "https://${domain}";
-      dns = {
-        baseDomain = "juke.fr";
-      };
       settings = {
+        server_url = "https://headscale.${domain}";
+        dns_config = {
+          base_domain = domain;
+          magic_dns = true;
+          domains = [ "headscale.${domain}" ];
+          nameserver = [
+            "1.1.1.1"
+            "9.9.9.9"
+          ];
+        };
         logtail.enabled = false;
       };
     };
 
-    nginx.virtualHosts.${domain} = {
+    nginx.virtualHosts.headscale.${domain} = {
       forceSSL = true;
       enableACME = true;
       locations."/" = {
