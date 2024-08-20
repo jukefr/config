@@ -48,6 +48,8 @@ in
     pkgs.pfetch-rs
     pkgs.radare2
     pkgs.nvtopPackages.full
+    pkgs.boinc
+    pkgs.tmux
 
     # GAMES
     # pkgs.lutris
