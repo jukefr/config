@@ -2,7 +2,12 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 let
   hostname = import ../hostname.nix;
@@ -14,14 +19,14 @@ in
 {
   imports = [
     (import "${home-manager-source}/nixos")
-  ];
+  ] ++ lib.optionals (hostname == "nixos-home") [ ./gnome.nix ];
 
   # Home Manager Config
-  home-manager.users."${username}" = { pkgs, ... }: {
-    imports = [
-      ../home-manager/home.nix
-    ];
-  };  
+  home-manager.users."${username}" =
+    { pkgs, ... }:
+    {
+      imports = [ ../home-manager/home.nix ];
+    };
 
   # Hostname Config
   networking.hostName = lib.mkForce hostname;
@@ -31,7 +36,7 @@ in
 
   # Allow Unfree
   nixpkgs.config.allowUnfree = true;
-  
+
   # Enable Steam
   programs.steam = {
     enable = true;
