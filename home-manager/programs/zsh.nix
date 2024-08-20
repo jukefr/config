@@ -25,21 +25,23 @@
     zplug = {
       enable = true;
       plugins = [
-        {
-          name = "dracula/zsh";
-          tags = [ "as:theme" ];
-        }
+        # {
+        #   name = "dracula/zsh";
+        #   tags = [ "as:theme" ];
+        # }
       ];
     };
 
     oh-my-zsh = {
       enable = true;
+      theme = "robbyrussell";
     };
 
     # initExtra = ''
     #   eval "$(oh-my-posh init zsh --config https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/dracula.omp.json)"
     # '';
     initExtra = ''
+      PROMPT="%{$fg[white]%}%n@%{$fg[green]%}%m%{$reset_color%} ''${PROMPT}"
       pfetch
     '';
   };
