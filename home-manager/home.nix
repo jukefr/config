@@ -4,12 +4,15 @@
   lib,
   ...
 }:
-
+let
+  username = import ../username.nix;
+  hostname = import ../hostname.nix;
+in
 {
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
-  home.username = builtins.getEnv "USER";
-  home.homeDirectory = "/home/${builtins.getEnv "USER"}";
+  home.username = username;
+  home.homeDirectory = "/home/${username}";
 
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release
@@ -104,7 +107,7 @@
       # TOML
       pkgs.taplo
     ]
-    ++ lib.optionals (builtins.getEnv "HOSTNAME" == "nixos-home") [
+    ++ lib.optionals (hostname == "nixos-home") [
       # GAMES
       # pkgs.lutris
       # pkgs.steam
