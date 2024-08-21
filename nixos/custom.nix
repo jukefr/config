@@ -26,6 +26,7 @@ in
     ++ lib.optionals (hostname == "nixos-home") [
       # ./gnome.nix
       ./plasma.nix
+      # ./hyprland.nix
       ./steam.nix
       ./sunshine.nix
     ]
