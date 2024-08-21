@@ -29,12 +29,11 @@
       RemoteCommand zsh
 
       Host phone
-      User 
       Hostname localhost.net.juke.fr
       PasswordAuthentication no
       ForwardAgent yes
       RequestTTY yes
-      RemoteComamnd zsh
+      RemoteCommand zsh
     '';
   };
 }
