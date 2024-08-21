@@ -28,7 +28,10 @@ in
       ./steam.nix
       ./sunshine.nix
     ]
-    ++ lib.optionals (hostname == "nixos-oracle") [ ./headscale.nix ];
+    ++ lib.optionals (hostname == "nixos-oracle") [
+      ./headscale.nix
+      ./minecraft.nix
+    ];
 
   # Home Manager Config
   home-manager.users."${username}" =
