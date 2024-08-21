@@ -45,7 +45,7 @@ in
       };
     };
 
-    nginx.virtualHosts.${domain} = {
+    nginx.virtualHosts.tailscale.${domain} = {
       forceSSL = true;
       enableACME = true;
       locations = {
