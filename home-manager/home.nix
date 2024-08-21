@@ -129,6 +129,7 @@ in
       # pkgs.steam
       pkgs.mangohud
       pkgs.gamemode
+      pkgs.prismlauncher
 
       # GUI APPS
       pkgs.gnome.gnome-tweaks
