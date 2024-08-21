@@ -3,7 +3,8 @@
 {
   programs.ssh = {
     enable = true;
-    extraConfig = ''
+    extraConfig = 
+''
 Host oracle
   User user
   Hostname nixos-oracle.hs.juke.fr
@@ -25,6 +26,6 @@ Host home
   ForwardAgent yes
   RequestTTY yes
   RemoteCommand zsh
-    '';
+'';
   };
 }

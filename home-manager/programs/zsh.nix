@@ -17,6 +17,7 @@
       lvim = "hx";
       cat = "bat";
       rm = "trash";
+      tailscale-login = "sudo tailscale up --login-server https://headscale.juke.fr/";
     };
     history = {
       size = 10000;
