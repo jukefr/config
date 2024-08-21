@@ -47,7 +47,7 @@ in
 
     nginx = {
       enable = true;
-      virtualHosts.tailscale.${domain} = {
+      virtualHosts."tailscale.${domain}" = {
         forceSSL = true;
         enableACME = true;
         locations = {
