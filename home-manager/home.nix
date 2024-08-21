@@ -140,6 +140,7 @@ in
       pkgs.protonvpn-gui
       pkgs.orca-slicer
       pkgs.bambu-studio
+      pkgs.spotify
 
       # GNOME EXTENSIONS
       pkgs.gnomeExtensions.pop-shell
