@@ -45,16 +45,19 @@ in
       };
     };
 
-    nginx.virtualHosts.tailscale.${domain} = {
-      forceSSL = true;
-      enableACME = true;
-      locations = {
-        "/" = {
-          proxyPass = "http://localhost:${toString config.services.headscale.port}";
-          proxyWebsockets = true;
-        };
-        "/metrics" = {
-          proxyPass = "http://${config.services.headscale.settings.metrics_listen_addr}/metrics";
+    nginx = {
+      enable = true;
+      virtualHosts.tailscale.${domain} = {
+        forceSSL = true;
+        enableACME = true;
+        locations = {
+          "/" = {
+            proxyPass = "http://localhost:${toString config.services.headscale.port}";
+            proxyWebsockets = true;
+          };
+          "/metrics" = {
+            proxyPass = "http://${config.services.headscale.settings.metrics_listen_addr}/metrics";
+          };
         };
       };
     };
