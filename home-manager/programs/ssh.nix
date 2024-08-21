@@ -6,11 +6,25 @@
     extraConfig = ''
       Host oracle
         User user
-        Hostname vps.juke.fr
+        Hostname nixos-oracle.hs.juke.fr
         PasswordAuthentication no
         ForwardAgent yes
         RequestTTY yes
         RemoteCommand zsh
-            	'';
+      Host thinkpad
+        User user
+        Hostname nixos-thinkpad.hs.juke.fr
+        PasswordAuthentication no
+        ForwardAgent yes
+        RequestTTY yes
+        RemoteCommand zsh
+      Host home
+        User user
+        Hostname nixos-home.hs.juke.fr
+        PasswordAuthentication no
+        ForwardAgent yes
+        RequestTTY yes
+        RemoteCommand zsh
+    '';
   };
 }
