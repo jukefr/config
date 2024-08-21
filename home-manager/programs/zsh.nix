@@ -35,7 +35,7 @@
 
     oh-my-zsh = {
       enable = true;
-      theme = "afowler";
+      theme = "bureau";
     };
 
     # initExtra = ''
