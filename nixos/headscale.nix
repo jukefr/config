@@ -19,13 +19,13 @@ in
           override_local_dns = true;
           base_domain = domain;
           magic_dns = true;
-          domains = [ "ts.${domain}" ];
+          domains = [ "hs.${domain}" ];
           nameservers = [
             "1.1.1.1"
             "9.9.9.9"
           ];
         };
-        server_url = "https://tailscale.${domain}";
+        server_url = "https://headscale.${domain}";
         metrics_listen_addr = "127.0.0.1:8095";
         logtail = {
           enabled = false;
@@ -47,7 +47,7 @@ in
 
     nginx = {
       enable = true;
-      virtualHosts."tailscale.${domain}" = {
+      virtualHosts."headscale.${domain}" = {
         forceSSL = true;
         enableACME = true;
         locations = {

@@ -18,12 +18,15 @@ let
 in
 {
   imports =
-    [ (import "${home-manager-source}/nixos") ]
+    [
+      (import "${home-manager-source}/nixos")
+      ./acme.nix
+      ./tailscale.nix
+    ]
     ++ lib.optionals (hostname == "nixos-home") [
       ./gnome.nix
       ./steam.nix
       ./sunshine.nix
-      ./tailscale.nix
     ]
     ++ lib.optionals (hostname == "nixos-oracle") [ ./headscale.nix ];
 
