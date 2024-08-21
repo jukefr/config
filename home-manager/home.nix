@@ -69,6 +69,7 @@ in
       pkgs.gnused
       pkgs.gawk
       pkgs.coreutils
+      pkgs.ncurses
       
       # C/C++ DEV
       pkgs.clang-tools
