@@ -59,6 +59,7 @@ in
       pkgs.boinc
       pkgs.tmux
       pkgs.trash-cli
+      pkgs.perl
 
       # C/C++ DEV
       pkgs.clang-tools
