@@ -23,6 +23,7 @@ in
       ./gnome.nix
       ./steam.nix
       ./sunshine.nix
+      ./tailscale.nix
     ]
     ++ lib.optionals (hostname == "nixos-oracle") [
       ./headscale.nix
