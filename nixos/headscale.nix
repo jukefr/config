@@ -5,7 +5,7 @@
   ...
 }:
 let
-  domain = "headscale.juke.fr";
+  domain = "juke.fr";
   derpPort = 3478;
 in
 {
@@ -13,20 +13,20 @@ in
     headscale = {
       enable = true;
       address = "127.0.0.1";
-      port = 8080;
+      port = 8085;
       settings = {
         dns_config = {
           override_local_dns = true;
           base_domain = domain;
           magic_dns = true;
-          domains = [ domain ];
+          domains = [ "ts.${domain}" ];
           nameservers = [
             "1.1.1.1"
             "9.9.9.9"
           ];
         };
-        server_url = "https://${domain}";
-        # metrics_listen_addr = "127.0.0.1:8095";
+        server_url = "https://tailscale.${domain}";
+        metrics_listen_addr = "127.0.0.1:8095";
         logtail = {
           enabled = false;
         };
@@ -37,11 +37,11 @@ in
         #   "100.64.0.0/10"
         #   "fdef:6567:bd7a::/48"
         # ];
-        # derp.server = {
-        #   enable = true;
-        #   region_id = 999;
-        #   stun_listen_addr = "0.0.0.0:${toString derpPort}";
-        # };
+        derp.server = {
+          enable = true;
+          region_id = 999;
+          stun_listen_addr = "0.0.0.0:${toString derpPort}";
+        };
       };
     };
 
@@ -53,9 +53,9 @@ in
           proxyPass = "http://localhost:${toString config.services.headscale.port}";
           proxyWebsockets = true;
         };
-        # "/metrics" = {
-        #   proxyPass = "http://${config.services.headscale.settings.metrics_listen_addr}/metrics";
-        # };
+        "/metrics" = {
+          proxyPass = "http://${config.services.headscale.settings.metrics_listen_addr}/metrics";
+        };
       };
     };
   };
