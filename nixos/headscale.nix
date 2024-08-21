@@ -64,6 +64,10 @@ in
   };
 
   networking.firewall.allowedUDPPorts = [ derpPort ];
+  networking.firewall.allowedTCPPorts = [
+    80
+    443
+  ];
 
   environment.systemPackages = [ config.services.headscale.package ];
 
