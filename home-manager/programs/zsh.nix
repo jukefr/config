@@ -24,7 +24,7 @@
     };
 
     zplug = {
-      enable = true;
+      enable = false;
       plugins = [
         # {
         #   name = "dracula/zsh";
@@ -35,7 +35,7 @@
 
     oh-my-zsh = {
       enable = true;
-      theme = "agnoster";
+      theme = "afowler";
     };
 
     # initExtra = ''
