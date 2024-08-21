@@ -23,7 +23,7 @@ in
       ./acme.nix
       ./tailscale.nix
     ]
-    ++ lib.optionals (hostname == "nixos-home") [
+    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") [
       # ./gnome.nix
       ./plasma.nix
       # ./hyprland.nix

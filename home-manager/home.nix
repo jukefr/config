@@ -120,7 +120,7 @@ in
       # TOML
       pkgs.taplo
     ]
-    ++ lib.optionals (hostname == "nixos-home") [
+    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") [
       # TOOLS
       pkgs.nvtopPackages.full
 
