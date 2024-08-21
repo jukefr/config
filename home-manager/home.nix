@@ -60,7 +60,8 @@ in
       pkgs.tmux
       pkgs.trash-cli
       pkgs.perl
-
+      pkgs.openssh
+      
       # C/C++ DEV
       pkgs.clang-tools
       pkgs.lldb
