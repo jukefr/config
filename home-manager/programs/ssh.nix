@@ -3,29 +3,38 @@
 {
   programs.ssh = {
     enable = true;
-    extraConfig = 
-''
-Host oracle
-  User user
-  Hostname nixos-oracle.hs.juke.fr
-  PasswordAuthentication no
-  ForwardAgent yes
-  RequestTTY yes
-  RemoteCommand zsh
-Host thinkpad
-  User user
-  Hostname nixos-thinkpad.hs.juke.fr
-  PasswordAuthentication no
-  ForwardAgent yes
-  RequestTTY yes
-  RemoteCommand zsh
-Host home
-  User user
-  Hostname nixos-home.hs.juke.fr
-  PasswordAuthentication no
-  ForwardAgent yes
-  RequestTTY yes
-  RemoteCommand zsh
-'';
+    extraConfig = ''
+      Host oracle
+      User user
+      Hostname nixos-oracle.net.juke.fr
+      PasswordAuthentication no
+      ForwardAgent yes
+      RequestTTY yes
+      RemoteCommand zsh
+
+      Host thinkpad
+      User user
+      Hostname nixos-thinkpad.net.juke.fr
+      PasswordAuthentication no
+      ForwardAgent yes
+      RequestTTY yes
+      RemoteCommand zsh
+
+      Host home
+      User user
+      Hostname nixos-home.net.juke.fr
+      PasswordAuthentication no
+      ForwardAgent yes
+      RequestTTY yes
+      RemoteCommand zsh
+
+      Host phone
+      User 
+      Hostname localhost.net.juke.fr
+      PasswordAuthentication no
+      ForwardAgent yes
+      RequestTTY yes
+      RemoteComamnd zsh
+    '';
   };
 }
