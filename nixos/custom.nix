@@ -25,9 +25,7 @@ in
       ./sunshine.nix
       ./tailscale.nix
     ]
-    ++ lib.optionals (hostname == "nixos-oracle") [
-      ./headscale.nix
-    ];
+    ++ lib.optionals (hostname == "nixos-oracle") [ ./headscale.nix ];
 
   # Home Manager Config
   home-manager.users."${username}" =
@@ -38,6 +36,10 @@ in
 
   # Hostname Config
   networking.hostName = lib.mkForce hostname;
+  networking.nameservers = [
+    "1.1.1.1"
+    "9.9.9.9"
+  ];
   environment.variables = {
     HOSTNAME = config.networking.hostName;
   };
