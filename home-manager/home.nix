@@ -61,6 +61,14 @@ in
       pkgs.trash-cli
       pkgs.perl
       pkgs.openssh
+      pkgs.diffutils
+      pkgs.patch
+      pkgs.findutils
+      pkgs.diffstat
+      pkgs.gnugrep
+      pkgs.gnused
+      pkgs.gawk
+      pkgs.coreutils
       
       # C/C++ DEV
       pkgs.clang-tools
