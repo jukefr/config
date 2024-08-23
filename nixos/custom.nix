@@ -1,13 +1,4 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
-
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}:
+{ config, lib, ... }:
 
 let
   hostname = import ../hostname.nix;
@@ -24,9 +15,7 @@ in
       ./tailscale.nix
     ]
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") [
-      # ./gnome.nix
       ./plasma.nix
-      # ./hyprland.nix
       ./steam.nix
       ./sunshine.nix
     ]
@@ -60,7 +49,6 @@ in
   services.openssh.settings.PermitRootLogin = "no";
   services.openssh.settings.PasswordAuthentication = false;
   users.users."${username}" = {
-    # shell = pkgs.zsh;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEw2w2QRlsB+7vF473xIgR9Iu9Hfppomv8/vChi0km0/ contact@juke.fr"
     ];

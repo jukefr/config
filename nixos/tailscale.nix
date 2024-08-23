@@ -1,9 +1,4 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}:
+{ lib, ... }:
 {
   services.tailscale = {
     enable = true;
@@ -11,11 +6,6 @@
   };
   networking.firewall = {
     checkReversePath = "loose";
-    allowedUDPPorts = [ 41641 ]; # Facilitate firewall punching
+    allowedUDPPorts = [ 41641 ];
   };
-
-  # environment.persistence = {
-  #   "/persist".directories = [ "/var/lib/tailscale" ];
-  # };
-
 }

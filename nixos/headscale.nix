@@ -1,9 +1,4 @@
-{
-  pkgs,
-  lib,
-  config,
-  ...
-}:
+{ config, ... }:
 let
   domain = "juke.fr";
   derpPort = 3478;
@@ -70,8 +65,4 @@ in
   ];
 
   environment.systemPackages = [ config.services.headscale.package ];
-
-  # environment.persistence = {
-  #   "/persist".directories = [ "/var/lib/headscale" ];
-  # };
 }

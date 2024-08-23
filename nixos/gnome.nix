@@ -1,9 +1,4 @@
-{
-  pkgs,
-  lib,
-  config,
-  ...
-}:
+{ ... }:
 let
   username = import ../username.nix;
 in
@@ -22,5 +17,4 @@ in
   # AutoLogin Fix
   systemd.services."getty@tty1".enable = false;
   systemd.services."autovt@tty1".enable = false;
-
 }
