@@ -70,6 +70,7 @@ in
       pkgs.gawk
       pkgs.coreutils
       pkgs.ncurses
+      pkgs.xclip
       
       # C/C++ DEV
       pkgs.clang-tools
@@ -130,10 +131,11 @@ in
       pkgs.mangohud
       pkgs.gamemode
       pkgs.prismlauncher
+      pkgs.moonlight-qt
 
       # GUI APPS
-      pkgs.gnome.gnome-tweaks
-      pkgs.gnome.gnome-terminal
+      # pkgs.gnome.gnome-tweaks
+      # pkgs.gnome.gnome-terminal
       pkgs.ghidra
       pkgs.firefox
       pkgs.discord
@@ -141,11 +143,12 @@ in
       pkgs.orca-slicer
       pkgs.bambu-studio
       pkgs.spotify
+      pkgs.kdePackages.krdc
 
       # GNOME EXTENSIONS
-      pkgs.gnomeExtensions.pop-shell
-      pkgs.gnomeExtensions.dash-to-panel
-      pkgs.gnomeExtensions.appindicator
+      # pkgs.gnomeExtensions.pop-shell
+      # pkgs.gnomeExtensions.dash-to-panel
+      # pkgs.gnomeExtensions.appindicator
     ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
