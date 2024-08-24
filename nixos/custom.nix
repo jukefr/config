@@ -18,6 +18,7 @@ in
       ./plasma.nix
       ./steam.nix
       ./sunshine.nix
+      ./pipewire.nix
     ]
     ++ lib.optionals (hostname == "nixos-oracle") [
       ./headscale.nix

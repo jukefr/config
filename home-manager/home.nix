@@ -87,6 +87,7 @@ let
     bambu-studio
     spotify
     kdePackages.krdc
+    vlc
   ];
   guiGames = with pkgs; [
     # GAMES
