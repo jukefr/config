@@ -14,6 +14,7 @@
           enable = true;
         };
         file-picker = {
+          git-ignore = false;
           hidden = false;
         };
         # inline-diagnostics = {
@@ -41,6 +42,7 @@
       }
       {
         name = "c";
+        formatter.command = "/home/user/.local/bin/c_formatter_42";
         indent = {
           tab-width = 4;
           unit = "\t";

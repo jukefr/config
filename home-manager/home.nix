@@ -24,16 +24,22 @@ let
     coreutils
     ncurses
     xclip
+    unrar
+    gnomeExtensions.pop-shell
+    entr
+    man-pages
+    man-pages-posix
   ];
   devTools = with pkgs; [
     # C/C++ DEV
     clang-tools
     lldb
     lld
-    # pkgs.gcc # EVIL
+    pkgs.gcc # EVIL
     valgrind
     norminette
-    clang
+    # clang
+    stdenv
 
     # PYTHON DEV
     python3
@@ -74,6 +80,9 @@ let
 
     # TOML
     taplo
+
+    # LUA
+    lua-language-server
   ];
   guiApps = with pkgs; [
     # TOOLS
@@ -88,6 +97,10 @@ let
     spotify
     kdePackages.krdc
     vlc
+    xournalpp
+    reaper
+    vcv-rack
+    vscode
   ];
   guiGames = with pkgs; [
     # GAMES
@@ -97,6 +110,8 @@ let
     gamemode
     prismlauncher
     moonlight-qt
+    wowup-cf
+    protontricks
   ];
 in
 {
@@ -119,5 +134,6 @@ in
   home.sessionVariables = {
     EDITOR = "hx";
     BROWSER = "firefox";
+    LD_LIBRARY_PATH = "${pkgs.stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH";
   };
 }

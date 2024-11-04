@@ -13,9 +13,11 @@ in
       (import "${home-manager-source}/nixos")
       ./acme.nix
       ./tailscale.nix
+      ./printing.nix
     ]
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") [
-      ./plasma.nix
+      # ./plasma.nix
+      ./gnome.nix
       ./steam.nix
       ./sunshine.nix
       ./pipewire.nix
