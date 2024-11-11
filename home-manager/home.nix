@@ -120,7 +120,9 @@ in
 
   home.username = username;
   home.homeDirectory =
-    if hostname != "localhost" then "/home/${username}" else "/data/data/com.termux.nix/files/home";
+    if hostname == "localhost" then "/data/data/com.termux.nix/files/home"
+    else if hostname == "nix-42" then "/mnt/nfs/homes/${username}"
+    else "/home/${username}";
   home.stateVersion = "24.05";
   programs.home-manager.enable = true;
   nixpkgs.config.allowUnfree = true;
@@ -129,7 +131,7 @@ in
     tools
     ++ devTools
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiApps
-    ++ guiGames;
+    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiGames;
 
   home.sessionVariables = {
     EDITOR = "hx";
