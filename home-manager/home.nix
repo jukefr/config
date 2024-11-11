@@ -25,22 +25,22 @@ let
     ncurses
     xclip
     unrar
-    gnomeExtensions.pop-shell
     entr
     man-pages
     man-pages-posix
   ];
-  devTools = with pkgs; [
+  minTools = with pkgs; [
     # C/C++ DEV
     clang-tools
     lldb
     lld
-    pkgs.gcc # EVIL
+    gcc # EVIL
     valgrind
     norminette
     # clang
     stdenv
-
+  ];
+  devTools = with pkgs; [
     # PYTHON DEV
     python3
     python311Packages.python-lsp-server
@@ -87,6 +87,7 @@ let
   guiApps = with pkgs; [
     # TOOLS
     nvtopPackages.full
+    gnomeExtensions.pop-shell
 
     # GUI APPS
     ghidra
@@ -120,16 +121,20 @@ in
 
   home.username = username;
   home.homeDirectory =
-    if hostname == "localhost" then "/data/data/com.termux.nix/files/home"
-    else if hostname == "nix-42" then "/mnt/nfs/homes/${username}"
-    else "/home/${username}";
+    if hostname == "localhost" then
+      "/data/data/com.termux.nix/files/home"
+    else if hostname == "nix-42" then
+      "/mnt/nfs/homes/${username}"
+    else
+      "/home/${username}";
   home.stateVersion = "24.05";
   programs.home-manager.enable = true;
   nixpkgs.config.allowUnfree = true;
 
   home.packages =
     tools
-    ++ devTools
+    ++ minTools
+    ++ lib.optionals (hostname != "nix-42") devTools
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiApps
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiGames;
 

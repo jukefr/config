@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 
 {
   programs.helix = {
@@ -42,7 +42,15 @@
       }
       {
         name = "c";
-        formatter.command = "/home/user/.local/bin/c_formatter_42";
+        formatter.command = "${config.home.homeDirectory}/.local/bin/c_formatter_42";
+        indent = {
+          tab-width = 4;
+          unit = "\t";
+        };
+      }
+      {
+        name = "c";
+        formatter.command = "${config.home.homeDirectory}/.local/bin/c_formatter_42";
         indent = {
           tab-width = 4;
           unit = "\t";
