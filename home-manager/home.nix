@@ -2,16 +2,12 @@
 let
   username = import ../username.nix;
   hostname = import ../hostname.nix;
-  tools = with pkgs; [
-    # TOOLS
-    hexyl
+  minTools = with pkgs; [
     tldr
     ncdu
     pfetch-rs
-    radare2
-    boinc
-    tmux
     trash-cli
+    tmux
     perl
     openssh
     diffutils
@@ -29,7 +25,13 @@ let
     man-pages
     man-pages-posix
   ];
-  minTools = with pkgs; [
+  tools = with pkgs; [
+    # TOOLS
+    hexyl
+    radare2
+    boinc
+  ];
+  minDevTools = with pkgs; [
     # C/C++ DEV
     clang-tools
     lldb
@@ -39,6 +41,7 @@ let
     norminette
     # clang
     stdenv
+    glibc
   ];
   devTools = with pkgs; [
     # PYTHON DEV
@@ -132,8 +135,9 @@ in
   nixpkgs.config.allowUnfree = true;
 
   home.packages =
-    tools
-    ++ minTools
+    minTools
+    ++ lib.optionals (hostname != "nix-42") tools
+    ++ minDevTools
     ++ lib.optionals (hostname != "nix-42") devTools
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiApps
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiGames;

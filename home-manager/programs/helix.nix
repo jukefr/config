@@ -18,8 +18,8 @@
           hidden = false;
         };
         # inline-diagnostics = {
-        #   cursor-line = "hint";
-        #   other-lines = "error";
+          # cursor-line = "hint";
+          # other-lines = "error";
         # };
       };
       keys = {
@@ -42,15 +42,15 @@
       }
       {
         name = "c";
-        formatter.command = "${config.home.homeDirectory}/.local/bin/c_formatter_42";
+        formatter.command = "${config.home.homeDirectory}/.local/bin/42header";
         indent = {
           tab-width = 4;
           unit = "\t";
         };
       }
       {
-        name = "c";
-        formatter.command = "${config.home.homeDirectory}/.local/bin/c_formatter_42";
+        name = "cpp";
+        formatter.command = "${config.home.homeDirectory}/.local/bin/42header";
         indent = {
           tab-width = 4;
           unit = "\t";
