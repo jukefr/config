@@ -29,6 +29,9 @@ let
     entr
     man-pages
     man-pages-posix
+    zip
+    unzip
+    pkg-config
   ];
   devTools = with pkgs; [
     # C/C++ DEV
@@ -40,6 +43,9 @@ let
     norminette
     # clang
     stdenv
+    # cmake
+    gnumake
+    libbsd
 
     # PYTHON DEV
     python3
@@ -101,6 +107,8 @@ let
     reaper
     vcv-rack
     vscode
+    obs-studio
+    vesktop
   ];
   guiGames = with pkgs; [
     # GAMES

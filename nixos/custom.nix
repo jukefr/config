@@ -21,6 +21,7 @@ in
       ./steam.nix
       ./sunshine.nix
       ./pipewire.nix
+      ./fix_gpu_test.nix
     ]
     ++ lib.optionals (hostname == "nixos-oracle") [
       ./headscale.nix

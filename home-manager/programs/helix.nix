@@ -42,12 +42,20 @@
       }
       {
         name = "c";
-        formatter.command = "/home/user/.local/bin/c_formatter_42";
+        formatter.command = "/home/user/.local/bin/42header";
         indent = {
           tab-width = 4;
           unit = "\t";
         };
       }
-    ];
+      {
+        name = "cpp";
+        formatter.command = "/home/user/.local/bin/42header";
+        indent = {
+          tab-width = 4;
+          unit = "\t";
+        };
+      }
+     ];
   };
 }
