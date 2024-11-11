@@ -17,8 +17,6 @@
       lvim = "hx";
       rm = "trash";
       tailscale-login = "sudo tailscale up --login-server https://headscale.juke.fr/";
-      "42header" = "MAIL=\"kjullien@student.42.fr\" USER=\"kjullien\" python /home/user/Documents/juke/42header-python/42header.py";
-      "42header-watch" = "ls **/*.* | entr -s 'MAIL=\"kjullien@student.42.fr\" USER=\"kjullien\" python /home/user/Documents/juke/42header-python/42header.py $0'";
       "42run" = "ls *.c | entr -s -c 'norminette && cc -Wall -Wextra -Werror -o main ./*.c && echo \"===START===\" && ./main && echo \"===END===\" && rm main'";
     };
     history = {
@@ -51,4 +49,6 @@
       "if [ -e ${config.home.homeDirectory}/.nix-profile/etc/profile.d/nix.sh ]; then . ${config.home.homeDirectory}/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer";
 
   };
+
+  home.sessionPath = [ "$HOME/.local/bin" ];
 }

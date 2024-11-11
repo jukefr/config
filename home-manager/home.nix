@@ -24,6 +24,9 @@ let
     entr
     man-pages
     man-pages-posix
+    zip
+    unzip
+    pkg-config
   ];
   tools = with pkgs; [
     # TOOLS
@@ -42,6 +45,9 @@ let
     # clang
     stdenv
     glibc
+    # cmake
+    gnumake
+    libbsd
   ];
   devTools = with pkgs; [
     # PYTHON DEV
@@ -105,6 +111,8 @@ let
     reaper
     vcv-rack
     vscode
+    obs-studio
+    vesktop
   ];
   guiGames = with pkgs; [
     # GAMES

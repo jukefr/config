@@ -18,8 +18,8 @@
           hidden = false;
         };
         # inline-diagnostics = {
-          # cursor-line = "hint";
-          # other-lines = "error";
+        # cursor-line = "hint";
+        # other-lines = "error";
         # };
       };
       keys = {
