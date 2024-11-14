@@ -57,4 +57,18 @@ in
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEw2w2QRlsB+7vF473xIgR9Iu9Hfppomv8/vChi0km0/ contact@juke.fr"
     ];
   };
+
+  # Virt-Manager
+  virtualisation.libvirtd.enable = true;
+  programs.virt-manager.enable = true;
+
+  # Trusted Users
+  nix.settings.trusted-users = [
+    "root"
+    "${username}"
+    "@wheel"
+  ];
+
+  # Nvidia
+  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.production;
 }

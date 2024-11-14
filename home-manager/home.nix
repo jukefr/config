@@ -36,62 +36,60 @@ let
   ];
   minDevTools = with pkgs; [
     # C/C++ DEV
-    clang-tools
-    lldb
-    lld
-    gcc # EVIL
-    valgrind
-    norminette
+    # clang-tools
+    # lldb
+    # lld
+    # valgrind
+    # norminette
+    # stdenv
+    # glibc
+    # gnumake
+    # libbsd
     # clang
-    stdenv
-    glibc
-    # cmake
-    gnumake
-    libbsd
   ];
   devTools = with pkgs; [
     # PYTHON DEV
-    python3
-    python311Packages.python-lsp-server
+    # python3
+    # python311Packages.python-lsp-server
 
     # JS DEV
-    nodejs_20 # LTS
-    nodePackages.typescript-language-server
+    # nodejs_20 # LTS
+    # nodePackages.typescript-language-server
 
     # BASH DEV
-    nodePackages.bash-language-server
+    # nodePackages.bash-language-server
 
     # HTML/CSS/JSON DEV
-    vscode-langservers-extracted
+    # vscode-langservers-extracted
 
     # DOCKER DEV
-    docker-compose-language-service
-    dockerfile-language-server-nodejs
+    # docker-compose-language-service
+    # dockerfile-language-server-nodejs
 
     # MARKDOWN DEV
-    markdown-oxide
+    # markdown-oxide
 
     # NIX DEV
-    nil
+    # nil
 
     # RUST DEV
-    rustc
-    cargo
-    rust-analyzer
-    rustfmt
-    clippy
+    # rustc
+    # cargo
+    # rust-analyzer
+    # rustfmt
+    # clippy
 
     # JAVA DEV
-    jdt-language-server
+    # jdt-language-server
 
     # YAML DEV
-    yaml-language-server
+    # yaml-language-server
 
     # TOML
-    taplo
+    # taplo
 
     # LUA
-    lua-language-server
+    # lua-language-server
   ];
   guiApps = with pkgs; [
     # TOOLS
@@ -113,6 +111,7 @@ let
     vscode
     obs-studio
     vesktop
+    jetbrains.clion
   ];
   guiGames = with pkgs; [
     # GAMES
