@@ -8,6 +8,7 @@
     extraConfig = {
       core = {
         editor = "hx";
+        excludesFile = "~/.gitignore";
       };
       pull = {
         rebase = false;

@@ -62,6 +62,10 @@ in
   virtualisation.libvirtd.enable = true;
   programs.virt-manager.enable = true;
 
+  # Virtualbox
+  virtualisation.virtualbox.host.enable = true;
+  users.extraGroups.vboxusers.members = [ "${username}" ];
+
   # Trusted Users
   nix.settings.trusted-users = [
     "root"

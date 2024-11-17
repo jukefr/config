@@ -27,6 +27,7 @@ let
     zip
     unzip
     pkg-config
+    sysstat
   ];
   tools = with pkgs; [
     # TOOLS
