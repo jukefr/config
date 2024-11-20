@@ -28,6 +28,7 @@ let
     unzip
     pkg-config
     sysstat
+    jetbrains.clion
   ];
   tools = with pkgs; [
     # TOOLS
@@ -134,8 +135,8 @@ in
   home.homeDirectory =
     if hostname == "localhost" then
       "/data/data/com.termux.nix/files/home"
-    else if hostname == "nix-42" then
-      "/mnt/nfs/homes/${username}"
+    # else if hostname == "nix-42" then
+      # "/mnt/nfs/homes/${username}"
     else
       "/home/${username}";
   home.stateVersion = "24.05";
