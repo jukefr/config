@@ -43,11 +43,17 @@
     # '';
     initExtra = ''
       pfetch
+      function in_nix_shell() {
+        if [ ! -z ''${IN_NIX_SHELL+x} ]; then 
+          echo "[ nix-shell]";
+        fi
+      }
+      PROMPT="\$(in_nix_shell)$PROMPT"
     '';
 
-    envExtra = 
-      "if [ -e ${config.home.homeDirectory}/.nix-profile/etc/profile.d/nix.sh ]; then . ${config.home.homeDirectory}/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer";
-
+    envExtra = ''
+      if [ -e ${config.home.homeDirectory}/.nix-profile/etc/profile.d/nix.sh ]; then . ${config.home.homeDirectory}/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer
+    '';
   };
 
   home.sessionPath = [ "$HOME/.local/bin" ];
