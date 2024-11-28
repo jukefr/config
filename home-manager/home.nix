@@ -2,6 +2,10 @@
 let
   username = import ../username.nix;
   hostname = import ../hostname.nix;
+  c-formatter-42-nixpkgs = import (builtins.fetchGit {
+    url = "https://github.com/jukefr/nixpkgs";
+    rev = "28e2fd8f4937dde477b009d1ff1d1a6b980aabca";
+  }) { };
   minTools = with pkgs; [
     tldr
     ncdu
@@ -148,6 +152,10 @@ in
     minTools
     ++ lib.optionals (hostname != "nix-42") tools
     ++ minDevTools
+    ++ [
+      # c-formatter-42-nixpkgs.c-formatter-42
+      c-formatter-42-nixpkgs.python311Packages.c-formatter-42
+    ]
     ++ lib.optionals (hostname != "nix-42") devTools
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiApps
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiGames;
@@ -156,5 +164,6 @@ in
     EDITOR = "hx";
     BROWSER = "firefox";
     # LD_LIBRARY_PATH = "${pkgs.stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH";
+    PYTHONPATH="${c-formatter-42-nixpkgs.python311Packages.c-formatter-42}/lib/python3.11/site-packages:$PYTHONPATH";
   };
 }
