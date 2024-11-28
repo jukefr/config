@@ -4,7 +4,7 @@ let
   hostname = import ../hostname.nix;
   c-formatter-42-nixpkgs = import (builtins.fetchGit {
     url = "https://github.com/jukefr/nixpkgs";
-    rev = "28e2fd8f4937dde477b009d1ff1d1a6b980aabca";
+    rev = "1c3b7302c0ffb3b7f172a794f9119b543d07e6b5";
   }) { };
   minTools = with pkgs; [
     tldr
@@ -156,6 +156,7 @@ in
     ++ [
       # c-formatter-42-nixpkgs.c-formatter-42
       c-formatter-42-nixpkgs.python311Packages.c-formatter-42
+      c-formatter-42-nixpkgs.python311Packages.header42
     ]
     ++ devTools
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiApps
@@ -173,4 +174,11 @@ in
   #     . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
   #   '';
   # };
+
+  home.file = {
+    ".local/bin" = {
+      source = ./scripts;
+      recursive = true;
+    };
+  };
 }
