@@ -63,6 +63,7 @@ let
     # JS DEV
     nodejs_20 # LTS
     nodePackages.typescript-language-server
+    yarn
 
     # BASH DEV
     nodePackages.bash-language-server
@@ -164,6 +165,13 @@ in
     EDITOR = "hx";
     BROWSER = "firefox";
     # LD_LIBRARY_PATH = "${pkgs.stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH";
-    PYTHONPATH="${c-formatter-42-nixpkgs.python311Packages.c-formatter-42}/lib/python3.11/site-packages:$PYTHONPATH";
+    PYTHONPATH = "${c-formatter-42-nixpkgs.python311Packages.c-formatter-42}/lib/python3.11/site-packages:$PYTHONPATH";
+  };
+
+  programs.bash = {
+    enable = true;
+    initExtra = ''
+      . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
+    '';
   };
 }
