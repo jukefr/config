@@ -29,6 +29,7 @@ let
     pkg-config
     sysstat
     devbox
+    jetbrains.clion
   ];
   tools = with pkgs; [
     # TOOLS
@@ -114,7 +115,6 @@ let
     vscode
     obs-studio
     vesktop
-    jetbrains.clion
   ];
   guiGames = with pkgs; [
     # GAMES
@@ -136,8 +136,8 @@ in
   home.homeDirectory =
     if hostname == "localhost" then
       "/data/data/com.termux.nix/files/home"
-    else if hostname == "nix-42" then
-      "/mnt/nfs/homes/${username}"
+    # else if hostname == "nix-42" then
+    # "/mnt/nfs/homes/${username}"
     else
       "/home/${username}";
   home.stateVersion = "24.05";
@@ -155,6 +155,6 @@ in
   home.sessionVariables = {
     EDITOR = "hx";
     BROWSER = "firefox";
-    LD_LIBRARY_PATH = "${pkgs.stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH";
+    # LD_LIBRARY_PATH = "${pkgs.stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH";
   };
 }
