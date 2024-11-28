@@ -151,27 +151,26 @@ in
 
   home.packages =
     minTools
-    ++ lib.optionals (hostname != "nix-42") tools
+    ++ tools
     ++ minDevTools
     ++ [
       # c-formatter-42-nixpkgs.c-formatter-42
       c-formatter-42-nixpkgs.python311Packages.c-formatter-42
     ]
-    ++ lib.optionals (hostname != "nix-42") devTools
+    ++ devTools
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiApps
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiGames;
 
   home.sessionVariables = {
     EDITOR = "hx";
     BROWSER = "firefox";
-    # LD_LIBRARY_PATH = "${pkgs.stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH";
     PYTHONPATH = "${c-formatter-42-nixpkgs.python311Packages.c-formatter-42}/lib/python3.11/site-packages:$PYTHONPATH";
   };
 
-  programs.bash = {
-    enable = true;
-    initExtra = ''
-      . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
-    '';
-  };
+  # programs.bash = {
+  #   enable = true;
+  #   initExtra = ''
+  #     . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
+  #   '';
+  # };
 }
