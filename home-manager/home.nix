@@ -2,7 +2,7 @@
 let
   username = import ../username.nix;
   hostname = import ../hostname.nix;
-  c-formatter-42-nixpkgs = import (builtins.fetchGit {
+  custom-nixpkgs = import (builtins.fetchGit {
     url = "https://github.com/jukefr/nixpkgs";
     rev = "1c3b7302c0ffb3b7f172a794f9119b543d07e6b5";
   }) { };
@@ -155,8 +155,8 @@ in
     ++ minDevTools
     ++ [
       # c-formatter-42-nixpkgs.c-formatter-42
-      c-formatter-42-nixpkgs.python311Packages.c-formatter-42
-      c-formatter-42-nixpkgs.python311Packages.header42
+      custom-nixpkgs.python311Packages.c-formatter-42
+      custom-nixpkgs.python311Packages.header42
     ]
     ++ devTools
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiApps
@@ -165,7 +165,7 @@ in
   home.sessionVariables = {
     EDITOR = "hx";
     BROWSER = "firefox";
-    PYTHONPATH = "${c-formatter-42-nixpkgs.python311Packages.c-formatter-42}/lib/python3.11/site-packages:$PYTHONPATH";
+    PYTHONPATH = "${custom-nixpkgs.python311Packages.c-formatter-42}/lib/python3.11/site-packages:$PYTHONPATH";
   };
 
   # programs.bash = {
