@@ -11,7 +11,7 @@
       update = "nix-channel --update && home-manager switch";
       system-update = "sudo nix-channel --update && sudo nixos-rebuild switch";
       cca = "cc -Wall -Wextra -Werror";
-      vim = "hx";
+      # vim = "hx";
       vi = "hx";
       nvim = "hx";
       lvim = "hx";

@@ -34,6 +34,7 @@ let
     sysstat
     devbox
     jetbrains.clion
+    vim-full
   ];
   tools = with pkgs; [
     # TOOLS
