@@ -181,5 +181,8 @@ in
       source = ./scripts;
       recursive = true;
     };
+    ".vimrc" = {
+      source = ./configs/.vimrc;
+    };
   };
 }

@@ -12,5 +12,6 @@
     ./ripgrep.nix
     ./fastfetch.nix
     ./ssh.nix
+    # ./vim.nix
   ];
 }
