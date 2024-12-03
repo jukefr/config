@@ -35,6 +35,7 @@ let
     devbox
     jetbrains.clion
     vim-full
+    rustlings
   ];
   tools = with pkgs; [
     # TOOLS

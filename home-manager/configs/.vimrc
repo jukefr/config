@@ -136,6 +136,14 @@ if has('nvim')
 else
   inoremap <silent><expr> <c-@> coc#refresh()
 endif
+
+function! ShowDocumentation()
+  if CocAction('hasProvider', 'hover')
+    call CocActionAsync('doHover')
+  else
+    call feedkeys('K', 'in')
+  endif
+endfunction
 " ...
 " GoTo code navigation
 "nmap <leader>d <Plug>(coc-definition)
@@ -163,6 +171,7 @@ let g:which_key_map = {
 	\ 'h' : [ ':Stdheader', 'Header 42 Insert' ],
 	\ 'r' : [ '<Plug>(coc-rename)', 'Rename Symbol' ],
 	\ 'g' : [ '<Plug>(coc-definition)', 'Go To Definition' ],
+	\ 'k' : [ ':call ShowDocumentation()', 'Show Documentation'],
 	\ 'd' : {
 		\ 'name': 'Debug',
 		\ 's': [':DebugBuildStart', 'Start (Build and Debug)'],
