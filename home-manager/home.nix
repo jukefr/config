@@ -1,7 +1,5 @@
 { pkgs, lib, ... }:
 let
-  username = import ../username.nix;
-  hostname = import ../hostname.nix;
   custom-nixpkgs = import (builtins.fetchGit {
     url = "https://github.com/jukefr/nixpkgs";
     rev = "1c3b7302c0ffb3b7f172a794f9119b543d07e6b5";
@@ -144,14 +142,15 @@ in
   # IMPORTS
   imports = [ ./programs ];
 
-  home.username = username;
+  home.username = "user";
   home.homeDirectory =
-    if hostname == "localhost" then
-      "/data/data/com.termux.nix/files/home"
+    # if hostname == "localhost" then
+      # "/data/data/com.termux.nix/files/home"
     # else if hostname == "nix-42" then
     # "/mnt/nfs/homes/${username}"
-    else
-      "/home/${username}";
+    # else
+      # "/home/${username}";
+      "/home/user";
   home.stateVersion = "24.11";
   programs.home-manager.enable = true;
   nixpkgs.config.allowUnfree = true;
@@ -166,8 +165,8 @@ in
       custom-nixpkgs.python311Packages.header42
     ]
     ++ devTools
-    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiApps
-    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiGames;
+    ++ guiApps
+    ++ guiGames;
 
   home.sessionVariables = {
     EDITOR = "hx";
