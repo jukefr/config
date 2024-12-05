@@ -13,18 +13,19 @@
       ./tailscale.nix
       ./printing.nix
     ]
-    ++ lib.optionals (config.hostname == "nixos-home" || config.hostname == "nixos-thinkpad") [
+    # ++ lib.optionals (config.hostname == "nixos-home" || config.hostname == "nixos-thinkpad") [
+    ++ [
       # ./plasma.nix
       ./gnome.nix
       ./steam.nix
       ./sunshine.nix
       ./pipewire.nix
       ./fix_gpu_test.nix
-    ]
-    ++ lib.optionals (config.hostname == "nixos-oracle") [
-      ./headscale.nix
-      ./minecraft.nix
     ];
+    # ++ lib.optionals (config.hostname == "nixos-oracle") [
+    #   ./headscale.nix
+    #   ./minecraft.nix
+    # ];
 
   # Home Manager Config
   # home-manager.users."${username}" =

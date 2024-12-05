@@ -1,7 +1,7 @@
 { ... }:
-let
-  username = import ../username.nix;
-in
+# let
+#   username = import ../username.nix;
+# in
 {
   services.xserver = {
     enable = true;
@@ -11,7 +11,8 @@ in
 
     # AutoLogin
     displayManager.autoLogin.enable = true;
-    displayManager.autoLogin.user = username;
+    # displayManager.autoLogin.user = username;
+    displayManager.autoLogin.user = "user";
   };
 
   # AutoLogin Fix
