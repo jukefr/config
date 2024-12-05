@@ -36,6 +36,8 @@ let
     jetbrains.clion
     vim-full
     rustlings
+    patchelf
+    file
   ];
   tools = with pkgs; [
     # TOOLS
@@ -55,6 +57,9 @@ let
     gnumake
     libbsd
     clang
+    gdb
+    vscode-extensions.ms-vscode.cpptools
+    vscode-extensions.vadimcn.vscode-lldb
   ];
   devTools = with pkgs; [
     # PYTHON DEV
@@ -147,7 +152,7 @@ in
     # "/mnt/nfs/homes/${username}"
     else
       "/home/${username}";
-  home.stateVersion = "24.05";
+  home.stateVersion = "24.11";
   programs.home-manager.enable = true;
   nixpkgs.config.allowUnfree = true;
 

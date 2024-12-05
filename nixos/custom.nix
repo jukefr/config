@@ -4,7 +4,7 @@ let
   hostname = import ../hostname.nix;
   username = import ../username.nix;
   home-manager-source = builtins.fetchTarball {
-    url = "https://github.com/nix-community/home-manager/archive/release-24.05.tar.gz";
+    url = "https://github.com/nix-community/home-manager/archive/release-24.11.tar.gz";
   };
 in
 {
@@ -75,4 +75,6 @@ in
 
   # Nvidia
   hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.production;
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 }
