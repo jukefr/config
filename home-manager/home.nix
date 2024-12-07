@@ -179,6 +179,9 @@ in
     ".vimrc" = {
       source = ./configs/.vimrc;
     };
+    ".config/wallpaper.jpg" = {
+      source = ./configs/wallpaper.jpg;
+    };
   };
 
   programs.home-manager.enable = true;

@@ -14,6 +14,7 @@
         "waybar"
         "dunst"
         "swww init"
+        "swww img ~/.config/wallpaper.jpg"
       ];
 
       bind = [
