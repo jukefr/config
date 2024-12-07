@@ -8,7 +8,7 @@
         layer = "top";
         position = "top";
         height = 30;
-        spacing = 4;
+        spacing = 10;
         modules-left = ["hyprland/workspaces" "hyprland/window"];
         modules-center = ["clock"];
         modules-right = ["pulseaudio" "network" "cpu" "memory" "temperature" "tray"];
@@ -40,17 +40,17 @@
         };
 
         "cpu" = {
-          format = "{usage}% ";
+          format = "{usage}%";
           tooltip = false;
         };
 
         "memory" = {
-          format = "{}% ";
+          format = "{}%";
         };
 
         "temperature" = {
           critical-threshold = 80;
-          format = "{temperatureC}°C {icon}";
+          format = "{temperatureC}°C";
           format-icons = ["" "" ""];
           hwmon-path = if hostname == "nixos-home" then "/sys/class/hwmon/hwmon1/temp1_input" else null;
         };
@@ -78,11 +78,11 @@
         };
 
         "pulseaudio" = {
-          format = "{volume}% {icon} {format_source}";
+          format = "{volume}% {format_source}";
           format-bluetooth = "{volume}% {icon} {format_source}";
           format-bluetooth-muted = " {icon} {format_source}";
           format-muted = " {format_source}";
-          format-source = "{volume}% ";
+          format-source = "{volume}%";
           format-source-muted = "";
           format-icons = {
             headphone = "";
@@ -227,7 +227,6 @@
       }
 
       #tray {
-        background: rgba(30, 30, 46, 0.6);
         border-radius: 10px;
         margin-right: 10px;
         padding: 0 10px;

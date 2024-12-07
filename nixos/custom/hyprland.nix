@@ -21,8 +21,8 @@
 
   # Enable common Wayland programs
   environment.systemPackages = with pkgs; [
-    waybar             # Status bar
-    wofi               # Application launcher
+    waybar            # Status bar
+    wofi              # Application launcher
     dunst             # Notification daemon
     swww              # Wallpaper daemon
     grim              # Screenshot utility
