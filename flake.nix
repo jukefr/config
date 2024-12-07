@@ -3,12 +3,18 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-24.11";
+
     home-manager.url = "github:nix-community/home-manager/release-24.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
     custom-nixpkgs.url = "github:jukefr/nixpkgs/1c3b7302c0ffb3b7f172a794f9119b543d07e6b5";
+
+    funcheck.url = "github:froz42/funcheck";
+    funcheck.inputs.nixpkgs.follows = "nixpkgs";
+    funcheck.flake = true;
   };
 
-  outputs = { self, nixpkgs, home-manager, custom-nixpkgs }:
+  outputs = { self, nixpkgs, home-manager, custom-nixpkgs, funcheck }:
     let
       mkSystem = { system, hostname, username ? "user" }: {
         ${hostname} = nixpkgs.lib.nixosSystem {
@@ -36,7 +42,7 @@
             ./home-manager/home.nix
             {
               _module.args = {
-                inherit hostname username system;
+                inherit hostname username system funcheck;
                 customPkgs = import custom-nixpkgs {
                   inherit system;
                   config.allowUnfree = true;

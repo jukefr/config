@@ -14,7 +14,7 @@
         modules-right = ["pulseaudio" "network" "cpu" "memory" "temperature" "tray"];
 
         "hyprland/workspaces" = {
-          format = "{icon}";
+          format = "{id}";
           on-click = "activate";
           format-icons = {
             "1" = "1";
@@ -34,24 +34,24 @@
         };
 
         "clock" = {
-          format = "{:%H:%M}";
-          format-alt = "{:%Y-%m-%d}";
+          format = " {:%H:%M}";
+          format-alt = " {:%Y-%m-%d}";
           tooltip-format = "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>";
         };
 
         "cpu" = {
-          format = "{usage}%";
+          format = " {usage}%";
           tooltip = false;
         };
 
         "memory" = {
-          format = "{}%";
+          format = "󰍛 {}%";
         };
 
         "temperature" = {
           critical-threshold = 80;
-          format = "{temperatureC}°C";
-          format-icons = ["" "" ""];
+          format = "{icon} {temperatureC}°C";
+          format-icons = ["" "" ""];
           hwmon-path = if hostname == "nixos-home" then "/sys/class/hwmon/hwmon1/temp1_input" else null;
         };
 
@@ -69,16 +69,16 @@
         };
 
         "network" = {
-          format-wifi = "{essid} ({signalStrength}%) ";
-          format-ethernet = "{ipaddr}/{cidr} ";
-          tooltip-format = "{ifname} via {gwaddr} ";
-          format-linked = "{ifname} (No IP) ";
+          format-wifi = "󰖩 {essid} ({signalStrength}%)";
+          format-ethernet = "󰛳 {ipaddr}";
+          tooltip-format = "{ifname} via {gwaddr}";
+          format-linked = "{ifname} (No IP)";
           format-disconnected = "Disconnected ⚠";
           format-alt = "{ifname}: {ipaddr}/{cidr}";
         };
 
         "pulseaudio" = {
-          format = "{volume}% {format_source}";
+          format = " {volume}%  {format_source}";
           format-bluetooth = "{volume}% {icon} {format_source}";
           format-bluetooth-muted = " {icon} {format_source}";
           format-muted = " {format_source}";
@@ -108,14 +108,13 @@
       * {
         border: none;
         border-radius: 0;
-        font-family: "JetBrainsMono Nerd Font";
-        font-size: 13px;
+        font-family: "ComicCodeLigatures Nerd Font";
+        font-size: 16px;
         min-height: 0;
       }
 
       window#waybar {
         background: rgba(21, 18, 27, 0.0);
-        color: #cdd6f4;
       }
 
       tooltip {
@@ -124,34 +123,6 @@
         border-width: 2px;
         border-style: solid;
         border-color: #11111b;
-      }
-
-      #workspaces button {
-        padding: 5px;
-        color: #313244;
-        margin-right: 5px;
-      }
-
-      #workspaces button.active {
-        color: #a6adc8;
-      }
-
-      #workspaces button.focused {
-        color: #a6adc8;
-        background: #eba0ac;
-        border-radius: 10px;
-      }
-
-      #workspaces button.urgent {
-        color: #11111b;
-        background: #a6e3a1;
-        border-radius: 10px;
-      }
-
-      #workspaces button:hover {
-        background: #11111b;
-        color: #cdd6f4;
-        border-radius: 10px;
       }
 
       #custom-power_profile,
@@ -166,11 +137,13 @@
       #memory,
       #cpu,
       #temperature {
-        background: rgba(30, 30, 46, 0.9);
         padding: 0px 10px;
         margin: 3px 0px;
         margin-top: 10px;
         border: 1px solid #181825;
+        border-radius: 10px;
+        border-left: 0px;
+        border-right: 0px;
       }
 
       #temperature.critical {
@@ -178,58 +151,48 @@
       }
 
       #workspaces {
-        background: rgba(30, 30, 46, 0.6);
-        border-radius: 10px;
         margin-left: 10px;
-        padding-right: 0px;
-        padding-left: 5px;
+        background: #ff5555;
+        color: #282a36;
       }
 
       #window {
-        border-radius: 10px;
-        margin-left: 60px;
-        margin-right: 60px;
+        background: #f1fa8c;
+        color: #282a36;
       }
 
       #clock {
-        color: #fab387;
-        border-radius: 10px;
-        margin-left: 5px;
-        border-right: 0px;
+        background: #6272a4;
+        color: #282a36;
       }
 
       #network {
-        color: #f9e2af;
-        border-radius: 10px;
-        border-left: 0px;
-        border-right: 0px;
+        background: #ffb86c;
+        color: #282a36;
       }
 
       #memory {
-        color: #89b4fa;
-        border-radius: 10px;
-        border-left: 0px;
-        border-right: 0px;
+        background: #8be9fd;
+        color: #282a36;
       }
 
       #cpu {
-        color: #94e2d5;
-        border-radius: 10px;
-        border-left: 0px;
-        border-right: 0px;
+        background: #50fa7b;
+        color: #282a36;
       }
 
       #temperature {
-        color: #94e2d5;
-        border-radius: 10px;
-        border-left: 0px;
-        border-right: 0px;
+        background: #bd93f9;
+        color: #282a36;
+      }
+
+      #temperature.critical {
+        color: #ff5555;
       }
 
       #tray {
-        border-radius: 10px;
+        background: #44475a;
         margin-right: 10px;
-        padding: 0 10px;
       }
 
       #tray > .passive {
@@ -242,17 +205,13 @@
       }
 
       #pulseaudio {
-        color: #89b4fa;
-        border-radius: 10px;
-        border-left: 0px;
-        border-right: 0px;
+        background: #ff79c6;
+        color: #282a36;
       }
 
       #battery {
         color: #a6e3a1;
-        border-radius: 10px;
         margin-right: 10px;
-        border-left: 0px;
       }
     '';
   };

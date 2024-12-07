@@ -1,4 +1,4 @@
-{ pkgs, lib, hostname, username, customPkgs, ... }:
+{ pkgs, lib, hostname, username, customPkgs, funcheck, ... }:
 let
   minTools = with pkgs; [
     tldr
@@ -32,12 +32,14 @@ let
     patchelf
     file
     killall
+    argparse
   ];
   tools = with pkgs; [
     # TOOLS
     hexyl
     radare2
     boinc
+    python311Packages.fontforge
   ];
   minDevTools = with pkgs; [
     # C/C++ DEV
@@ -53,6 +55,7 @@ let
     gdb
     vscode-extensions.ms-vscode.cpptools
     vscode-extensions.vadimcn.vscode-lldb
+    funcheck.packages.${pkgs.system}.default
   ];
   devTools = with pkgs; [
     # PYTHON DEV
@@ -118,12 +121,15 @@ let
     reaper
     vcv-rack
     vscode
+    code-cursor
     obs-studio
     vesktop
     jetbrains.clion
     alacritty
     pavucontrol
     dolphin
+    fontforge
+    
   ];
   guiGames = with pkgs; [
     # GAMES
@@ -139,7 +145,7 @@ in
   # IMPORTS
   imports = [ ./programs ];
 
-  home.username = "user";
+  home.username = username;
   home.homeDirectory =
     if hostname == "localhost" then
       "/data/data/com.termux.nix/files/home"

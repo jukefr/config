@@ -6,15 +6,15 @@
       "$mod" = "ALT";
       
       monitor = if hostname == "nixos-home" then [
-        "eDP-1,3440x1440@60,0x0,1"
-        "eDP-2,3440x1440@60,0x1440,1"
+        "DP-1,3440x1440@60,0x1440,1"
+        "DP-2,3440x1440@60,0x0,1"
       ] else [];
 
       exec-once = [
         "waybar"
         "dunst"
         "swww init"
-        "swww img ~/.config/wallpaper.jpg"
+        "swww clear 282a36"
       ];
 
       bind = [
@@ -68,8 +68,8 @@
         "$mod SHIFT, 9, movetoworkspace, 9"
         
         # Screenshots
-        ", Print, exec, grim -g \"$(slurp)\" - | wl-copy"
-        "SHIFT, Print, exec, grim -g \"$(slurp)\""
+        "$mod, S, exec, grim -g \"$(slurp)\" - | wl-copy"
+        "$mod SHIFT, S, exec, grim -g \"$(slurp)\""
       ];
 
       general = {
