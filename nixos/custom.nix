@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, hostname, username, system, ... }:
 
 # let
 #   home-manager-source = builtins.fetchTarball {
@@ -9,30 +9,23 @@
   imports =
     [
       # (import "${home-manager-source}/nixos")
-      ./acme.nix
-      ./tailscale.nix
-      ./printing.nix
+      ./acme.nix { inherit hostname username system; }
+      ./tailscale.nix { inherit hostname username system; }
+      ./printing.nix { inherit hostname username system; }
     ]
-    # ++ lib.optionals (config.hostname == "nixos-home" || config.hostname == "nixos-thinkpad") [
-    ++ [
-      # ./plasma.nix
-      ./gnome.nix
-      ./steam.nix
-      ./sunshine.nix
-      ./pipewire.nix
-      ./fix_gpu_test.nix
+    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") [
+      # ./plasma.nix { inherit hostname username system; }
+      ./gnome.nix { inherit hostname username system; }
+      ./steam.nix { inherit hostname username system; }
+      ./sunshine.nix { inherit hostname username system; }
+      ./pipewire.nix { inherit hostname username system; }
+      ./fix_gpu_test.nix { inherit hostname username system; }
     ];
-    # ++ lib.optionals (config.hostname == "nixos-oracle") [
-    #   ./headscale.nix
-    #   ./minecraft.nix
-    # ];
+    ++ lib.optionals (hostname == "nixos-oracle") [
+      ./headscale.nix { inherit hostname username system; }
+      ./minecraft.nix { inherit hostname username system; }
+    ];
 
-  # Home Manager Config
-  # home-manager.users."${username}" =
-  #   { pkgs, ... }:
-  #   {
-  #     imports = [ ../home-manager/home.nix ];
-  #   };
 
   # Hostname Config
   networking.nameservers = [
@@ -40,7 +33,7 @@
     "9.9.9.9"
   ];
   environment.variables = {
-    HOSTNAME = config.networking.hostName;
+    HOSTNAME = hostname;
   };
 
   # Allow Unfree
@@ -62,12 +55,12 @@
 
   # Virtualbox
   virtualisation.virtualbox.host.enable = true;
-  users.extraGroups.vboxusers.members = [ "user" ];
+  users.extraGroups.vboxusers.members = [ username ];
 
   # Trusted Users
   nix.settings.trusted-users = [
     "root"
-    "user"
+    username
     "@wheel"
   ];
 

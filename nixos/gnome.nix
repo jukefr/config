@@ -1,4 +1,4 @@
-{ ... }:
+{ hostname, username, system, ... }:
 # let
 #   username = import ../username.nix;
 # in
@@ -11,8 +11,7 @@
 
     # AutoLogin
     displayManager.autoLogin.enable = true;
-    # displayManager.autoLogin.user = username;
-    displayManager.autoLogin.user = "user";
+    displayManager.autoLogin.user = username;
   };
 
   # AutoLogin Fix

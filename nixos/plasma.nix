@@ -1,4 +1,4 @@
-{ ... }:
+{ hostname, username, system, ... }:
 let
   username = import ../username.nix;
 in

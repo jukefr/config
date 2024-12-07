@@ -14,6 +14,13 @@
           inherit system;
           modules = [
             ./nixos/hosts/${hostname}/configuration.nix
+            {
+              _module.args = {
+                inherit hostname;
+                inherit username;
+                inherit system;
+              };
+            }
           ];
         };
       };
