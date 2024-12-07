@@ -9,7 +9,6 @@
 
     custom-nixpkgs.url = "github:jukefr/nixpkgs";
 
-    # funcheck.url = "path:./funcheck";
     funcheck.url = "github:froz42/funcheck";
     funcheck.inputs.nixpkgs.follows = "nixpkgs";
     funcheck.flake = true;

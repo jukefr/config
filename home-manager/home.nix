@@ -55,7 +55,7 @@ let
     gdb
     vscode-extensions.ms-vscode.cpptools
     vscode-extensions.vadimcn.vscode-lldb
-    # funcheck.packages.${pkgs.system}.default
+    funcheck.packages.${pkgs.system}.default
   ];
   devTools = with pkgs; [
     # PYTHON DEV
