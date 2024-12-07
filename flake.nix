@@ -1,5 +1,5 @@
 {
-  description = "system flake";
+  description = "config";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
