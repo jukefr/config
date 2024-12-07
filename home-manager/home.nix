@@ -1,11 +1,5 @@
-{ pkgs, lib, hostname, username, system, ... }:
+{ pkgs, lib, hostname, username, customPkgs, ... }:
 let
-  custom-nixpkgs = import (builtins.fetchGit {
-    url = "https://github.com/jukefr/nixpkgs";
-    rev = "1c3b7302c0ffb3b7f172a794f9119b543d07e6b5";
-  }) {
-    inherit system;
-  };
   minTools = with pkgs; [
     tldr
     ncdu
@@ -154,8 +148,8 @@ in
     ++ tools
     ++ minDevTools
     ++ [
-      custom-nixpkgs.python311Packages.c-formatter-42
-      custom-nixpkgs.python311Packages.header42
+      customPkgs.python311Packages.c-formatter-42
+      customPkgs.python311Packages.header42
     ]
     ++ devTools
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiApps
@@ -164,7 +158,7 @@ in
   home.sessionVariables = {
     EDITOR = "hx";
     BROWSER = "firefox";
-    PYTHONPATH = "${custom-nixpkgs.python311Packages.c-formatter-42}/lib/python3.11/site-packages:$PYTHONPATH";
+    PYTHONPATH = "${customPkgs.python311Packages.c-formatter-42}/lib/python3.11/site-packages:$PYTHONPATH";
   };
 
   # programs.bash = {

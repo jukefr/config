@@ -3,21 +3,21 @@
 {
   imports =
     [
-      (import ./acme.nix { inherit pkgs lib hostname username system; })
-      (import ./tailscale.nix { inherit pkgs lib hostname username system; })
-      (import ./printing.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/acme.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/tailscale.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/printing.nix { inherit pkgs lib hostname username system; })
     ]
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") [
-      # (import ./plasma.nix { inherit pkgs lib hostname username system; })
-      (import ./gnome.nix { inherit pkgs lib hostname username system; })
-      (import ./steam.nix { inherit pkgs lib hostname username system; })
-      (import ./sunshine.nix { inherit pkgs lib hostname username system; })
-      (import ./pipewire.nix { inherit pkgs lib hostname username system; })
-      (import ./fix_gpu_test.nix { inherit pkgs lib hostname username system; })
+      # (import ./custom/plasma.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/gnome.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/steam.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/sunshine.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/pipewire.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/fix_gpu_test.nix { inherit pkgs lib hostname username system; })
     ]
     ++ lib.optionals (hostname == "nixos-oracle") [
-      (import ./headscale.nix { inherit pkgs lib hostname username system; })
-      (import ./minecraft.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/headscale.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/minecraft.nix { inherit pkgs lib hostname username system; })
     ];
 
 
