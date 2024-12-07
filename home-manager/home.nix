@@ -3,7 +3,9 @@ let
   custom-nixpkgs = import (builtins.fetchGit {
     url = "https://github.com/jukefr/nixpkgs";
     rev = "1c3b7302c0ffb3b7f172a794f9119b543d07e6b5";
-  }) { };
+  }) {
+    system = "x86_64-linux";
+  };
   minTools = with pkgs; [
     tldr
     ncdu

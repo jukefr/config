@@ -19,7 +19,7 @@
         };
       };
       homeConfigurations = {
-        user = home-manager.lib.homeManagerConfiguration {
+        "user@nixos-home" = home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
             system = "x86_64-linux";
             config.allowUnfree = true;
