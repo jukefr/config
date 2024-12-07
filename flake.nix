@@ -7,25 +7,44 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs =
-    { nixpkgs, home-manager, ... }:
-    {
-      nixosConfigurations = {
-        nixos-home = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
+  outputs = { nixpkgs, home-manager, ... }:
+    let
+      mkSystem = { system, hostname, username ? "user" }: {
+        ${hostname} = nixpkgs.lib.nixosSystem {
+          inherit system;
           modules = [
-            ./nixos/hosts/nixos-home/configuration.nix
+            ./nixos/hosts/${hostname}/configuration.nix
           ];
         };
       };
-      homeConfigurations = {
-        "user@nixos-home" = home-manager.lib.homeManagerConfiguration {
+      mkHome = { system, hostname, username ? "user" }: {
+        "${username}@${hostname}" = home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
-            system = "x86_64-linux";
+            inherit system;
             config.allowUnfree = true;
           };
-          modules = [ ./home-manager/home.nix ];
+          modules = [ 
+            ./home-manager/home.nix
+            {
+              _module.args = {
+                inherit hostname;
+                inherit username;
+                inherit system;
+              };
+            }
+          ];
         };
       };
+      systems = [
+        {
+          hostname = "nixos-home";
+          system = "x86_64-linux";
+          username = "user";
+        }
+      ];
+    in
+    {
+      nixosConfigurations = nixpkgs.lib.foldl' (acc: host: acc // (mkSystem host)) {} systems;
+      homeConfigurations = nixpkgs.lib.foldl' (acc: host: acc // (mkHome host)) {} systems;
     };
 }

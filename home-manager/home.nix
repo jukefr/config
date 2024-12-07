@@ -1,10 +1,10 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, hostname, username, system, ... }:
 let
   custom-nixpkgs = import (builtins.fetchGit {
     url = "https://github.com/jukefr/nixpkgs";
     rev = "1c3b7302c0ffb3b7f172a794f9119b543d07e6b5";
   }) {
-    system = "x86_64-linux";
+    inherit system;
   };
   minTools = with pkgs; [
     tldr
@@ -33,7 +33,6 @@ let
     pkg-config
     sysstat
     devbox
-    jetbrains.clion
     vim-full
     rustlings
     patchelf
@@ -53,7 +52,6 @@ let
     valgrind
     norminette
     stdenv
-    #glibc
     gnumake
     libbsd
     clang
@@ -127,11 +125,10 @@ let
     vscode
     obs-studio
     vesktop
+    jetbrains.clion
   ];
   guiGames = with pkgs; [
     # GAMES
-    # pkgs.lutris
-    # pkgs.steam
     mangohud
     gamemode
     prismlauncher
@@ -146,29 +143,23 @@ in
 
   home.username = "user";
   home.homeDirectory =
-    # if hostname == "localhost" then
-      # "/data/data/com.termux.nix/files/home"
-    # else if hostname == "nix-42" then
-    # "/mnt/nfs/homes/${username}"
-    # else
-      # "/home/${username}";
-      "/home/user";
+    if hostname == "localhost" then
+      "/data/data/com.termux.nix/files/home"
+    else
+      "/home/${username}";
   home.stateVersion = "24.11";
-  programs.home-manager.enable = true;
-  nixpkgs.config.allowUnfree = true;
 
   home.packages =
     minTools
     ++ tools
     ++ minDevTools
     ++ [
-      # c-formatter-42-nixpkgs.c-formatter-42
       custom-nixpkgs.python311Packages.c-formatter-42
       custom-nixpkgs.python311Packages.header42
     ]
     ++ devTools
-    ++ guiApps
-    ++ guiGames;
+    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiApps
+    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiGames;
 
   home.sessionVariables = {
     EDITOR = "hx";
@@ -192,4 +183,6 @@ in
       source = ./configs/.vimrc;
     };
   };
+
+  programs.home-manager.enable = true;
 }
