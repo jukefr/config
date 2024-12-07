@@ -1,29 +1,23 @@
 { config, lib, hostname, username, system, ... }:
 
-# let
-#   home-manager-source = builtins.fetchTarball {
-#     url = "https://github.com/nix-community/home-manager/archive/release-24.11.tar.gz";
-#   };
-# in
 {
   imports =
     [
-      # (import "${home-manager-source}/nixos")
-      ./acme.nix { inherit hostname username system; }
-      ./tailscale.nix { inherit hostname username system; }
-      ./printing.nix { inherit hostname username system; }
+      (import ./acme.nix { inherit hostname username system; })
+      (import ./tailscale.nix { inherit hostname username system; })
+      (import ./printing.nix { inherit hostname username system; })
     ]
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") [
-      # ./plasma.nix { inherit hostname username system; }
-      ./gnome.nix { inherit hostname username system; }
-      ./steam.nix { inherit hostname username system; }
-      ./sunshine.nix { inherit hostname username system; }
-      ./pipewire.nix { inherit hostname username system; }
-      ./fix_gpu_test.nix { inherit hostname username system; }
-    ];
+      # (import ./plasma.nix { inherit hostname username system; })
+      (import ./gnome.nix { inherit hostname username system; })
+      (import ./steam.nix { inherit hostname username system; })
+      (import ./sunshine.nix { inherit hostname username system; })
+      (import ./pipewire.nix { inherit hostname username system; })
+      (import ./fix_gpu_test.nix { inherit hostname username system; })
+    ]
     ++ lib.optionals (hostname == "nixos-oracle") [
-      ./headscale.nix { inherit hostname username system; }
-      ./minecraft.nix { inherit hostname username system; }
+      (import ./headscale.nix { inherit hostname username system; })
+      (import ./minecraft.nix { inherit hostname username system; })
     ];
 
 
@@ -43,7 +37,7 @@
   services.openssh.enable = true;
   services.openssh.settings.PermitRootLogin = "no";
   services.openssh.settings.PasswordAuthentication = false;
-  users.users.user = {
+  users.users."${username}" = {
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEw2w2QRlsB+7vF473xIgR9Iu9Hfppomv8/vChi0km0/ contact@juke.fr"
     ];

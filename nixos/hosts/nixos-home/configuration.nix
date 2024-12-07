@@ -2,13 +2,13 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, hostname, username, system, ... }:
+{ config, pkgs, lib, hostname, username, system, ... }:
 
 {
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ../../custom.nix { inherit hostname username system; }
+      (import ../../custom.nix { inherit config lib hostname username system; })
     ];
 
   # Bootloader.
@@ -50,7 +50,7 @@
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.user = {
+  users.users."${username}" = {
     isNormalUser = true;
     description = username;
     extraGroups = [ "networkmanager" "wheel" ];
