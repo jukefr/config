@@ -141,7 +141,6 @@ in
       "/data/data/com.termux.nix/files/home"
     else
       "/home/${username}";
-  home.stateVersion = "24.11";
 
   home.packages =
     minTools
@@ -179,4 +178,5 @@ in
   };
 
   programs.home-manager.enable = true;
+  home.stateVersion = "24.11";
 }
