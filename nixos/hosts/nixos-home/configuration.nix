@@ -8,7 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      (import ../../custom.nix { inherit config lib hostname username system; })
+      (import ../../custom.nix { inherit pkgs config lib hostname username system; })
     ];
 
   # Bootloader.

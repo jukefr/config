@@ -1,23 +1,23 @@
-{ config, lib, hostname, username, system, ... }:
+{ config, lib, pkgs, hostname, username, system, ... }:
 
 {
   imports =
     [
-      (import ./acme.nix { inherit hostname username system; })
-      (import ./tailscale.nix { inherit hostname username system; })
-      (import ./printing.nix { inherit hostname username system; })
+      (import ./acme.nix { inherit pkgs lib hostname username system; })
+      (import ./tailscale.nix { inherit pkgs lib hostname username system; })
+      (import ./printing.nix { inherit pkgs lib hostname username system; })
     ]
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") [
-      # (import ./plasma.nix { inherit hostname username system; })
-      (import ./gnome.nix { inherit hostname username system; })
-      (import ./steam.nix { inherit hostname username system; })
-      (import ./sunshine.nix { inherit hostname username system; })
-      (import ./pipewire.nix { inherit hostname username system; })
-      (import ./fix_gpu_test.nix { inherit hostname username system; })
+      # (import ./plasma.nix { inherit pkgs lib hostname username system; })
+      (import ./gnome.nix { inherit pkgs lib hostname username system; })
+      (import ./steam.nix { inherit pkgs lib hostname username system; })
+      (import ./sunshine.nix { inherit pkgs lib hostname username system; })
+      (import ./pipewire.nix { inherit pkgs lib hostname username system; })
+      (import ./fix_gpu_test.nix { inherit pkgs lib hostname username system; })
     ]
     ++ lib.optionals (hostname == "nixos-oracle") [
-      (import ./headscale.nix { inherit hostname username system; })
-      (import ./minecraft.nix { inherit hostname username system; })
+      (import ./headscale.nix { inherit pkgs lib hostname username system; })
+      (import ./minecraft.nix { inherit pkgs lib hostname username system; })
     ];
 
 

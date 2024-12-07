@@ -12,15 +12,11 @@
       mkSystem = { system, hostname, username ? "user" }: {
         ${hostname} = nixpkgs.lib.nixosSystem {
           inherit system;
+          specialArgs = {
+            inherit hostname username system;
+          };
           modules = [
             ./nixos/hosts/${hostname}/configuration.nix
-            {
-              _module.args = {
-                inherit hostname;
-                inherit username;
-                inherit system;
-              };
-            }
           ];
         };
       };
