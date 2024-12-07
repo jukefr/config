@@ -13,5 +13,6 @@
     ./fastfetch.nix
     ./ssh.nix
     # ./vim.nix
+    ./hyprland.nix
   ];
 }

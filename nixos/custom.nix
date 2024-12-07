@@ -9,7 +9,8 @@
     ]
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") [
       # (import ./custom/plasma.nix { inherit pkgs lib hostname username system; })
-      (import ./custom/gnome.nix { inherit pkgs lib hostname username system; })
+      # (import ./custom/gnome.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/hyprland.nix { inherit pkgs lib hostname username system; })
       (import ./custom/steam.nix { inherit pkgs lib hostname username system; })
       (import ./custom/sunshine.nix { inherit pkgs lib hostname username system; })
       (import ./custom/pipewire.nix { inherit pkgs lib hostname username system; })
