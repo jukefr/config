@@ -14,5 +14,6 @@
     ./ssh.nix
     # ./vim.nix
     ./hyprland.nix
+    ./waybar.nix
   ];
 }

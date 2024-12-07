@@ -31,6 +31,7 @@ let
     rustlings
     patchelf
     file
+    killall
   ];
   tools = with pkgs; [
     # TOOLS
@@ -120,6 +121,7 @@ let
     obs-studio
     vesktop
     jetbrains.clion
+    alacritty
   ];
   guiGames = with pkgs; [
     # GAMES

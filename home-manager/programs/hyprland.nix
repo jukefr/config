@@ -6,7 +6,8 @@
       "$mod" = "ALT";
       
       monitor = [
-        "eDP-1,1920x1080@60,0x0,1"
+        "eDP-1,3440x1440@60,0x0,1"
+        "eDP-2,3440x1440@60,0x1440,1"
       ];
 
       exec-once = [
@@ -36,6 +37,12 @@
         "$mod SHIFT, l, movewindow, r"
         "$mod SHIFT, k, movewindow, u"
         "$mod SHIFT, j, movewindow, d"
+
+        # Resize windows with Alt + Ctrl + Vim keys
+        "$mod CTRL, h, resizeactive, -20 0"
+        "$mod CTRL, l, resizeactive, 20 0"
+        "$mod CTRL, k, resizeactive, 0 -20"
+        "$mod CTRL, j, resizeactive, 0 20"
         
         # Switch workspaces
         "$mod, 1, workspace, 1"
@@ -75,10 +82,12 @@
 
       decoration = {
         rounding = 10;
-        blur = true;
-        blur_size = 3;
-        blur_passes = 1;
-        blur_new_optimizations = true;
+        blur = {
+          enabled = true;
+          size = 3;
+          passes = 1;
+          new_optimizations = true;
+        };
       };
 
       animations = {
@@ -98,9 +107,9 @@
         preserve_split = true;
       };
 
-      master = {
-        new_is_master = true;
-      };
+      # master = {
+      #   new_is_master = true;
+      # };
 
       gestures = {
         workspace_swipe = true;
