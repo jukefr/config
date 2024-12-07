@@ -1,14 +1,14 @@
-{ config, ... }:
+{ config, hostname, ... }:
 {
   wayland.windowManager.hyprland = {
     enable = true;
     settings = {
       "$mod" = "ALT";
       
-      monitor = [
+      monitor = if hostname == "nixos-home" then [
         "eDP-1,3440x1440@60,0x0,1"
         "eDP-2,3440x1440@60,0x1440,1"
-      ];
+      ] else [];
 
       exec-once = [
         "waybar"

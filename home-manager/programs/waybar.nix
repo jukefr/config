@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, hostname, ... }:
 
 {
   programs.waybar = {
@@ -52,6 +52,7 @@
           critical-threshold = 80;
           format = "{temperatureC}°C {icon}";
           format-icons = ["" "" ""];
+          hwmon-path = if hostname == "nixos-home" then "/sys/class/hwmon/hwmon1/temp1_input" else null;
         };
 
         "battery" = {
@@ -96,8 +97,9 @@
         };
 
         "tray" = {
-          icon-size = 21;
+          icon-size = 16;
           spacing = 10;
+          show-passive-items = true;
         };
       };
     };
@@ -112,7 +114,7 @@
       }
 
       window#waybar {
-        background: rgba(21, 18, 27, 0.8);
+        background: rgba(21, 18, 27, 0.0);
         color: #cdd6f4;
       }
 
@@ -164,7 +166,7 @@
       #memory,
       #cpu,
       #temperature {
-        background: #1e1e2e;
+        background: rgba(30, 30, 46, 0.9);
         padding: 0px 10px;
         margin: 3px 0px;
         margin-top: 10px;
@@ -176,7 +178,7 @@
       }
 
       #workspaces {
-        background: #1e1e2e;
+        background: rgba(30, 30, 46, 0.6);
         border-radius: 10px;
         margin-left: 10px;
         padding-right: 0px;
@@ -225,8 +227,19 @@
       }
 
       #tray {
+        background: rgba(30, 30, 46, 0.6);
         border-radius: 10px;
         margin-right: 10px;
+        padding: 0 10px;
+      }
+
+      #tray > .passive {
+        -gtk-icon-effect: dim;
+      }
+
+      #tray > .needs-attention {
+        -gtk-icon-effect: highlight;
+        background-color: #eb4d4b;
       }
 
       #pulseaudio {

@@ -123,6 +123,7 @@ let
     jetbrains.clion
     alacritty
     pavucontrol
+    dolphin
   ];
   guiGames = with pkgs; [
     # GAMES
