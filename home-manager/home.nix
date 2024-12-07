@@ -122,6 +122,7 @@ let
     vesktop
     jetbrains.clion
     alacritty
+    pavucontrol
   ];
   guiGames = with pkgs; [
     # GAMES

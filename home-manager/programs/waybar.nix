@@ -11,7 +11,7 @@
         spacing = 4;
         modules-left = ["hyprland/workspaces" "hyprland/window"];
         modules-center = ["clock"];
-        modules-right = ["pulseaudio" "network" "cpu" "memory" "temperature" "battery" "tray"];
+        modules-right = ["pulseaudio" "network" "cpu" "memory" "temperature" "tray"];
 
         "hyprland/workspaces" = {
           format = "{icon}";
