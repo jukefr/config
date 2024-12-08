@@ -16,7 +16,7 @@
             "DP-5,3440x1440@60,0x0,1"
           ]
         else if hostname == "nixos-vm" then
-          [ "Virtual-1,1920x1080,0x0,1" ]
+          [ "Virtual-1,1920x1080@59.95,0x0,1" ]
         else
           [ ];
 
