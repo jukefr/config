@@ -7,7 +7,6 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     shellAliases = {
-      ll = "ls -l";
       update = "nix-channel --update && home-manager switch";
       system-update = "sudo nix-channel --update && sudo nixos-rebuild switch";
       cca = "cc -Wall -Wextra -Werror";
@@ -18,6 +17,9 @@
       rm = "trash";
       tailscale-login = "sudo tailscale up --login-server https://headscale.juke.fr/";
       "42run" = "ls *.c | entr -s -c 'norminette && cc -Wall -Wextra -Werror -o main ./*.c && echo \"===START===\" && ./main && echo \"===END===\" && rm main'";
+      ls = "eza";
+      ll = "eza -l";
+      cat = "bat";
     };
     history = {
       size = 10000;

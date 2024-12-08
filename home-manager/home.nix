@@ -41,6 +41,7 @@ let
     file
     killall
     argparse
+    eza
   ];
   tools = with pkgs; [
     # TOOLS
