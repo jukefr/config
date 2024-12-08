@@ -42,6 +42,7 @@ let
     killall
     argparse
     gvfs
+    yazi
   ];
   tools = with pkgs; [
     # TOOLS

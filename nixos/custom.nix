@@ -42,6 +42,8 @@
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEw2w2QRlsB+7vF473xIgR9Iu9Hfppomv8/vChi0km0/ contact@juke.fr"
     ];
+    shell = pkgs.zsh;
+    ignoreShellProgramCheck = true;
   };
 
   # Virt-Manager
@@ -49,8 +51,8 @@
   programs.virt-manager.enable = true;
 
   # Virtualbox
-  virtualisation.virtualbox.host.enable = true;
-  users.extraGroups.vboxusers.members = [ username ];
+  # virtualisation.virtualbox.host.enable = true;
+  # users.extraGroups.vboxusers.members = [ username ];
 
   # Trusted Users
   nix.settings.trusted-users = [
