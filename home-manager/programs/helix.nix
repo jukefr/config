@@ -4,7 +4,7 @@
   programs.helix = {
     enable = true;
     settings = {
-      theme = "dracula";
+      theme = "base16_default";
       editor = {
         bufferline = "multiple";
         indent-guides = {

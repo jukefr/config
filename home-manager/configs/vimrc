@@ -25,6 +25,9 @@ Plug 'puremourning/vimspector'
 " 42 Header
 Plug '42Paris/42header'
 
+" Pywal
+Plug 'dylanaraps/wal.vim'
+
 call plug#end()
 
 let g:user42 = 'kjullien'
@@ -40,7 +43,7 @@ set tabstop=4
 set shiftwidth=4
 set noexpandtab
 
-colorscheme dracula 
+colorscheme wal
 
 "map <leader>d :call CocAction('jumpDefinition', v:false)<CR>
 set backspace=indent,eol,start
