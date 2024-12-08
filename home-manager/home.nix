@@ -229,8 +229,8 @@ in
     ".config/alacritty/alacritty.toml" = {
       source = ./configs/alacritty.toml;
     };
-    ".config/wallpaper.jpg" = {
-      source = ./configs/wallpaper.jpg;
+    ".config/wallpaper.png" = {
+      source = ./configs/wallpaper.png;
     };
   };
 
