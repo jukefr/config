@@ -5,6 +5,10 @@
     settings = {
       "$mod" = "ALT";
 
+      misc = {
+        middle_click_paste = false;
+      };
+
       monitor =
         if hostname == "nixos-home" then
           [
@@ -20,7 +24,7 @@
         "dunst"
         "swww init"
         # "swww clear 282a36"
-        "swww img ~/.config/wallpaper.jpg"
+        "swww img ~/.config/wallpaper.png"
       ];
 
       bind = [
@@ -32,6 +36,8 @@
         "$mod, D, exec, wofi --show drun" # Changed to Alt+D like i3/dwm
         "$mod, P, pseudo"
         "$mod, J, togglesplit"
+
+        "$mod, mouse:274, movewindow"
 
         # Move focus with Alt + Vim keys
         "$mod, h, movefocus, l"
