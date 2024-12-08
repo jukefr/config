@@ -78,3 +78,10 @@ background = "#282a36"
 [window.padding]
 x = 10
 y = 10
+
+[font.normal]
+family = "ComicShannsMonoNerdFontMono"
+style = "Regular"
+
+[font]
+size = 14

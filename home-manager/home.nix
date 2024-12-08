@@ -44,6 +44,7 @@ let
     gvfs
     yazi
     ueberzugpp
+    nerdfonts
   ];
   tools = with pkgs; [
     # TOOLS
@@ -143,6 +144,7 @@ let
     hyprpanel
     nwg-look
     libsForQt5.qt5ct
+    themechanger
     dracula-theme
     dracula-qt5-theme
     dracula-icon-theme
