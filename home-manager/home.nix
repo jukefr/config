@@ -104,6 +104,7 @@ let
     btop
     matugen
     numix-cursor-theme
+    pywalfox-native
   ];
   devTools = with pkgs; [
     # PYTHON DEV

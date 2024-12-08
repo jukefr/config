@@ -23,6 +23,7 @@
       exec-once = [
         # "waybar"
         "udiskie"
+        "pywalfox install && pywalfox start"
         "hyprpanel"
         "dunst"
         "swww init"
