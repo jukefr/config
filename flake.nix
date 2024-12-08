@@ -89,6 +89,11 @@
           system = "x86_64-linux";
           username = "user";
         }
+	{
+	  hostname = "nixos-vm";
+	  system = "x86_64-linux";
+	  username = "user";
+	}
       ];
     in
     {
