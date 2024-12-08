@@ -85,6 +85,7 @@
       # (import ./custom/fix_gpu_test.nix { inherit pkgs lib hostname username system; })
       (import ./custom/nvidia.nix {
         inherit
+          config
           pkgs
           lib
           hostname
