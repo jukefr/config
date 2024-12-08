@@ -12,8 +12,8 @@
       monitor =
         if hostname == "nixos-home" then
           [
-            "DP-1,3440x1440@60,0x1440,1"
-            "DP-2,3440x1440@60,0x0,1"
+            "DP-6,3440x1440@60,0x1440,1"
+            "DP-5,3440x1440@60,0x0,1"
           ]
         else
           [ ];
@@ -37,7 +37,7 @@
         "$mod, P, pseudo"
         "$mod, J, togglesplit"
 
-        "$mod, mouse:274, movewindow"
+        "$mod, mouse:272, movewindow"
 
         # Move focus with Alt + Vim keys
         "$mod, h, movefocus, l"

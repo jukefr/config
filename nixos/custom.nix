@@ -63,6 +63,7 @@
 
   # Nvidia
   hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.production;
+  services.xserver.videoDrivers = ["nvidia"];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 }
