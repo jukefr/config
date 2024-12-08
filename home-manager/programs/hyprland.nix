@@ -19,7 +19,8 @@
         "hyprpanel"
         "dunst"
         "swww init"
-        "swww clear 282a36"
+        # "swww clear 282a36"
+        "swww img ~/.config/wallpaper.jpg"
       ];
 
       bind = [
