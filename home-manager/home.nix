@@ -93,6 +93,17 @@ let
     dracula-theme
     dracula-qt5-theme
     dracula-icon-theme
+    python312Packages.gpustat
+    pywal
+    power-profiles-daemon
+    grimblast
+    gpu-screen-recorder
+    hyprpicker
+    hyprsunset
+    hypridle
+    btop
+    matugen
+    numix-cursor-theme
   ];
   devTools = with pkgs; [
     # PYTHON DEV
@@ -217,6 +228,9 @@ in
     };
     ".config/alacritty/alacritty.toml" = {
       source = ./configs/alacritty.toml;
+    };
+    ".config/wallpaper.jpg" = {
+      source = ./configs/wallpaper.jpg;
     };
   };
 
