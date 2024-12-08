@@ -6,7 +6,7 @@
     extraConfig = ''
       Host oracle
       User user
-      Hostname nixos-oracle.net.juke.fr
+      Hostname nixos-oracle.hs.juke.fr
       PasswordAuthentication no
       ForwardAgent yes
       RequestTTY yes
@@ -14,7 +14,7 @@
 
       Host thinkpad
       User user
-      Hostname nixos-thinkpad.net.juke.fr
+      Hostname nixos-thinkpad.hs.juke.fr
       PasswordAuthentication no
       ForwardAgent yes
       RequestTTY yes
@@ -22,14 +22,14 @@
 
       Host home
       User user
-      Hostname nixos-home.net.juke.fr
+      Hostname nixos-home.hs.juke.fr
       PasswordAuthentication no
       ForwardAgent yes
       RequestTTY yes
       RemoteCommand zsh
 
       Host phone
-      Hostname localhost.net.juke.fr
+      Hostname localhost.hs.juke.fr
       PasswordAuthentication no
       ForwardAgent yes
       RequestTTY yes
@@ -37,7 +37,7 @@
 
       Host vm
       User user
-      Hostname nixos-vm.net.juke.fr
+      Hostname nixos-vm.hs.juke.fr
       PasswordAuthentication no
       ForwardAgent yes
       RequestTTY yes
