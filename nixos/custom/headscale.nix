@@ -10,15 +10,17 @@ in
       address = "127.0.0.1";
       port = 8085;
       settings = {
-        dns_config = {
-          override_local_dns = true;
+        dns = {
           base_domain = domain;
+          search_domains = [ "hs.${domain}" ];
+          nameservers = {
+            global = [
+              "1.1.1.1"
+              "9.9.9.9"
+            ];
+          };
+          override_local_dns = true;
           magic_dns = true;
-          domains = [ "hs.${domain}" ];
-          nameservers = [
-            "1.1.1.1"
-            "9.9.9.9"
-          ];
         };
         server_url = "https://headscale.${domain}";
         metrics_listen_addr = "127.0.0.1:8095";
