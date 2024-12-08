@@ -2,6 +2,7 @@
 let
   domain = "juke.fr";
   derpPort = 3478;
+  baseDomain = "hs.juke.fr";
 in
 {
   services = {
@@ -11,8 +12,8 @@ in
       port = 8085;
       settings = {
         dns = {
-          base_domain = domain;
-          search_domains = [ "hs.${domain}" ];
+          base_domain = baseDomain;
+          search_domains = [ baseDomain ];
           nameservers = {
             global = [
               "1.1.1.1"
