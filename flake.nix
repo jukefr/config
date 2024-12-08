@@ -23,7 +23,7 @@
       home-manager,
       custom-nixpkgs,
       funcheck,
-      hyprpanel
+      hyprpanel,
     }:
     let
       mkSystem =
@@ -42,9 +42,7 @@
                 config.allowUnfree = true;
               };
             };
-            modules = [
-              ./nixos/hosts/${hostname}/configuration.nix
-            ];
+            modules = [ ./nixos/hosts/${hostname}/configuration.nix ];
           };
         };
 
@@ -58,9 +56,7 @@
           "${username}@${hostname}" = home-manager.lib.homeManagerConfiguration {
             pkgs = import nixpkgs {
               inherit system;
-              overlays = [
-                hyprpanel.overlay
-              ];
+              overlays = [ hyprpanel.overlay ];
               config.allowUnfree = true;
             };
             modules = [
@@ -89,11 +85,16 @@
           system = "x86_64-linux";
           username = "user";
         }
-	{
-	  hostname = "nixos-vm";
-	  system = "x86_64-linux";
-	  username = "user";
-	}
+        {
+          hostname = "nixos-vm";
+          system = "x86_64-linux";
+          username = "user";
+        }
+        {
+          hostname = "nixos-oracle";
+          system = "aarch64-linux";
+          username = "user";
+        }
       ];
     in
     {
