@@ -1,26 +1,129 @@
-{ config, lib, pkgs, hostname, username, system, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  hostname,
+  username,
+  system,
+  ...
+}:
 
 {
   imports =
     [
-      (import ./custom/acme.nix { inherit pkgs lib hostname username system; })
-      (import ./custom/tailscale.nix { inherit pkgs lib hostname username system; })
-      (import ./custom/printing.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/acme.nix {
+        inherit
+          pkgs
+          lib
+          hostname
+          username
+          system
+          ;
+      })
+      (import ./custom/tailscale.nix {
+        inherit
+          pkgs
+          lib
+          hostname
+          username
+          system
+          ;
+      })
+      (import ./custom/printing.nix {
+        inherit
+          pkgs
+          lib
+          hostname
+          username
+          system
+          ;
+      })
     ]
-    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") [
-      # (import ./custom/plasma.nix { inherit pkgs lib hostname username system; })
-      # (import ./custom/gnome.nix { inherit pkgs lib hostname username system; })
-      (import ./custom/hyprland.nix { inherit pkgs lib hostname username system; })
-      (import ./custom/steam.nix { inherit pkgs lib hostname username system; })
-      (import ./custom/sunshine.nix { inherit pkgs lib hostname username system; })
-      (import ./custom/pipewire.nix { inherit pkgs lib hostname username system; })
-      (import ./custom/fix_gpu_test.nix { inherit pkgs lib hostname username system; })
+    ++
+      lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad" || hostname == "nixos-vm")
+        [
+          # (import ./custom/plasma.nix { inherit pkgs lib hostname username system; })
+          # (import ./custom/gnome.nix { inherit pkgs lib hostname username system; })
+          (import ./custom/hyprland.nix {
+            inherit
+              pkgs
+              lib
+              hostname
+              username
+              system
+              ;
+          })
+          (import ./custom/steam.nix {
+            inherit
+              pkgs
+              lib
+              hostname
+              username
+              system
+              ;
+          })
+          (import ./custom/sunshine.nix {
+            inherit
+              pkgs
+              lib
+              hostname
+              username
+              system
+              ;
+          })
+          (import ./custom/pipewire.nix {
+            inherit
+              pkgs
+              lib
+              hostname
+              username
+              system
+              ;
+          })
+        ]
+    ++ lib.optionals (hostname == "nixos-home") [
+      # (import ./custom/fix_gpu_test.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/nvidia.nix {
+        inherit
+          pkgs
+          lib
+          hostname
+          username
+          system
+          ;
+      })
+    ]
+    ++ lib.optionals (hostname == "nixos-vm") [
+      (import ./custom/qemu.nix {
+        inherit
+          pkgs
+          lib
+          hostname
+          username
+          system
+          ;
+      })
     ]
     ++ lib.optionals (hostname == "nixos-oracle") [
-      (import ./custom/headscale.nix { inherit pkgs lib hostname username system; })
-      (import ./custom/minecraft.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/headscale.nix {
+        inherit
+          pkgs
+          lib
+          hostname
+          username
+          system
+          ;
+      })
+      (import ./custom/minecraft.nix {
+        inherit
+          pkgs
+          lib
+          hostname
+          username
+          system
+          ;
+      })
     ];
-
 
   # Hostname Config
   networking.nameservers = [
@@ -61,9 +164,8 @@
     "@wheel"
   ];
 
-  # Nvidia
-  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.production;
-  services.xserver.videoDrivers = ["nvidia"];
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 }

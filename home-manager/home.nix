@@ -201,8 +201,8 @@ in
       customPkgs.python311Packages.header42
     ]
     ++ devTools
-    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") hyprland
-    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiApps
+    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad" || hostname == "nixos-vm") hyprland
+    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad" || hostname == "nixos-vm") guiApps
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiGames;
 
   home.sessionVariables = {
