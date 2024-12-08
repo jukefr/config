@@ -36,6 +36,7 @@
       RemoteCommand zsh
 
       Host vm
+      User user
       Hostname nixos-vm.net.juke.fr
       PasswordAuthentication no
       ForwardAgent yes
