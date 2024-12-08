@@ -9,11 +9,11 @@
     enable = true;
 
     displayManager.gdm.enable = true;
-
-    # AutoLogin
-    displayManager.autoLogin.enable = true;
-    displayManager.autoLogin.user = username;
   };
+
+  # AutoLogin
+  services.displayManager.autoLogin.enable = true;
+  services.displayManager.autoLogin.user = username;
 
   # AutoLogin Fix
   systemd.services."getty@tty1".enable = false;

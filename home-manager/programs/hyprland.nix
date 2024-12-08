@@ -12,7 +12,7 @@
       monitor =
         if hostname == "nixos-home" then
           [
-            "DP-6,3440x1440@60,0x1440,1"
+            "DP-6,3440x1440@60,0x-1440,1"
             "DP-5,3440x1440@60,0x0,1"
           ]
         else
