@@ -147,6 +147,7 @@
     ];
     shell = pkgs.zsh;
     ignoreShellProgramCheck = true;
+    extraGroups = [ "libvirtd" ];
   };
 
   # Virt-Manager
@@ -168,4 +169,6 @@
     "nix-command"
     "flakes"
   ];
+
+  hardware.opengl.enable = true;
 }

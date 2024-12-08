@@ -30,4 +30,8 @@
 
   # Enable dbus
   services.dbus.enable = true;
+
+  # Disk stuff
+  services.gvfs.enable = true;
+  services.udisks2.enable = true;
 }

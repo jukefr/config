@@ -22,6 +22,7 @@
 
       exec-once = [
         # "waybar"
+        "udiskie"
         "hyprpanel"
         "dunst"
         "swww init"
