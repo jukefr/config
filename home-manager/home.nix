@@ -1,4 +1,12 @@
-{ pkgs, lib, hostname, username, customPkgs, funcheck, ... }:
+{
+  pkgs,
+  lib,
+  hostname,
+  username,
+  customPkgs,
+  funcheck,
+  ...
+}:
 let
   minTools = with pkgs; [
     tldr
@@ -33,6 +41,7 @@ let
     file
     killall
     argparse
+    gvfs
   ];
   tools = with pkgs; [
     # TOOLS
@@ -127,9 +136,14 @@ let
     jetbrains.clion
     alacritty
     pavucontrol
-    dolphin
+    xfce.thunar
     fontforge
-    
+    hyprpanel
+    nwg-look
+    libsForQt5.qt5ct
+    dracula-theme
+    dracula-qt5-theme
+    dracula-icon-theme
   ];
   guiGames = with pkgs; [
     # GAMES
@@ -147,10 +161,7 @@ in
 
   home.username = username;
   home.homeDirectory =
-    if hostname == "localhost" then
-      "/data/data/com.termux.nix/files/home"
-    else
-      "/home/${username}";
+    if hostname == "localhost" then "/data/data/com.termux.nix/files/home" else "/home/${username}";
 
   home.packages =
     minTools
@@ -185,8 +196,12 @@ in
     ".vimrc" = {
       source = ./configs/.vimrc;
     };
-    ".config/wallpaper.jpg" = {
-      source = ./configs/wallpaper.jpg;
+    ".local/share/fonts" = {
+      source = ./configs/fonts;
+      recursive = true;
+    };
+    ".config/alacritty/alacritty.toml" = {
+      source = ./configs/alacritty.toml;
     };
   };
 

@@ -4,14 +4,19 @@
     enable = true;
     settings = {
       "$mod" = "ALT";
-      
-      monitor = if hostname == "nixos-home" then [
-        "DP-1,3440x1440@60,0x1440,1"
-        "DP-2,3440x1440@60,0x0,1"
-      ] else [];
+
+      monitor =
+        if hostname == "nixos-home" then
+          [
+            "DP-1,3440x1440@60,0x1440,1"
+            "DP-2,3440x1440@60,0x0,1"
+          ]
+        else
+          [ ];
 
       exec-once = [
-        "waybar"
+        # "waybar"
+        "hyprpanel"
         "dunst"
         "swww init"
         "swww clear 282a36"
@@ -20,19 +25,19 @@
       bind = [
         "$mod, Return, exec, alacritty"
         "$mod, Q, killactive"
-        "$mod SHIFT, M, exit"  # Changed to require Shift to prevent accidental exits
+        "$mod SHIFT, M, exit" # Changed to require Shift to prevent accidental exits
         "$mod, E, exec, dolphin"
         "$mod, Space, togglefloating"
-        "$mod, D, exec, wofi --show drun"  # Changed to Alt+D like i3/dwm
+        "$mod, D, exec, wofi --show drun" # Changed to Alt+D like i3/dwm
         "$mod, P, pseudo"
         "$mod, J, togglesplit"
-        
+
         # Move focus with Alt + Vim keys
         "$mod, h, movefocus, l"
         "$mod, l, movefocus, r"
         "$mod, k, movefocus, u"
         "$mod, j, movefocus, d"
-        
+
         # Move windows with Alt + Shift + Vim keys
         "$mod SHIFT, h, movewindow, l"
         "$mod SHIFT, l, movewindow, r"
@@ -44,7 +49,7 @@
         "$mod CTRL, l, resizeactive, 20 0"
         "$mod CTRL, k, resizeactive, 0 -20"
         "$mod CTRL, j, resizeactive, 0 20"
-        
+
         # Switch workspaces
         "$mod, 1, workspace, 1"
         "$mod, 2, workspace, 2"
@@ -55,7 +60,7 @@
         "$mod, 7, workspace, 7"
         "$mod, 8, workspace, 8"
         "$mod, 9, workspace, 9"
-        
+
         # Move active window to workspace
         "$mod SHIFT, 1, movetoworkspace, 1"
         "$mod SHIFT, 2, movetoworkspace, 2"
@@ -66,7 +71,7 @@
         "$mod SHIFT, 7, movetoworkspace, 7"
         "$mod SHIFT, 8, movetoworkspace, 8"
         "$mod SHIFT, 9, movetoworkspace, 9"
-        
+
         # Screenshots
         "$mod, S, exec, grim -g \"$(slurp)\" - | wl-copy"
         "$mod SHIFT, S, exec, grim -g \"$(slurp)\""
