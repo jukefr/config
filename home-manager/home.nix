@@ -233,6 +233,12 @@ in
     ".config/wallpaper.png" = {
       source = ./configs/wallpaper.png;
     };
+    ".config/gtk-3.0/gtk.css" = {
+      source = ./configs/gtk.css;
+    };
+    ".config/gtk-4.0/gtk.css" = {
+      source = ./configs/gtk.css;
+    };
   };
 
   programs.home-manager.enable = true;
