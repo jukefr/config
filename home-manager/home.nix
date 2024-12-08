@@ -202,8 +202,12 @@ in
       customPkgs.python311Packages.header42
     ]
     ++ devTools
-    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad" || hostname == "nixos-vm") hyprland
-    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad" || hostname == "nixos-vm") guiApps
+    ++ lib.optionals (
+      hostname == "nixos-home" || hostname == "nixos-thinkpad" || hostname == "nixos-vm"
+    ) hyprland
+    ++ lib.optionals (
+      hostname == "nixos-home" || hostname == "nixos-thinkpad" || hostname == "nixos-vm"
+    ) guiApps
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiGames;
 
   home.sessionVariables = {
@@ -238,6 +242,10 @@ in
     };
     ".config/gtk-4.0/gtk.css" = {
       source = ./configs/gtk.css;
+    };
+    ".config/matugen" = {
+      source = ./configs/matugen;
+      recursive = true;
     };
   };
 

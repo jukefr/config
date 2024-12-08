@@ -24,6 +24,7 @@
 
       exec-once = [
         # "waybar"
+        "matugen -c ~/.config/matugen/config.toml image ~/.config/wallpaper.png"
         "udiskie"
         "pywalfox install && pywalfox start"
         "hyprpanel"
