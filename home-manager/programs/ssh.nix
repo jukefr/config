@@ -34,6 +34,14 @@
       ForwardAgent yes
       RequestTTY yes
       RemoteCommand zsh
+
+      Host vm
+      Hostname nixos-vm.net.juke.fr
+      PasswordAuthentication no
+      ForwardAgent yes
+      RequestTTY yes
+      RemoteCommand zsh
+
     '';
   };
 }
