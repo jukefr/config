@@ -19,22 +19,6 @@
   systemd.services."getty@tty1".enable = false;
   systemd.services."autovt@tty1".enable = false;
 
-  # Enable common Wayland programs
-  environment.systemPackages = with pkgs; [
-    waybar            # Status bar
-    wofi              # Application launcher
-    dunst             # Notification daemon
-    swww              # Wallpaper daemon
-    grim              # Screenshot utility
-    slurp             # Screen area selection
-    wl-clipboard      # Clipboard utilities
-    swaylock-effects  # Screen locker
-    swayidle          # Idle management daemon
-    wlsunset          # Day/night gamma adjustment
-    brightnessctl     # Brightness control
-    pamixer           # PulseAudio CLI
-  ];
-
   # Enable XDG portal
   xdg.portal = {
     enable = true;

@@ -41,10 +41,6 @@ let
     file
     killall
     argparse
-    gvfs
-    yazi
-    ueberzugpp
-    nerdfonts
   ];
   tools = with pkgs; [
     # TOOLS
@@ -68,6 +64,35 @@ let
     vscode-extensions.ms-vscode.cpptools
     vscode-extensions.vadimcn.vscode-lldb
     # funcheck.packages.${pkgs.system}.default # no workie
+  ];
+  hyprland = with pkgs; [
+    waybar # Status bar
+    wofi # Application launcher
+    dunst # Notification daemon
+    swww # Wallpaper daemon
+    grim # Screenshot utility
+    slurp # Screen area selection
+    wl-clipboard # Clipboard utilities
+    swaylock-effects # Screen locker
+    swayidle # Idle management daemon
+    wlsunset # Day/night gamma adjustment
+    brightnessctl # Brightness control
+    pamixer # PulseAudio CLI
+    gvfs
+    yazi
+    ueberzugpp
+    nerdfonts
+    alacritty
+    pavucontrol
+    xfce.thunar
+    fontforge
+    hyprpanel
+    nwg-look
+    libsForQt5.qt5ct
+    themechanger
+    dracula-theme
+    dracula-qt5-theme
+    dracula-icon-theme
   ];
   devTools = with pkgs; [
     # PYTHON DEV
@@ -137,17 +162,6 @@ let
     obs-studio
     vesktop
     jetbrains.clion
-    alacritty
-    pavucontrol
-    xfce.thunar
-    fontforge
-    hyprpanel
-    nwg-look
-    libsForQt5.qt5ct
-    themechanger
-    dracula-theme
-    dracula-qt5-theme
-    dracula-icon-theme
   ];
   guiGames = with pkgs; [
     # GAMES
@@ -176,6 +190,7 @@ in
       customPkgs.python311Packages.header42
     ]
     ++ devTools
+    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") hyprland
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiApps
     ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiGames;
 
