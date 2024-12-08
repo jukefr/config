@@ -198,11 +198,7 @@ in
       recursive = true;
     };
     ".vimrc" = {
-      source = ./configs/.vimrc;
-    };
-    ".local/share/fonts" = {
-      source = ./configs/fonts;
-      recursive = true;
+      source = ./configs/vimrc;
     };
     ".config/alacritty/alacritty.toml" = {
       source = ./configs/alacritty.toml;
