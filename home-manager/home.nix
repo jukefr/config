@@ -43,6 +43,7 @@ let
     argparse
     gvfs
     yazi
+    ueberzugpp
   ];
   tools = with pkgs; [
     # TOOLS
