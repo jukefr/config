@@ -1,17 +1,142 @@
-{ hostname, username, system, isGui, config, lib, pkgs, ... }:
+{
+  hostname,
+  username,
+  system,
+  isGui,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
-    (import ./git.nix { inherit hostname username system isGui config lib pkgs  ; })
-    (import ./zsh.nix { inherit hostname username system isGui config lib pkgs; })
-    (import ./helix.nix { inherit hostname username system isGui config lib pkgs; })
-    (import ./btop.nix { inherit hostname username system isGui config lib pkgs; })
-    (import ./bat.nix { inherit hostname username system isGui config lib pkgs; })
-    (import ./aria2.nix { inherit hostname username system isGui config lib pkgs; })
-    (import ./fd.nix { inherit hostname username system isGui config lib pkgs; })
-    (import ./ripgrep.nix { inherit hostname username system isGui config lib pkgs; })
-      (import ./fastfetch.nix { inherit hostname username system isGui config lib pkgs; })
-    (import ./ssh.nix { inherit hostname username system isGui config lib pkgs; })
-    (import ./hyprland.nix { inherit hostname username system isGui config lib pkgs; })
+    (import ./git.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./zsh.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./helix.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./btop.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./bat.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./aria2.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./fd.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./ripgrep.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./fastfetch.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./ssh.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./hyprland.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./spicetify.nix {
+      inherit
+        lib
+        isGui
+        ;
+    })
   ];
 }

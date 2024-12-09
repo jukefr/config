@@ -18,6 +18,9 @@
     funcheck.flake = true;
 
     hyprpanel.url = "github:Jas-SinghFSU/HyprPanel";
+
+    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+    spicetify-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -29,6 +32,7 @@
       funcheck,
       hyprpanel,
       nix-on-droid,
+      spicetify-nix,
     }:
     let
       mkSystem =
@@ -76,22 +80,21 @@
             };
             modules = [
               ./home-manager/home.nix
-              {
-                _module.args = {
-                  inherit
-                    hostname
-                    username
-                    system
-                    isGui
-                    funcheck
-                    ;
-                  customPkgs = import custom-nixpkgs {
-                    inherit system;
-                    config.allowUnfree = true;
-                  };
-                };
-              }
             ];
+            extraSpecialArgs = {
+              inherit
+                hostname
+                username
+                system
+                isGui
+                funcheck
+                spicetify-nix
+                ;
+              customPkgs = import custom-nixpkgs {
+                inherit system;
+                config.allowUnfree = true;
+              };
+            };
           };
         };
 

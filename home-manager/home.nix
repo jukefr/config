@@ -8,6 +8,7 @@
   system,
   customPkgs,
   funcheck,
+  spicetify-nix,
   ...
 }:
 let
@@ -160,7 +161,6 @@ let
     discord
     protonvpn-gui
     bambu-studio
-    spotify
     vlc
     xournalpp
     reaper
@@ -182,7 +182,20 @@ let
 in
 {
   # IMPORTS - conifig is calculated after all imports so you cant do conditionnals in imports
-  imports = [ (import ./programs { inherit hostname username system isGui config lib pkgs; }) ];
+  imports = [
+    (import ./programs {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    spicetify-nix.homeManagerModules.default
+  ];
 
   home.username = username;
   home.homeDirectory =
@@ -211,6 +224,8 @@ in
   #     . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
   #   '';
   # };
+
+
 
   home.file = {
     ".local/bin" = {
