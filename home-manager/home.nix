@@ -35,7 +35,6 @@ let
     unzip
     pkg-config
     sysstat
-    devbox
     vim-full
     rustlings
     patchelf
@@ -44,13 +43,9 @@ let
     argparse
     eza
     screen
-  ];
-  tools = with pkgs; [
-    # TOOLS
+    yazi
     hexyl
     radare2
-    boinc
-    python311Packages.fontforge
   ];
   minDevTools = with pkgs; [
     # C/C++ DEV
@@ -67,52 +62,7 @@ let
     vscode-extensions.ms-vscode.cpptools
     vscode-extensions.vadimcn.vscode-lldb
     # funcheck.packages.${pkgs.system}.default # no workie
-  ];
-  hyprland = with pkgs; [
-    waybar # Status bar
-    wofi # Application launcher
-    dunst # Notification daemon
-    swww # Wallpaper daemon
-    grim # Screenshot utility
-    slurp # Screen area selection
-    wl-clipboard # Clipboard utilities
-    swaylock-effects # Screen locker
-    swayidle # Idle management daemon
-    wlsunset # Day/night gamma adjustment
-    brightnessctl # Brightness control
-    pamixer # PulseAudio CLI
-    gvfs
-    yazi
-    ueberzugpp
-    nerdfonts
-    alacritty
-    pavucontrol
-    xfce.thunar
-    fontforge
-    hyprpanel
-    nwg-look
-    libsForQt5.qt5ct
-    themechanger
-    dracula-theme
-    dracula-qt5-theme
-    dracula-icon-theme
-    python312Packages.gpustat
-    # pywal
-    power-profiles-daemon
-    grimblast
-    gpu-screen-recorder
-    hyprpicker
-    hyprsunset
-    hypridle
-    btop
-    matugen
-    numix-cursor-theme
-    pywalfox-native
-    pywal16
-    imagemagick
-    rofi-wayland
-  ];
-  devTools = with pkgs; [
+
     # PYTHON DEV
     python3
     python311Packages.pip
@@ -158,6 +108,42 @@ let
     # LUA
     lua-language-server
   ];
+  hyprland = with pkgs; [
+    waybar # Status bar
+    wofi # Application launcher
+    dunst # Notification daemon
+    swww # Wallpaper daemon
+    grim # Screenshot utility
+    slurp # Screen area selection
+    wl-clipboard # Clipboard utilities
+    swaylock-effects # Screen locker
+    swayidle # Idle management daemon
+    wlsunset # Day/night gamma adjustment
+    brightnessctl # Brightness control
+    pamixer # PulseAudio CLI
+    gvfs
+    ueberzugpp
+    nerdfonts
+    alacritty
+    pavucontrol
+    hyprpanel
+    libsForQt5.qt5ct
+    python312Packages.gpustat
+    power-profiles-daemon
+    grimblast
+    gpu-screen-recorder
+    hyprpicker
+    hyprsunset
+    hypridle
+    btop
+    matugen
+    pywalfox-native
+    pywal16
+    imagemagick
+    rofi-wayland
+    glib
+    xorg.xrdb
+  ];
   guiApps = with pkgs; [
     # TOOLS
     nvtopPackages.full
@@ -170,7 +156,6 @@ let
     protonvpn-gui
     bambu-studio
     spotify
-    kdePackages.krdc
     vlc
     xournalpp
     reaper
@@ -179,7 +164,6 @@ let
     code-cursor
     obs-studio
     vesktop
-    jetbrains.clion
   ];
   guiGames = with pkgs; [
     # GAMES
@@ -201,13 +185,11 @@ in
 
   home.packages =
     minTools
-    ++ tools
     ++ minDevTools
     ++ [
       customPkgs.python311Packages.c-formatter-42
       customPkgs.python311Packages.header42
     ]
-    ++ devTools
     ++ lib.optionals (
       hostname == "nixos-home" || hostname == "nixos-thinkpad" || hostname == "nixos-vm"
     ) hyprland
@@ -298,15 +280,22 @@ in
     ".cache/ags/hyprpanel/options.json" = {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-hyprpanel.json";
     };
+    ".Xresources" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors.Xresources";
+    };
   };
 
   home.activation = {
     generatePywalColors = lib.hm.dag.entryAfter ["writeBoundary"] ''
       PATH="${pkgs.imagemagick}/bin:$PATH" $DRY_RUN_CMD ${pkgs.pywal16}/bin/wal -i ${config.home.homeDirectory}/.config/wallpaper.png
-      $DRY_RUN_CMD ${pkgs.pywalfox-native}/bin/pywalfox update
+      if pgrep -f pywalfox > /dev/null; then
+        $DRY_RUN_CMD ${pkgs.pywalfox-native}/bin/pywalfox update
+      fi
+      if [ -f ~/.Xresources ]; then
+        ${pkgs.xorg.xrdb}/bin/xrdb -merge ~/.Xresources
+      fi
       if pgrep -f hyprpanel > /dev/null; then
         pkill -f hyprpanel
-        sleep 1
       fi
       ${pkgs.screen}/bin/screen -dmS hyprpanel ${pkgs.hyprpanel}/bin/hyprpanel || true
     '';
