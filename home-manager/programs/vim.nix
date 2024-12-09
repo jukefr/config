@@ -6,10 +6,10 @@
     # package = pkgs.vim-full;
     # plugins = with pkgs.vimPlugins; [ vim-airline ];
     # settings = {
-      # ignorecase = true;
+    # ignorecase = true;
     # };
     # extraConfig = ''
-      # set mouse=a
+    # set mouse=a
     # '';
   };
 }

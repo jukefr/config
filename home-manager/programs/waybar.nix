@@ -1,4 +1,10 @@
-{ config, hostname, isGui, lib, ... }:
+{
+  config,
+  hostname,
+  isGui,
+  lib,
+  ...
+}:
 
 lib.mkIf isGui {
   programs.waybar = {
@@ -9,9 +15,19 @@ lib.mkIf isGui {
         position = "top";
         height = 30;
         spacing = 10;
-        modules-left = ["hyprland/workspaces" "hyprland/window"];
-        modules-center = ["clock"];
-        modules-right = ["pulseaudio" "network" "cpu" "memory" "temperature" "tray"];
+        modules-left = [
+          "hyprland/workspaces"
+          "hyprland/window"
+        ];
+        modules-center = [ "clock" ];
+        modules-right = [
+          "pulseaudio"
+          "network"
+          "cpu"
+          "memory"
+          "temperature"
+          "tray"
+        ];
 
         "hyprland/workspaces" = {
           format = "{id}";
@@ -51,7 +67,11 @@ lib.mkIf isGui {
         "temperature" = {
           critical-threshold = 80;
           format = "{icon} {temperatureC}°C";
-          format-icons = ["" "" ""];
+          format-icons = [
+            ""
+            ""
+            ""
+          ];
           hwmon-path = if hostname == "nixos-home" then "/sys/class/hwmon/hwmon1/temp1_input" else null;
         };
 
@@ -65,7 +85,13 @@ lib.mkIf isGui {
           format-charging = "{capacity}% ";
           format-plugged = "{capacity}% ";
           format-alt = "{time} {icon}";
-          format-icons = ["" "" "" "" ""];
+          format-icons = [
+            ""
+            ""
+            ""
+            ""
+            ""
+          ];
         };
 
         "network" = {
@@ -91,7 +117,11 @@ lib.mkIf isGui {
             phone = "";
             portable = "";
             car = "";
-            default = ["" "" ""];
+            default = [
+              ""
+              ""
+              ""
+            ];
           };
           on-click = "pavucontrol";
         };

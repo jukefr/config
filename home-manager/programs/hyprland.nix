@@ -1,11 +1,17 @@
-{ config, hostname, lib, isGui, ... }:
+{
+  config,
+  hostname,
+  lib,
+  isGui,
+  ...
+}:
 
 lib.mkIf isGui {
   wayland.windowManager.hyprland = {
     enable = true;
     settings = {
       "source" = "colors.conf";
-      
+
       "$mod" = "ALT";
 
       misc = {

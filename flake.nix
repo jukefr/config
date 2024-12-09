@@ -31,13 +31,18 @@
           system ? "x86_64-linux",
           hostname ? "nixos",
           username ? "user",
-          isGui ? false
+          isGui ? false,
         }:
         {
           ${hostname} = nixpkgs.lib.nixosSystem {
             inherit system;
             specialArgs = {
-              inherit hostname username system isGui;
+              inherit
+                hostname
+                username
+                system
+                isGui
+                ;
               customPkgs = import custom-nixpkgs {
                 inherit system;
                 config.allowUnfree = true;
@@ -52,7 +57,7 @@
           system ? "x86_64-linux",
           hostname ? "nixos",
           username ? "user",
-          isGui ? false
+          isGui ? false,
         }:
         {
           "${username}@${hostname}" = home-manager.lib.homeManagerConfiguration {
@@ -87,7 +92,7 @@
           hostname = "nixos-home";
           system = "x86_64-linux";
           username = "user";
-          isGui = true; 
+          isGui = true;
         }
         {
           hostname = "nixos-vm";
@@ -99,7 +104,7 @@
           hostname = "nixos-oracle";
           system = "aarch64-linux";
           username = "user";
-          isGui = false;  
+          isGui = false;
         }
       ];
     in

@@ -42,52 +42,52 @@
           ;
       })
     ]
-    ++ lib.optionals
-      (hostname == "nixos-home" || hostname == "nixos-thinkpad" || hostname == "nixos-vm")
-      [
-        # (import ./custom/plasma.nix { inherit pkgs lib hostname username system; })
-        # (import ./custom/gnome.nix { inherit pkgs lib hostname username system; })
-        (import ./custom/hyprland.nix {
-          inherit
-            config
-            pkgs
-            lib
-            hostname
-            username
-            system
-            ;
-        })
-        (import ./custom/steam.nix {
-          inherit
-            config
-            pkgs
-            lib
-            hostname
-            username
-            system
-            ;
-        })
-        (import ./custom/sunshine.nix {
-          inherit
-            config
-            pkgs
-            lib
-            hostname
-            username
-            system
-            ;
-        })
-        (import ./custom/pipewire.nix {
-          inherit
-            config
-            pkgs
-            lib
-            hostname
-            username
-            system
-            ;
-        })
-      ]
+    ++
+      lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad" || hostname == "nixos-vm")
+        [
+          # (import ./custom/plasma.nix { inherit pkgs lib hostname username system; })
+          # (import ./custom/gnome.nix { inherit pkgs lib hostname username system; })
+          (import ./custom/hyprland.nix {
+            inherit
+              config
+              pkgs
+              lib
+              hostname
+              username
+              system
+              ;
+          })
+          (import ./custom/steam.nix {
+            inherit
+              config
+              pkgs
+              lib
+              hostname
+              username
+              system
+              ;
+          })
+          (import ./custom/sunshine.nix {
+            inherit
+              config
+              pkgs
+              lib
+              hostname
+              username
+              system
+              ;
+          })
+          (import ./custom/pipewire.nix {
+            inherit
+              config
+              pkgs
+              lib
+              hostname
+              username
+              system
+              ;
+          })
+        ]
     ++ lib.optionals (hostname == "nixos-home") [
       # (import ./custom/fix_gpu_test.nix { inherit pkgs lib hostname username system; })
       (import ./custom/nvidia.nix {
@@ -135,6 +135,16 @@
           ;
       })
     ];
+
+  users.users."${username}" = {
+    isNormalUser = true;
+    description = username;
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
+    packages = with pkgs; [ ];
+  };
 
   # Hostname Config
   networking.nameservers = [

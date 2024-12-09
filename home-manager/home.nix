@@ -91,6 +91,7 @@ let
 
     # NIX DEV
     nil
+    nixfmt-rfc-style
 
     # RUST DEV
     rustc
