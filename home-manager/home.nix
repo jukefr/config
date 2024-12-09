@@ -268,6 +268,9 @@ in
     ".config/wal/templates/colors-bat.tmTheme" = {
       source = ./configs/pywal16/colors-bat.tmTheme;
     };
+    ".config/wal/templates/colors-discord.css" = {
+      source = ./configs/pywal16/colors-discord.css;
+    };
     ".config/alacritty/colors.toml" = {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-alacritty.toml";
     };
@@ -288,6 +291,9 @@ in
     };
     ".config/bat/themes/pywal16.tmTheme" = {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-bat.tmTheme";
+    };
+    ".config/vesktop/themes/pywal16.css" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-discord.css";
     };
   };
 
