@@ -35,6 +35,5 @@ home-manager switch --flake .#user@hostname
 1. Add your system configuration to the `systems` list in flake.nix
 2. Create a new directory under nixos/hosts/[hostname]
 3. Add your hardware-configuration.nix and configuration.nix
-4. Edit configuration.nix to import custom.nix
-5. Use the appropriate command from section 2 to build and switch
+4. Use the appropriate command from section 2 to build and switch
 

@@ -5,6 +5,7 @@
   hostname,
   username,
   system,
+  isGui,
   ...
 }:
 
@@ -42,52 +43,50 @@
           ;
       })
     ]
-    ++
-      lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad" || hostname == "nixos-vm")
-        [
-          # (import ./custom/plasma.nix { inherit pkgs lib hostname username system; })
-          # (import ./custom/gnome.nix { inherit pkgs lib hostname username system; })
-          (import ./custom/hyprland.nix {
-            inherit
-              config
-              pkgs
-              lib
-              hostname
-              username
-              system
-              ;
-          })
-          (import ./custom/steam.nix {
-            inherit
-              config
-              pkgs
-              lib
-              hostname
-              username
-              system
-              ;
-          })
-          (import ./custom/sunshine.nix {
-            inherit
-              config
-              pkgs
-              lib
-              hostname
-              username
-              system
-              ;
-          })
-          (import ./custom/pipewire.nix {
-            inherit
-              config
-              pkgs
-              lib
-              hostname
-              username
-              system
-              ;
-          })
-        ]
+    ++ lib.optionals isGui [
+      # (import ./custom/plasma.nix { inherit pkgs lib hostname username system; })
+      # (import ./custom/gnome.nix { inherit pkgs lib hostname username system; })
+      (import ./custom/hyprland.nix {
+        inherit
+          config
+          pkgs
+          lib
+          hostname
+          username
+          system
+          ;
+      })
+      (import ./custom/steam.nix {
+        inherit
+          config
+          pkgs
+          lib
+          hostname
+          username
+          system
+          ;
+      })
+      (import ./custom/sunshine.nix {
+        inherit
+          config
+          pkgs
+          lib
+          hostname
+          username
+          system
+          ;
+      })
+      (import ./custom/pipewire.nix {
+        inherit
+          config
+          pkgs
+          lib
+          hostname
+          username
+          system
+          ;
+      })
+    ]
     ++ lib.optionals (hostname == "nixos-home") [
       # (import ./custom/fix_gpu_test.nix { inherit pkgs lib hostname username system; })
       (import ./custom/nvidia.nix {
@@ -142,8 +141,13 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+      "libvirtd"
     ];
-    packages = with pkgs; [ ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEw2w2QRlsB+7vF473xIgR9Iu9Hfppomv8/vChi0km0/ contact@juke.fr"
+    ];
+    shell = pkgs.zsh;
+    ignoreShellProgramCheck = true;
   };
 
   # Hostname Config
@@ -162,14 +166,6 @@
   services.openssh.enable = true;
   services.openssh.settings.PermitRootLogin = "no";
   services.openssh.settings.PasswordAuthentication = false;
-  users.users."${username}" = {
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEw2w2QRlsB+7vF473xIgR9Iu9Hfppomv8/vChi0km0/ contact@juke.fr"
-    ];
-    shell = pkgs.zsh;
-    ignoreShellProgramCheck = true;
-    extraGroups = [ "libvirtd" ];
-  };
 
   # Virt-Manager
   virtualisation.libvirtd.enable = true;

@@ -48,7 +48,10 @@
                 config.allowUnfree = true;
               };
             };
-            modules = [ ./nixos/hosts/${hostname}/configuration.nix ];
+            modules = [
+              ./nixos/hosts/${hostname}/configuration.nix
+              ./nixos/custom.nix
+            ];
           };
         };
 
