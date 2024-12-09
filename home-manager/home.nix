@@ -267,6 +267,9 @@ in
     ".config/wal/templates/colors-discord.css" = {
       source = ./configs/pywal16/colors-discord.css;
     };
+    ".config/wal/templates/colors-hyprpanel.json" = {
+      source = ./configs/pywal16/colors-hyprpanel.json;
+    };
     ".config/alacritty/colors.toml" = {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-alacritty.toml";
     };
@@ -290,6 +293,9 @@ in
     };
     ".config/vesktop/themes/pywal16.css" = {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-discord.css";
+    };
+    ".cache/ags/hyprpanel/options.json" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-hyprpanel.json";
     };
   };
 
