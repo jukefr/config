@@ -23,15 +23,13 @@
           [ ];
 
       exec-once = [
-        # "waybar"
-        "matugen -c ~/.config/matugen/config.toml image ~/.config/wallpaper.png"
         "udiskie"
-        "pywalfox install && pywalfox start"
         "hyprpanel"
         "dunst"
         "swww init"
-        # "swww clear 282a36"
         "swww img ~/.config/wallpaper.png"
+        "pywalfox install && pywalfox start"
+        "matugen -c ~/.config/matugen/config.toml image ~/.config/wallpaper.png"
       ];
 
       bind = [
