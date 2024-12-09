@@ -6,6 +6,7 @@
   config,
   lib,
   pkgs,
+  spicetify-nix,
   ...
 }:
 
@@ -136,6 +137,8 @@
       inherit
         lib
         isGui
+        spicetify-nix
+        pkgs
         ;
     })
   ];

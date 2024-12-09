@@ -3,7 +3,7 @@
     "ags": {
       "inputs": {
         "nixpkgs": "nixpkgs",
-        "systems": "systems_2"
+        "systems": "systems_3"
       },
       "locked": {
         "lastModified": 1728326430,
@@ -17,6 +17,27 @@
         "owner": "Aylur",
         "repo": "ags",
         "type": "github"
+      }
+    },
+    "config-colors": {
+      "inputs": {
+        "flake-utils": "flake-utils",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1733785259,
+        "narHash": "sha256-V3FjkGTLWE7P9LwENbcj5LOKicptfzTxsl72LRCar88=",
+        "ref": "refs/heads/master",
+        "rev": "b4176f570f6ed0780713635f86229fb3597ece23",
+        "revCount": 1,
+        "type": "git",
+        "url": "https://codeberg.org/juke/config-colors.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/juke/config-colors.git"
       }
     },
     "custom-nixpkgs": {
@@ -68,9 +89,27 @@
         "type": "github"
       }
     },
+    "flake-utils_2": {
+      "inputs": {
+        "systems": "systems_2"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "funcheck": {
       "inputs": {
-        "flake-utils": "flake-utils",
+        "flake-utils": "flake-utils_2",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -316,6 +355,7 @@
     },
     "root": {
       "inputs": {
+        "config-colors": "config-colors",
         "custom-nixpkgs": "custom-nixpkgs",
         "funcheck": "funcheck",
         "home-manager": "home-manager",
@@ -378,6 +418,21 @@
       }
     },
     "systems_2": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_3": {
       "locked": {
         "lastModified": 1689347949,
         "narHash": "sha256-12tWmuL2zgBgZkdoB6qXZsgJEH9LR3oUgpaQq2RbI80=",
