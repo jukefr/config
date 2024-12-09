@@ -182,7 +182,7 @@ let
 in
 {
   # IMPORTS - conifig is calculated after all imports so you cant do conditionnals in imports
-  imports = [ ./programs ];
+  imports = [ (import ./programs { inherit hostname username system isGui config lib pkgs; }) ];
 
   home.username = username;
   home.homeDirectory =
