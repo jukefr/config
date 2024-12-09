@@ -3,6 +3,7 @@
   isGui,
   spicetify-nix,
   pkgs,
+  config-colors-parsed,
   ...
 }:
 
@@ -15,11 +16,11 @@ lib.mkIf isGui {
       shuffle
     ];
     # theme = spicetify-nix.legacyPackages.${pkgs.system}.themes.text;
-    # colorScheme = "custom";
-    # customColorScheme = {
-    #     main_fg = "\${xrdb:color3}";
-    #     secondary_fg = "\${xrdb:color6}";
-    #     main_bg = "\${xrdb:color0}";
-    # };
+    colorScheme = "custom";
+    customColorScheme = {
+        main_fg = config-colors-parsed.colors.color3;
+        secondary_fg = config-colors-parsed.colors.color6;
+        main_bg = config-colors-parsed.colors.color0;
+    };
   };
 }

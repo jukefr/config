@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1733785259,
-        "narHash": "sha256-V3FjkGTLWE7P9LwENbcj5LOKicptfzTxsl72LRCar88=",
+        "lastModified": 1733787190,
+        "narHash": "sha256-BFbqAvW17HKrbIvL6G4uzgxoVwp/zqdKRKPO/aKfcWs=",
         "ref": "refs/heads/master",
-        "rev": "b4176f570f6ed0780713635f86229fb3597ece23",
-        "revCount": 1,
+        "rev": "74253b927f3ae608fc3fea0979a8c5f2f3134c5d",
+        "revCount": 3,
         "type": "git",
         "url": "https://codeberg.org/juke/config-colors.git"
       },

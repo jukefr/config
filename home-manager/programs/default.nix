@@ -7,6 +7,9 @@
   lib,
   pkgs,
   spicetify-nix,
+  config-colors-parsed,
+  config-colors-colors,
+  config-colors-wallpaper,
   ...
 }:
 
@@ -139,6 +142,7 @@
         isGui
         spicetify-nix
         pkgs
+        config-colors-parsed
         ;
     })
   ];
