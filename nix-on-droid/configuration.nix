@@ -29,7 +29,17 @@
   # Configure home-manager
   home-manager = {
     config = import ../home-manager/home.nix {
-      inherit hostname username system isGui pkgs config lib customPkgs funcheck;
+      inherit
+        hostname
+        username
+        system
+        isGui
+        pkgs
+        config
+        lib
+        customPkgs
+        funcheck
+        ;
     };
     backupFileExtension = "hm-bak";
     useGlobalPkgs = true;

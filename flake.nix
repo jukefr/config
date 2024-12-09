@@ -107,20 +107,24 @@
             inherit system;
             config.allowUnfree = true;
           };
-          specialArgs = {
-            inherit
-              hostname
-              username
-              system
-              isGui
-              funcheck
-              ;
-            customPkgs = import custom-nixpkgs {
-              inherit system;
-              config.allowUnfree = true;
-            };
-          };
-          modules = [ ./nix-on-droid/configuration.nix ];
+          modules = [
+            ./nix-on-droid/configuration.nix
+            {
+              _module.args = {
+                inherit
+                  hostname
+                  username
+                  system
+                  isGui
+                  funcheck
+                  ;
+                customPkgs = import custom-nixpkgs {
+                  inherit system;
+                  config.allowUnfree = true;
+                };
+              };
+            }
+          ];
         };
 
       systems = [
@@ -157,6 +161,6 @@
     {
       nixosConfigurations = nixpkgs.lib.foldl' (acc: host: acc // (mkSystem host)) { } systems;
       homeConfigurations = nixpkgs.lib.foldl' (acc: host: acc // (mkHome host)) { } systems;
-      nixOnDroidConfigurations = nixpkgs.lib.foldl' (acc: host: acc // (mkNixOnDroid host)) { } systems;  
+      nixOnDroidConfigurations = nixpkgs.lib.foldl' (acc: host: acc // (mkNixOnDroid host)) { } systems;
     };
 }
