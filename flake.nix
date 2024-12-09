@@ -7,6 +7,10 @@
     home-manager.url = "github:nix-community/home-manager/release-24.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
+    nix-on-droid.url = "github:nix-community/nix-on-droid/release-24.05";
+    nix-on-droid.inputs.nixpkgs.follows = "nixpkgs";
+    nix-on-droid.inputs.home-manager.follows = "home-manager";
+
     custom-nixpkgs.url = "github:jukefr/nixpkgs";
 
     funcheck.url = "github:froz42/funcheck";
@@ -124,5 +128,9 @@
     {
       nixosConfigurations = nixpkgs.lib.foldl' (acc: host: acc // (mkSystem host)) { } systems;
       homeConfigurations = nixpkgs.lib.foldl' (acc: host: acc // (mkHome host)) { } systems;
+      nixOnDroidConfigurations.default = nix-on-droid.lib.nixOnDroidConfiguration {
+        pkgs = import nixpkgs { system = "aarch64-linux"; };
+        modules = [ ./nix-on-droid.nix ];
+      };
     };
 }

@@ -147,6 +147,7 @@ let
     rofi-wayland
     glib
     xorg.xrdb
+    udiskie
   ];
   guiApps = with pkgs; [
     # TOOLS
