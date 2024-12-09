@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   hostname,
@@ -95,7 +96,7 @@ let
     dracula-qt5-theme
     dracula-icon-theme
     python312Packages.gpustat
-    pywal
+    # pywal
     power-profiles-daemon
     grimblast
     gpu-screen-recorder
@@ -106,6 +107,9 @@ let
     matugen
     numix-cursor-theme
     pywalfox-native
+    pywal16
+    imagemagick
+    rofi-wayland
   ];
   devTools = with pkgs; [
     # PYTHON DEV
@@ -248,6 +252,19 @@ in
       source = ./configs/matugen;
       recursive = true;
     };
+    # Pywal16 stuff
+    ".config/wal/templates/gtk.css" = {
+      source = ./configs/pywal16/gtk.css;
+    };
+    ".config/alacritty/colors.toml" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-alacritty.toml";
+    };
+  };
+
+  home.activation = {
+    generatePywalColors = lib.hm.dag.entryAfter ["writeBoundary"] ''
+      PATH="${pkgs.imagemagick}/bin:$PATH" $DRY_RUN_CMD ${pkgs.pywal16}/bin/wal -i ${config.home.homeDirectory}/.config/wallpaper.png
+    '';
   };
 
   programs.home-manager.enable = true;

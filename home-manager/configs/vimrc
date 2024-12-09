@@ -25,8 +25,8 @@ Plug 'puremourning/vimspector'
 " 42 Header
 Plug '42Paris/42header'
 
-" Pywal
-Plug 'dylanaraps/wal.vim'
+" Matugen
+Plug 'chriskempson/base16-vim'
 
 call plug#end()
 
@@ -43,7 +43,7 @@ set tabstop=4
 set shiftwidth=4
 set noexpandtab
 
-colorscheme wal
+" colorscheme base16-default-dark
 
 "map <leader>d :call CocAction('jumpDefinition', v:false)<CR>
 set backspace=indent,eol,start
