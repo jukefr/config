@@ -91,22 +91,32 @@
         };
 
       systems = [
+        # Home
         {
           hostname = "nixos-home";
           system = "x86_64-linux";
           username = "user";
           isGui = true;
         }
+        # VM
         {
           hostname = "nixos-vm";
           system = "x86_64-linux";
           username = "user";
           isGui = true;
         }
+        # Oracle VPS
         {
           hostname = "nixos-oracle";
           system = "aarch64-linux";
           username = "user";
+          isGui = false;
+        }
+        # Phone
+        {
+          hostname = "localhost";
+          system = "aarch64-linux";
+          username = "nix-on-droid";
           isGui = false;
         }
       ];
