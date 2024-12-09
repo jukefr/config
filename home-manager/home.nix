@@ -180,7 +180,7 @@ let
 in
 {
   # IMPORTS
-  imports = [ (import ./programs { inherit isGui lib; }) ];
+  imports = [ (import ./programs/default.nix { inherit config pkgs lib hostname username isGui system; }) ];
 
   home.username = username;
   home.homeDirectory =
@@ -285,7 +285,7 @@ in
   };
 
   home.activation = lib.mkIf isGui {
-    generatePywalColors = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    generatePywalColors = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       PATH="${pkgs.imagemagick}/bin:$PATH" $DRY_RUN_CMD ${pkgs.pywal16}/bin/wal -i ${config.home.homeDirectory}/.config/wallpaper.png
       if ${pkgs.procps}/bin/pgrep -f pywalfox > /dev/null; then
         $DRY_RUN_CMD ${pkgs.pywalfox-native}/bin/pywalfox update
