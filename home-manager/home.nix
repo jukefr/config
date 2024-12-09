@@ -253,12 +253,24 @@ in
       recursive = true;
     };
     # Pywal16 stuff
-    ".config/wal/templates/gtk.css" = {
-      source = ./configs/pywal16/gtk.css;
+    ".config/wal/templates/colors-gtk.css" = {
+      source = ./configs/pywal16/colors-gtk.css;
+    };
+    ".config/wal/templates/colors-qt5ct.conf" = {
+      source = ./configs/pywal16/colors-qt5ct.conf;
     };
     ".config/alacritty/colors.toml" = {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-alacritty.toml";
     };
+    ".config/gtk-3.0/colors.css" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-gtk.css";
+    };
+    ".config/gtk-4.0/colors.css" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-gtk.css";
+    };
+    ".config/qt5ct/colors/pywal16.conf" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-qt5ct.conf";
+    };  
   };
 
   home.activation = {
