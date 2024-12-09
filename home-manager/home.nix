@@ -259,6 +259,9 @@ in
     ".config/wal/templates/colors-qt5ct.conf" = {
       source = ./configs/pywal16/colors-qt5ct.conf;
     };
+    ".config/wal/templates/colors-hyprland.conf" = {
+      source = ./configs/pywal16/colors-hyprland.conf;
+    };
     ".config/alacritty/colors.toml" = {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-alacritty.toml";
     };
@@ -270,7 +273,10 @@ in
     };
     ".config/qt5ct/colors/pywal16.conf" = {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-qt5ct.conf";
-    };  
+    };
+    ".config/hypr/colors.conf" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-hyprland.conf";
+    };
   };
 
   home.activation = {
