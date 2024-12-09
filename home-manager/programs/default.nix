@@ -1,4 +1,4 @@
-{ isGui, ... }:
+{ isGui, lib, ... }:
 
 {
   imports = [
@@ -12,8 +12,7 @@
     ./ripgrep.nix
     ./fastfetch.nix
     ./ssh.nix
-    # ./vim.nix
-    (if isGui then ./hyprland.nix else null)
-    # ./waybar.nix
+  ] ++ lib.optionals isGui [
+    ./hyprland.nix
   ];
 }

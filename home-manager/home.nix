@@ -180,7 +180,7 @@ let
 in
 {
   # IMPORTS
-  imports = [ ./programs { inherit isGui; } ];
+  imports = [ (import ./programs { inherit isGui lib; }) ];
 
   home.username = username;
   home.homeDirectory =
