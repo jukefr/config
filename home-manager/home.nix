@@ -179,8 +179,8 @@ let
   ];
 in
 {
-  # IMPORTS
-  imports = [ (import ./programs/default.nix { inherit config pkgs lib hostname username isGui system; }) ];
+  # IMPORTS - conifig is calculated after all imports so you cant do conditionnals in imports
+  imports = [ ./programs ];
 
   home.username = username;
   home.homeDirectory =

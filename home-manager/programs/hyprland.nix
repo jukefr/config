@@ -1,5 +1,6 @@
-{ config, hostname, ... }:
-{
+{ config, hostname, lib, isGui, ... }:
+
+lib.mkIf isGui {
   wayland.windowManager.hyprland = {
     enable = true;
     settings = {

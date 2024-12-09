@@ -1,4 +1,4 @@
-{ isGui, lib, ... }:
+{ ... }:
 
 {
   imports = [
@@ -12,7 +12,6 @@
     ./ripgrep.nix
     ./fastfetch.nix
     ./ssh.nix
-  ] ++ lib.optionals isGui [
     ./hyprland.nix
   ];
 }

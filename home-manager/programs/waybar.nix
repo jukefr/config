@@ -1,6 +1,6 @@
-{ config, hostname, ... }:
+{ config, hostname, isGui, lib, ... }:
 
-{
+lib.mkIf isGui {
   programs.waybar = {
     enable = true;
     settings = {
