@@ -108,6 +108,10 @@
           passes = 1;
           new_optimizations = true;
         };
+        active_opacity = 1.00;
+        inactive_opacity = 0.90;
+        dim_inactive = true;
+        dim_strength = 0.2;
       };
 
       animations = {
