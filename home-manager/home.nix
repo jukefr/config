@@ -265,6 +265,9 @@ in
     ".config/wal/templates/colors-hyprland.conf" = {
       source = ./configs/pywal16/colors-hyprland.conf;
     };
+    ".config/wal/templates/colors-bat.tmTheme" = {
+      source = ./configs/pywal16/colors-bat.tmTheme;
+    };
     ".config/alacritty/colors.toml" = {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-alacritty.toml";
     };
@@ -280,8 +283,11 @@ in
     ".config/hypr/colors.conf" = {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-hyprland.conf";
     };
-    ".config/rofi/colors.rosi" = {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-rofi-dark.rosi";
+    ".config/rofi/colors.rasi" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-rofi-dark.rasi";
+    };
+    ".config/bat/themes/pywal16.tmTheme" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-bat.tmTheme";
     };
   };
 

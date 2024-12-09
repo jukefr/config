@@ -4,7 +4,7 @@
   programs.bat = {
     enable = true;
     config = {
-      theme = "matugen";
+      theme = "pywal16";
     };
   };
 }
