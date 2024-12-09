@@ -28,6 +28,7 @@
       custom-nixpkgs,
       funcheck,
       hyprpanel,
+      nix-on-droid,
     }:
     let
       mkSystem =
@@ -94,6 +95,34 @@
           };
         };
 
+      mkNixOnDroid =
+        {
+          system ? "aarch64-linux",
+          hostname ? "localhost",
+          username ? "nix-on-droid",
+          isGui ? false,
+        }:
+        nix-on-droid.lib.nixOnDroidConfiguration {
+          pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+          };
+          specialArgs = {
+            inherit
+              hostname
+              username
+              system
+              isGui
+              funcheck
+              ;
+            customPkgs = import custom-nixpkgs {
+              inherit system;
+              config.allowUnfree = true;
+            };
+          };
+          modules = [ ./nix-on-droid/configuration.nix ];
+        };
+
       systems = [
         # Home
         {
@@ -128,9 +157,6 @@
     {
       nixosConfigurations = nixpkgs.lib.foldl' (acc: host: acc // (mkSystem host)) { } systems;
       homeConfigurations = nixpkgs.lib.foldl' (acc: host: acc // (mkHome host)) { } systems;
-      nixOnDroidConfigurations.default = nix-on-droid.lib.nixOnDroidConfiguration {
-        pkgs = import nixpkgs { system = "aarch64-linux"; };
-        modules = [ ./nix-on-droid.nix ];
-      };
+      nixOnDroidConfigurations = nixpkgs.lib.foldl' (acc: host: acc // (mkNixOnDroid host)) { } systems;  
     };
 }

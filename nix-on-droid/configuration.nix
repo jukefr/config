@@ -2,6 +2,12 @@
   config,
   lib,
   pkgs,
+  hostname,
+  username,
+  system,
+  isGui,
+  customPkgs,
+  funcheck,
   ...
 }:
 
@@ -22,7 +28,9 @@
 
   # Configure home-manager
   home-manager = {
-    config = ../home-manager/home.nix;
+    config = import ../home-manager/home.nix {
+      inherit hostname username system isGui pkgs config lib customPkgs funcheck;
+    };
     backupFileExtension = "hm-bak";
     useGlobalPkgs = true;
   };
