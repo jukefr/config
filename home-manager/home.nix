@@ -43,6 +43,7 @@ let
     killall
     argparse
     eza
+    screen
   ];
   tools = with pkgs; [
     # TOOLS
@@ -302,6 +303,12 @@ in
   home.activation = {
     generatePywalColors = lib.hm.dag.entryAfter ["writeBoundary"] ''
       PATH="${pkgs.imagemagick}/bin:$PATH" $DRY_RUN_CMD ${pkgs.pywal16}/bin/wal -i ${config.home.homeDirectory}/.config/wallpaper.png
+      $DRY_RUN_CMD ${pkgs.pywalfox-native}/bin/pywalfox update
+      if pgrep -f hyprpanel > /dev/null; then
+        pkill -f hyprpanel
+        sleep 1
+      fi
+      ${pkgs.screen}/bin/screen -dmS hyprpanel ${pkgs.hyprpanel}/bin/hyprpanel || true
     '';
   };
 

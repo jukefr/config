@@ -26,4 +26,8 @@ cp "$IMAGE_PATH" "$HOME/.config/wallpaper.png"
 
 wal -i "$IMAGE_PATH"
 
+rm ~/.config/vesktop/themes/pywal16.css
+ln -s ~/.cache/wal/colors-discord.css ~/.config/vesktop/themes/pywal16.css
+
 pywalfox update
+pkill -f hyprpanel && screen -dmS hyprpanel hyprpanel

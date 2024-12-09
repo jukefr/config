@@ -1,4 +1,4 @@
-{
+{{
     "bar.customModules.updates.pollingInterval": 1440000,
     "theme.font.name": "ComicShannsMono Nerd Font",
     "theme.bar.buttons.enableBorders": true,
@@ -87,4 +87,4 @@
     "theme.bar.buttons.notifications.icon": "{background}",
     "theme.bar.buttons.notifications.icon_background": "{color4}",
     "theme.bar.buttons.notifications.border": "{color4}"
-  }
+}}
