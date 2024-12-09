@@ -28,15 +28,16 @@
     let
       mkSystem =
         {
-          system,
-          hostname,
+          system ? "x86_64-linux",
+          hostname ? "nixos",
           username ? "user",
+          isGui ? false
         }:
         {
           ${hostname} = nixpkgs.lib.nixosSystem {
             inherit system;
             specialArgs = {
-              inherit hostname username system;
+              inherit hostname username system isGui;
               customPkgs = import custom-nixpkgs {
                 inherit system;
                 config.allowUnfree = true;
@@ -48,9 +49,10 @@
 
       mkHome =
         {
-          system,
-          hostname,
+          system ? "x86_64-linux",
+          hostname ? "nixos",
           username ? "user",
+          isGui ? false
         }:
         {
           "${username}@${hostname}" = home-manager.lib.homeManagerConfiguration {
@@ -67,6 +69,7 @@
                     hostname
                     username
                     system
+                    isGui
                     funcheck
                     ;
                   customPkgs = import custom-nixpkgs {
@@ -84,16 +87,19 @@
           hostname = "nixos-home";
           system = "x86_64-linux";
           username = "user";
+          isGui = true; 
         }
         {
           hostname = "nixos-vm";
           system = "x86_64-linux";
           username = "user";
+          isGui = true;
         }
         {
           hostname = "nixos-oracle";
           system = "aarch64-linux";
           username = "user";
+          isGui = false;  
         }
       ];
     in

@@ -4,6 +4,8 @@
   lib,
   hostname,
   username,
+  isGui,
+  system,
   customPkgs,
   funcheck,
   ...
@@ -46,6 +48,7 @@ let
     yazi
     hexyl
     radare2
+    procps
   ];
   minDevTools = with pkgs; [
     # C/C++ DEV
@@ -177,7 +180,7 @@ let
 in
 {
   # IMPORTS
-  imports = [ ./programs ];
+  imports = [ ./programs { inherit isGui; } ];
 
   home.username = username;
   home.homeDirectory =
@@ -190,13 +193,9 @@ in
       customPkgs.python311Packages.c-formatter-42
       customPkgs.python311Packages.header42
     ]
-    ++ lib.optionals (
-      hostname == "nixos-home" || hostname == "nixos-thinkpad" || hostname == "nixos-vm"
-    ) hyprland
-    ++ lib.optionals (
-      hostname == "nixos-home" || hostname == "nixos-thinkpad" || hostname == "nixos-vm"
-    ) guiApps
-    ++ lib.optionals (hostname == "nixos-home" || hostname == "nixos-thinkpad") guiGames;
+    ++ lib.optionals isGui hyprland
+    ++ lib.optionals isGui guiApps
+    ++ lib.optionals isGui guiGames;
 
   home.sessionVariables = {
     EDITOR = "hx";
@@ -219,85 +218,81 @@ in
     ".vimrc" = {
       source = ./configs/vimrc;
     };
-    ".config/alacritty/alacritty.toml" = {
+    ".config/alacritty/alacritty.toml" = lib.mkIf isGui {
       source = ./configs/alacritty.toml;
     };
-    ".config/wallpaper.png" = {
+    ".config/wallpaper.png" = lib.mkIf isGui {
       source = ./configs/wallpaper.png;
     };
-    ".config/gtk-3.0/gtk.css" = {
+    ".config/gtk-3.0/gtk.css" = lib.mkIf isGui {
       source = ./configs/gtk.css;
     };
-    ".config/gtk-4.0/gtk.css" = {
+    ".config/gtk-4.0/gtk.css" = lib.mkIf isGui {
       source = ./configs/gtk.css;
     };
-    ".config/rofi/config.rasi" = {
+    ".config/rofi/config.rasi" = lib.mkIf isGui {
       source = ./configs/config.rasi;
     };
     # Pywal16 stuff
-    ".config/wal/templates/colors-gtk.css" = {
+    ".config/wal/templates/colors-gtk.css" = lib.mkIf isGui {
       source = ./configs/pywal16/colors-gtk.css;
     };
-    ".config/wal/templates/colors-qt5ct.conf" = {
+    ".config/wal/templates/colors-qt5ct.conf" = lib.mkIf isGui {
       source = ./configs/pywal16/colors-qt5ct.conf;
     };
-    ".config/wal/templates/colors-hyprland.conf" = {
+    ".config/wal/templates/colors-hyprland.conf" = lib.mkIf isGui {
       source = ./configs/pywal16/colors-hyprland.conf;
     };
-    ".config/wal/templates/colors-bat.tmTheme" = {
+    ".config/wal/templates/colors-bat.tmTheme" = lib.mkIf isGui {
       source = ./configs/pywal16/colors-bat.tmTheme;
     };
-    ".config/wal/templates/colors-discord.css" = {
+    ".config/wal/templates/colors-discord.css" = lib.mkIf isGui {
       source = ./configs/pywal16/colors-discord.css;
     };
-    ".config/wal/templates/colors-hyprpanel.json" = {
+    ".config/wal/templates/colors-hyprpanel.json" = lib.mkIf isGui {
       source = ./configs/pywal16/colors-hyprpanel.json;
     };
-    ".config/alacritty/colors.toml" = {
+    ".config/alacritty/colors.toml" = lib.mkIf isGui {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-alacritty.toml";
     };
-    ".config/gtk-3.0/colors.css" = {
+    ".config/gtk-3.0/colors.css" = lib.mkIf isGui {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-gtk.css";
     };
-    ".config/gtk-4.0/colors.css" = {
+    ".config/gtk-4.0/colors.css" = lib.mkIf isGui {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-gtk.css";
     };
-    ".config/qt5ct/colors/pywal16.conf" = {
+    ".config/qt5ct/colors/pywal16.conf" = lib.mkIf isGui {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-qt5ct.conf";
     };
-    ".config/hypr/colors.conf" = {
+    ".config/hypr/colors.conf" = lib.mkIf isGui {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-hyprland.conf";
     };
-    ".config/rofi/colors.rasi" = {
+    ".config/rofi/colors.rasi" = lib.mkIf isGui {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-rofi-dark.rasi";
     };
-    ".config/bat/themes/pywal16.tmTheme" = {
+    ".config/bat/themes/pywal16.tmTheme" = lib.mkIf isGui {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-bat.tmTheme";
     };
-    ".config/vesktop/themes/pywal16.css" = {
+    ".config/vesktop/themes/pywal16.css" = lib.mkIf isGui {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-discord.css";
     };
-    ".cache/ags/hyprpanel/options.json" = {
+    ".cache/ags/hyprpanel/options.json" = lib.mkIf isGui {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-hyprpanel.json";
     };
-    ".Xresources" = {
+    ".Xresources" = lib.mkIf isGui {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors.Xresources";
     };
   };
 
-  home.activation = {
+  home.activation = lib.mkIf isGui {
     generatePywalColors = lib.hm.dag.entryAfter ["writeBoundary"] ''
       PATH="${pkgs.imagemagick}/bin:$PATH" $DRY_RUN_CMD ${pkgs.pywal16}/bin/wal -i ${config.home.homeDirectory}/.config/wallpaper.png
-      if pgrep -f pywalfox > /dev/null; then
+      if ${pkgs.procps}/bin/pgrep -f pywalfox > /dev/null; then
         $DRY_RUN_CMD ${pkgs.pywalfox-native}/bin/pywalfox update
       fi
       if [ -f ~/.Xresources ]; then
         ${pkgs.xorg.xrdb}/bin/xrdb -merge ~/.Xresources
       fi
-      if pgrep -f hyprpanel > /dev/null; then
-        pkill -f hyprpanel
-      fi
-      ${pkgs.screen}/bin/screen -dmS hyprpanel ${pkgs.hyprpanel}/bin/hyprpanel || true
     '';
   };
 

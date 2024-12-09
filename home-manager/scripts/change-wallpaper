@@ -22,13 +22,20 @@ swww img "$IMAGE_PATH" \
     --transition-pos "$(hyprctl cursorpos)" \
     --transition-duration 2
 
-cp "$IMAGE_PATH" "$HOME/.config/wallpaper.png"
-
 wal -i "$IMAGE_PATH"
 
 rm ~/.config/vesktop/themes/pywal16.css #otherwise discord theme is not applied
 ln -s ~/.cache/wal/colors-discord.css ~/.config/vesktop/themes/pywal16.css
 
-pywalfox update
-pkill -f hyprpanel && screen -dmS hyprpanel hyprpanel
-xrdb -merge ~/.Xresources
+if pgrep -f pywalfox > /dev/null; then
+    pywalfox update
+fi
+if [ -f ~/.Xresources ]; then
+    xrdb -merge ~/.Xresources
+fi
+if pgrep -f hyprpanel > /dev/null; then
+    pkill -f hyprpanel
+fi
+if [ -n "$WAYLAND_DISPLAY" ]; then
+    screen -dmS hyprpanel hyprpanel
+fi

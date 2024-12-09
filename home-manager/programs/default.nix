@@ -1,4 +1,4 @@
-{ ... }:
+{ isGui, ... }:
 
 {
   imports = [
@@ -13,7 +13,7 @@
     ./fastfetch.nix
     ./ssh.nix
     # ./vim.nix
-    ./hyprland.nix
-    ./waybar.nix
+    (if isGui then ./hyprland.nix else null)
+    # ./waybar.nix
   ];
 }
