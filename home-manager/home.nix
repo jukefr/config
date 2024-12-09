@@ -248,10 +248,6 @@ in
     ".config/gtk-4.0/gtk.css" = {
       source = ./configs/gtk.css;
     };
-    ".config/matugen" = {
-      source = ./configs/matugen;
-      recursive = true;
-    };
     ".config/rofi/config.rasi" = {
       source = ./configs/config.rasi;
     };

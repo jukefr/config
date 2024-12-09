@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+
+# Check if an image path was provided
+if [ -z "$1" ]; then
+    echo "Usage: wallset <path_to_image>"
+    exit 1
+fi
+
+# Check if the file exists
+if [ ! -f "$1" ]; then
+    echo "Error: File '$1' does not exist"
+    exit 1
+fi
+
+# Get absolute path of the image
+IMAGE_PATH=$(realpath "$1")
+
+# Initialize swww if not already running
+if ! pgrep -x "swww-daemon" > /dev/null; then
+    swww init
+fi
+
+# Set the wallpaper with swww
+swww img "$IMAGE_PATH" \
+    --transition-fps 60 \
+    --transition-type grow \
+    --transition-pos "$(hyprctl cursorpos)" \
+    --transition-duration 2
+
+# Copy the wallpaper to config directory
+cp "$IMAGE_PATH" "$HOME/.config/wallpaper.png"
+
+# Generate colorscheme with pywal16
+wal -i "$IMAGE_PATH"
+
+# Optional: Reload other applications that might use the theme
+# Uncomment the ones you need
+# pywalfox update
+# pkill waybar && waybar &
