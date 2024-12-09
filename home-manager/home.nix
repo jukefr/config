@@ -252,6 +252,9 @@ in
       source = ./configs/matugen;
       recursive = true;
     };
+    ".config/rofi/config.rasi" = {
+      source = ./configs/config.rasi;
+    };
     # Pywal16 stuff
     ".config/wal/templates/colors-gtk.css" = {
       source = ./configs/pywal16/colors-gtk.css;
@@ -276,6 +279,9 @@ in
     };
     ".config/hypr/colors.conf" = {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-hyprland.conf";
+    };
+    ".config/rofi/colors.rosi" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-rofi-dark.rosi";
     };
   };
 
