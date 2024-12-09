@@ -102,31 +102,32 @@
           username ? "nix-on-droid",
           isGui ? false,
         }:
-        nix-on-droid.lib.nixOnDroidConfiguration {
-          pkgs = import nixpkgs {
-            inherit system;
-            config.allowUnfree = true;
-          };
-          modules = [
-            ./nix-on-droid/configuration.nix
-            {
-              _module.args = {
-                inherit
-                  hostname
-                  username
-                  system
-                  isGui
-                  funcheck
-                  ;
-                customPkgs = import custom-nixpkgs {
-                  inherit system;
-                  config.allowUnfree = true;
+        {
+          "${username}@${hostname}" = nix-on-droid.lib.nixOnDroidConfiguration {
+            pkgs = import nixpkgs {
+              inherit system;
+              config.allowUnfree = true;
+            };
+            modules = [
+              ./nix-on-droid/configuration.nix
+              {
+                _module.args = {
+                  inherit
+                    hostname
+                    username
+                    system
+                    isGui
+                    funcheck
+                    ;
+                  customPkgs = import custom-nixpkgs {
+                    inherit system;
+                    config.allowUnfree = true;
+                  };
                 };
-              };
-            }
-          ];
+              }
+            ];
+          };
         };
-
       systems = [
         # Home
         {
