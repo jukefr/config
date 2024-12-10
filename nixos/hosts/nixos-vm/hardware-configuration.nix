@@ -39,6 +39,14 @@
     ];
   };
 
+  fileSystems."/shared" = {
+    device = "shared";
+    fsType = "9p";
+    options = [
+      "trans=virtio"
+    ];
+  };
+
   swapDevices = [ ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
