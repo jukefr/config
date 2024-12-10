@@ -36,7 +36,6 @@ lib.mkIf isGui {
         "swww init"
         "swww img ~/.config/wallpaper.png"
         "pywalfox install && pywalfox start"
-        "matugen -c ~/.config/matugen/config.toml --contrast 0 -t scheme-content image ~/.config/wallpaper.png"
       ];
 
       bind = [
