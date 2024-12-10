@@ -15,7 +15,19 @@ lib.mkIf isGui {
       hidePodcasts
       shuffle
     ];
-    theme = spicetify-nix.legacyPackages.${pkgs.system}.themes.text;
+    theme.name = spicetify-nix.legacyPackages.${pkgs.system}.themes.text.name;
+    theme.src = spicetify-nix.legacyPackages.${pkgs.system}.themes.text.src;
+    theme.patches = spicetify-nix.legacyPackages.${pkgs.system}.themes.text.patches;
+    theme.injectCss = true;
+    theme.additionalCss = ''
+      * {
+        font-family: "ComicShannsMono Nerd Font" !important;
+      }
+      :root {
+        --font-family: "ComicShannsMono Nerd Font";
+        --font-family-header: "ComicShannsMono Nerd Font";
+      }
+    '';
     colorScheme = "custom";
     customColorScheme = {
       accent = lib.removePrefix "#" config-colors-parsed.colors.color4;
