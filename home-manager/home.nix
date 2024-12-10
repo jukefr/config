@@ -160,7 +160,6 @@ let
     # GUI APPS
     ghidra
     firefox
-    discord
     protonvpn-gui
     bambu-studio
     vlc
