@@ -41,9 +41,9 @@ lib.mkIf isGui {
 
       bind = [
         "$mod, Return, exec, alacritty"
+        "$mod, L, exec, hyprlock"
         "$mod, Q, killactive"
         "$mod SHIFT, M, exit"
-        "$mod, E, exec, dolphin"
         "$mod, Space, togglefloating"
         "$mod, D, exec, rofi -show drun"
         "$mod, P, pseudo"

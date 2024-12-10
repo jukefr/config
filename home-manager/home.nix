@@ -285,6 +285,9 @@ in
     ".Xresources" = lib.mkIf isGui {
       source = "${config-colors-colors}/colors.Xresources";
     };
+    ".config/hypr/hyprlock.conf" = lib.mkIf isGui {
+      source = ./configs/hyprlock.conf;
+    };
   };
 
   # home.activation = lib.mkIf isGui {
