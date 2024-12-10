@@ -42,7 +42,7 @@
       }
       {
         name = "c";
-        formatter.command = "$HOME/.local/bin/42-formatter-helix";
+        formatter.command = "${config.home.homeDirectory}/.local/bin/42-formatter-helix";
         indent = {
           tab-width = 4;
           unit = "\t";
@@ -50,7 +50,7 @@
       }
       {
         name = "cpp";
-        formatter.command = "$HOME/.local/bin/42-formatter-helix";
+        formatter.command = "${config.home.homeDirectory}/.local/bin/42-formatter-helix";
         indent = {
           tab-width = 4;
           unit = "\t";
