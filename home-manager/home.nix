@@ -117,15 +117,11 @@ let
   ];
   hyprland = with pkgs; [
     waybar # Status bar
-    wofi # Application launcher
     dunst # Notification daemon
     swww # Wallpaper daemon
     grim # Screenshot utility
     slurp # Screen area selection
     wl-clipboard # Clipboard utilities
-    swaylock-effects # Screen locker
-    swayidle # Idle management daemon
-    wlsunset # Day/night gamma adjustment
     brightnessctl # Brightness control
     pamixer # PulseAudio CLI
     gvfs
@@ -140,8 +136,9 @@ let
     grimblast
     gpu-screen-recorder
     hyprpicker
-    hyprsunset
+    wlsunset
     hypridle
+    hyprlock
     btop
     matugen
     pywalfox-native
