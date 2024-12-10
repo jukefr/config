@@ -1,17 +1,149 @@
-{ ... }:
+{
+  hostname,
+  username,
+  system,
+  isGui,
+  config,
+  lib,
+  pkgs,
+  spicetify-nix,
+  config-colors-parsed,
+  config-colors-colors,
+  config-colors-wallpaper,
+  ...
+}:
 
 {
   imports = [
-    ./git.nix
-    ./zsh.nix
-    ./helix.nix
-    ./btop.nix
-    ./bat.nix
-    ./aria2.nix
-    ./fd.nix
-    ./ripgrep.nix
-    ./fastfetch.nix
-    ./ssh.nix
-    ./hyprland.nix
+    (import ./git.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./zsh.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./helix.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./btop.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./bat.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./aria2.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./fd.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./ripgrep.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./fastfetch.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./ssh.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./hyprland.nix {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        ;
+    })
+    (import ./spicetify.nix {
+      inherit
+        lib
+        isGui
+        spicetify-nix
+        pkgs
+        config-colors-parsed
+        ;
+    })
   ];
 }

@@ -14,7 +14,7 @@ lib.mkIf isGui {
 
       "$mod" = "ALT";
 
-      misc = {
+      misc = { 
         middle_click_paste = false;
       };
 
@@ -36,7 +36,7 @@ lib.mkIf isGui {
         "swww init"
         "swww img ~/.config/wallpaper.png"
         "pywalfox install && pywalfox start"
-        "matugen -c ~/.config/matugen/config.toml --contrast 0 -t scheme-content image ~/.config/wallpaper.png"
+        "wlsunset -l 48.864716 -L 2.349014"
       ];
 
       bind = [

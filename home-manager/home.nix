@@ -8,6 +8,8 @@
   system,
   customPkgs,
   funcheck,
+  spicetify-nix,
+  config-colors,
   ...
 }:
 let
@@ -49,6 +51,7 @@ let
     hexyl
     radare2
     procps
+    tree
   ];
   minDevTools = with pkgs; [
     # C/C++ DEV
@@ -114,15 +117,11 @@ let
   ];
   hyprland = with pkgs; [
     waybar # Status bar
-    wofi # Application launcher
     dunst # Notification daemon
     swww # Wallpaper daemon
     grim # Screenshot utility
     slurp # Screen area selection
     wl-clipboard # Clipboard utilities
-    swaylock-effects # Screen locker
-    swayidle # Idle management daemon
-    wlsunset # Day/night gamma adjustment
     brightnessctl # Brightness control
     pamixer # PulseAudio CLI
     gvfs
@@ -137,8 +136,9 @@ let
     grimblast
     gpu-screen-recorder
     hyprpicker
-    hyprsunset
+    wlsunset
     hypridle
+    hyprlock
     btop
     matugen
     pywalfox-native
@@ -147,6 +147,7 @@ let
     rofi-wayland
     glib
     xorg.xrdb
+    udiskie
   ];
   guiApps = with pkgs; [
     # TOOLS
@@ -156,10 +157,8 @@ let
     # GUI APPS
     ghidra
     firefox
-    discord
     protonvpn-gui
     bambu-studio
-    spotify
     vlc
     xournalpp
     reaper
@@ -178,10 +177,32 @@ let
     wowup-cf
     protontricks
   ];
+  config-colors-number = "1";
+  config-colors-parsed = config-colors.colors.${pkgs.system}.${config-colors-number};
+  config-colors-default = config-colors.packages.${pkgs.system}.default;
+  config-colors-colors = "${config-colors-default}/share/colors/${config-colors-number}";
+  config-colors-wallpaper = "${config-colors-default}/share/wallpapers/${config-colors-number}/wallpaper.png";
 in
 {
   # IMPORTS - conifig is calculated after all imports so you cant do conditionnals in imports
-  imports = [ ./programs ];
+  imports = [
+    (import ./programs {
+      inherit
+        hostname
+        username
+        system
+        isGui
+        config
+        lib
+        pkgs
+        spicetify-nix
+        config-colors-parsed
+        config-colors-colors
+        config-colors-wallpaper
+        ;
+    })
+    spicetify-nix.homeManagerModules.default
+  ];
 
   home.username = username;
   home.homeDirectory =
@@ -223,7 +244,7 @@ in
       source = ./configs/alacritty.toml;
     };
     ".config/wallpaper.png" = lib.mkIf isGui {
-      source = ./configs/wallpaper.png;
+      source = config-colors-wallpaper;
     };
     ".config/gtk-3.0/gtk.css" = lib.mkIf isGui {
       source = ./configs/gtk.css;
@@ -234,68 +255,48 @@ in
     ".config/rofi/config.rasi" = lib.mkIf isGui {
       source = ./configs/config.rasi;
     };
-    # Pywal16 stuff
-    ".config/wal/templates/colors-gtk.css" = lib.mkIf isGui {
-      source = ./configs/pywal16/colors-gtk.css;
-    };
-    ".config/wal/templates/colors-qt5ct.conf" = lib.mkIf isGui {
-      source = ./configs/pywal16/colors-qt5ct.conf;
-    };
-    ".config/wal/templates/colors-hyprland.conf" = lib.mkIf isGui {
-      source = ./configs/pywal16/colors-hyprland.conf;
-    };
-    ".config/wal/templates/colors-bat.tmTheme" = lib.mkIf isGui {
-      source = ./configs/pywal16/colors-bat.tmTheme;
-    };
-    ".config/wal/templates/colors-discord.css" = lib.mkIf isGui {
-      source = ./configs/pywal16/colors-discord.css;
-    };
-    ".config/wal/templates/colors-hyprpanel.json" = lib.mkIf isGui {
-      source = ./configs/pywal16/colors-hyprpanel.json;
-    };
     ".config/alacritty/colors.toml" = lib.mkIf isGui {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-alacritty.toml";
+      source = "${config-colors-colors}/colors-alacritty.toml";
     };
     ".config/gtk-3.0/colors.css" = lib.mkIf isGui {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-gtk.css";
+      source = "${config-colors-colors}/colors-gtk.css";
     };
     ".config/gtk-4.0/colors.css" = lib.mkIf isGui {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-gtk.css";
+      source = "${config-colors-colors}/colors-gtk.css";
     };
     ".config/qt5ct/colors/pywal16.conf" = lib.mkIf isGui {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-qt5ct.conf";
+      source = "${config-colors-colors}/colors-qt5ct.conf";
     };
     ".config/hypr/colors.conf" = lib.mkIf isGui {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-hyprland.conf";
+      source = "${config-colors-colors}/colors-hyprland.conf";
     };
     ".config/rofi/colors.rasi" = lib.mkIf isGui {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-rofi-dark.rasi";
+      source = "${config-colors-colors}/colors-rofi-dark.rasi";
     };
     ".config/bat/themes/pywal16.tmTheme" = lib.mkIf isGui {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-bat.tmTheme";
+      source = "${config-colors-colors}/colors-bat.tmTheme";
     };
     ".config/vesktop/themes/pywal16.css" = lib.mkIf isGui {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-discord.css";
+      source = "${config-colors-colors}/colors-discord.css";
     };
     ".cache/ags/hyprpanel/options.json" = lib.mkIf isGui {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors-hyprpanel.json";
+      source = "${config-colors-colors}/colors-hyprpanel.json";
     };
     ".Xresources" = lib.mkIf isGui {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.cache/wal/colors.Xresources";
+      source = "${config-colors-colors}/colors.Xresources";
     };
   };
 
-  home.activation = lib.mkIf isGui {
-    generatePywalColors = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      PATH="${pkgs.imagemagick}/bin:$PATH" $DRY_RUN_CMD ${pkgs.pywal16}/bin/wal -i ${config.home.homeDirectory}/.config/wallpaper.png
-      if ${pkgs.procps}/bin/pgrep -f pywalfox > /dev/null; then
-        $DRY_RUN_CMD ${pkgs.pywalfox-native}/bin/pywalfox update
-      fi
-      if [ -f ~/.Xresources ]; then
-        ${pkgs.xorg.xrdb}/bin/xrdb -merge ~/.Xresources
-      fi
-    '';
-  };
+  # home.activation = lib.mkIf isGui {
+  #   generatePywalColors = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  #     if ${pkgs.procps}/bin/pgrep -f pywalfox > /dev/null; then
+  #       $DRY_RUN_CMD ${pkgs.pywalfox-native}/bin/pywalfox update
+  #     fi
+  #     if [ -f ~/.Xresources ]; then
+  #       ${pkgs.xorg.xrdb}/bin/xrdb -merge ~/.Xresources
+  #     fi
+  #   '';
+  # };
 
   programs.home-manager.enable = true;
   home.stateVersion = "24.11";
