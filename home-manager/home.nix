@@ -182,7 +182,7 @@ let
     protontricks
   ];
   config-colors-number = "1";
-  config-colors-parsed = config-colors.colors.${config-colors-number};
+  config-colors-parsed = config-colors.colors.${pkgs.system}.${config-colors-number};
   config-colors-default = config-colors.packages.${pkgs.system}.default;
   config-colors-colors = "${config-colors-default}/share/colors/${config-colors-number}";
   config-colors-wallpaper = "${config-colors-default}/share/wallpapers/${config-colors-number}/wallpaper.png";

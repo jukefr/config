@@ -21,7 +21,7 @@
 
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     spicetify-nix.inputs.nixpkgs.follows = "nixpkgs";
-  
+
     config-colors.url = "git+https://codeberg.org/juke/config-colors.git";
     config-colors.inputs.nixpkgs.follows = "nixpkgs";
   };
@@ -36,7 +36,7 @@
       hyprpanel,
       nix-on-droid,
       spicetify-nix,
-      config-colors
+      config-colors,
     }:
     let
       mkSystem =
