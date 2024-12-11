@@ -36,7 +36,7 @@
       nix-on-droid,
       spicetify-nix,
       config-colors,
-    }:
+    }@inputs:
     let
       mkSystem =
         {
@@ -54,11 +54,8 @@
                 username
                 system
                 isGui
+                inputs
                 ;
-              customPkgs = import custom-nixpkgs {
-                inherit system;
-                config.allowUnfree = true;
-              };
             };
             modules = [
               ./nixos/hosts/${hostname}/configuration.nix
@@ -81,23 +78,15 @@
               overlays = [ hyprpanel.overlay ];
               config.allowUnfree = true;
             };
-            modules = [
-              ./home-manager/home.nix
-            ];
+            modules = [ ./home-manager/home.nix ];
             extraSpecialArgs = {
               inherit
                 hostname
                 username
                 system
                 isGui
-                funcheck
-                spicetify-nix
-                config-colors
+                inputs
                 ;
-              customPkgs = import custom-nixpkgs {
-                inherit system;
-                config.allowUnfree = true;
-              };
             };
           };
         };
@@ -124,12 +113,8 @@
                     username
                     system
                     isGui
-                    funcheck
+                    inputs
                     ;
-                  customPkgs = import custom-nixpkgs {
-                    inherit system;
-                    config.allowUnfree = true;
-                  };
                 };
               }
             ];

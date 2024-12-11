@@ -10,9 +10,7 @@
 }:
 
 {
-  imports = [
-    (modulesPath + "/profiles/qemu-guest.nix")
-  ];
+  imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
 
   boot.initrd.availableKernelModules = [
     "ahci"
@@ -42,9 +40,7 @@
   fileSystems."/shared" = {
     device = "shared";
     fsType = "9p";
-    options = [
-      "trans=virtio"
-    ];
+    options = [ "trans=virtio" ];
   };
 
   swapDevices = [ ];

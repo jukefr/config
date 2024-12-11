@@ -6,10 +6,8 @@
   config,
   lib,
   pkgs,
-  spicetify-nix,
-  config-colors-parsed,
-  config-colors-colors,
-  config-colors-wallpaper,
+  config-colors,
+  inputs,
   ...
 }:
 
@@ -140,9 +138,9 @@
       inherit
         lib
         isGui
-        spicetify-nix
+        inputs
         pkgs
-        config-colors-parsed
+        config-colors
         ;
     })
   ];

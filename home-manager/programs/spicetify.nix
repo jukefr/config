@@ -1,23 +1,23 @@
 {
   lib,
   isGui,
-  spicetify-nix,
+  inputs,
   pkgs,
-  config-colors-parsed,
+  config-colors,
   ...
 }:
 
 lib.mkIf isGui {
   programs.spicetify = {
     enable = true;
-    enabledExtensions = with spicetify-nix.legacyPackages.${pkgs.system}.extensions; [
+    enabledExtensions = with inputs.spicetify-nix.legacyPackages.${pkgs.system}.extensions; [
       adblock
       hidePodcasts
       shuffle
     ];
-    theme.name = spicetify-nix.legacyPackages.${pkgs.system}.themes.text.name;
-    theme.src = spicetify-nix.legacyPackages.${pkgs.system}.themes.text.src;
-    theme.patches = spicetify-nix.legacyPackages.${pkgs.system}.themes.text.patches;
+    theme.name = inputs.spicetify-nix.legacyPackages.${pkgs.system}.themes.text.name;
+    theme.src = inputs.spicetify-nix.legacyPackages.${pkgs.system}.themes.text.src;
+    theme.patches = inputs.spicetify-nix.legacyPackages.${pkgs.system}.themes.text.patches;
     theme.injectCss = true;
     theme.additionalCss = ''
       * {
@@ -30,19 +30,19 @@ lib.mkIf isGui {
     '';
     colorScheme = "custom";
     customColorScheme = {
-      accent = lib.removePrefix "#" config-colors-parsed.colors.color4;
-      accent-active = lib.removePrefix "#" config-colors-parsed.colors.color6;
-      accent-inactive = lib.removePrefix "#" config-colors-parsed.colors.color0;
-      banner = lib.removePrefix "#" config-colors-parsed.colors.color6;
-      border-active = lib.removePrefix "#" config-colors-parsed.colors.color6;
-      border-inactive = lib.removePrefix "#" config-colors-parsed.colors.color8;
-      header = lib.removePrefix "#" config-colors-parsed.colors.color8;
+      accent = lib.removePrefix "#" config-colors.parsed.colors.color4;
+      accent-active = lib.removePrefix "#" config-colors.parsed.colors.color6;
+      accent-inactive = lib.removePrefix "#" config-colors.parsed.colors.color0;
+      banner = lib.removePrefix "#" config-colors.parsed.colors.color6;
+      border-active = lib.removePrefix "#" config-colors.parsed.colors.color6;
+      border-inactive = lib.removePrefix "#" config-colors.parsed.colors.color8;
+      header = lib.removePrefix "#" config-colors.parsed.colors.color8;
       highlight = lib.removePrefix "#" config-colors-parsed.colors.color0;
       main = lib.removePrefix "#" config-colors-parsed.colors.color0;
       notification = lib.removePrefix "#" config-colors-parsed.colors.color4;
       notification-error = lib.removePrefix "#" config-colors-parsed.colors.color1;
-      subtext = lib.removePrefix "#" config-colors-parsed.colors.color7;
-      text = lib.removePrefix "#" config-colors-parsed.colors.color15;
+      subtext = lib.removePrefix "#" config-colors.parsed.colors.color7;
+      text = lib.removePrefix "#" config-colors.parsed.colors.color15;
     };
   };
 }

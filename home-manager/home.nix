@@ -4,12 +4,9 @@
   lib,
   hostname,
   username,
-  isGui,
   system,
-  customPkgs,
-  funcheck,
-  spicetify-nix,
-  config-colors,
+  isGui,
+  inputs,
   ...
 }:
 let
@@ -52,6 +49,7 @@ let
     radare2
     procps
     tree
+    wget
   ];
   minDevTools = with pkgs; [
     # C/C++ DEV
@@ -67,7 +65,7 @@ let
     gdb
     vscode-extensions.ms-vscode.cpptools
     vscode-extensions.vadimcn.vscode-lldb
-    funcheck.packages.${pkgs.system}.default
+    inputs.funcheck.packages.${pkgs.system}.default
 
     # PYTHON DEV
     python3
@@ -177,31 +175,31 @@ let
     wowup-cf
     protontricks
   ];
-  config-colors-number = "1";
-  config-colors-parsed = config-colors.colors.${pkgs.system}.${config-colors-number};
-  config-colors-default = config-colors.packages.${pkgs.system}.default;
-  config-colors-colors = "${config-colors-default}/share/colors/${config-colors-number}";
-  config-colors-wallpaper = "${config-colors-default}/share/wallpapers/${config-colors-number}/wallpaper.png";
+  config-colors = {
+    number = "1";
+    parsed = inputs.config-colors.colors.${pkgs.system}.${config-colors.number};
+    default = inputs.config-colors.packages.${pkgs.system}.default;
+    colors = "${config-colors.default}/share/colors/${config-colors.number}";
+    wallpaper = "${config-colors.default}/share/wallpapers/${config-colors.number}/wallpaper.png";
+  };
 in
 {
   # IMPORTS - conifig is calculated after all imports so you cant do conditionnals in imports
   imports = [
     (import ./programs {
       inherit
+        config
+        lib
+        pkgs
         hostname
         username
         system
         isGui
-        config
-        lib
-        pkgs
-        spicetify-nix
-        config-colors-parsed
-        config-colors-colors
-        config-colors-wallpaper
+        inputs
+        config-colors
         ;
     })
-    spicetify-nix.homeManagerModules.default
+    inputs.spicetify-nix.homeManagerModules.default
   ];
 
   home.username = username;
@@ -212,8 +210,8 @@ in
     minTools
     ++ minDevTools
     ++ [
-      customPkgs.python311Packages.c-formatter-42
-      customPkgs.python311Packages.header42
+      inputs.custom-nixpkgs.python311Packages.c-formatter-42
+      inputs.custom-nixpkgs.python311Packages.header42
     ]
     ++ lib.optionals isGui hyprland
     ++ lib.optionals isGui guiApps
@@ -222,7 +220,7 @@ in
   home.sessionVariables = {
     EDITOR = "hx";
     BROWSER = "firefox";
-    PYTHONPATH = "${customPkgs.python311Packages.c-formatter-42}/lib/python3.11/site-packages:$PYTHONPATH";
+    PYTHONPATH = "${inputs.custom-nixpkgs.python311Packages.c-formatter-42}/lib/python3.11/site-packages:$PYTHONPATH";
   };
 
   # programs.bash = {
@@ -240,54 +238,42 @@ in
     ".vimrc" = {
       source = ./configs/vimrc;
     };
-    ".config/alacritty/alacritty.toml" = lib.mkIf isGui {
-      source = ./configs/alacritty.toml;
-    };
-    ".config/wallpaper.png" = lib.mkIf isGui {
-      source = config-colors-wallpaper;
-    };
-    ".config/gtk-3.0/gtk.css" = lib.mkIf isGui {
-      source = ./configs/gtk.css;
-    };
-    ".config/gtk-4.0/gtk.css" = lib.mkIf isGui {
-      source = ./configs/gtk.css;
-    };
-    ".config/rofi/config.rasi" = lib.mkIf isGui {
-      source = ./configs/config.rasi;
-    };
+    ".config/alacritty/alacritty.toml" = lib.mkIf isGui { source = ./configs/alacritty.toml; };
+    ".config/wallpaper.png" = lib.mkIf isGui { source = config-colors.wallpaper; };
+    ".config/gtk-3.0/gtk.css" = lib.mkIf isGui { source = ./configs/gtk.css; };
+    ".config/gtk-4.0/gtk.css" = lib.mkIf isGui { source = ./configs/gtk.css; };
+    ".config/rofi/config.rasi" = lib.mkIf isGui { source = ./configs/config.rasi; };
     ".config/alacritty/colors.toml" = lib.mkIf isGui {
-      source = "${config-colors-colors}/colors-alacritty.toml";
+      source = "${config-colors.colors}/colors-alacritty.toml";
     };
     ".config/gtk-3.0/colors.css" = lib.mkIf isGui {
-      source = "${config-colors-colors}/colors-gtk.css";
+      source = "${config-colors.colors}/colors-gtk.css";
     };
     ".config/gtk-4.0/colors.css" = lib.mkIf isGui {
-      source = "${config-colors-colors}/colors-gtk.css";
+      source = "${config-colors.colors}/colors-gtk.css";
     };
     ".config/qt5ct/colors/pywal16.conf" = lib.mkIf isGui {
-      source = "${config-colors-colors}/colors-qt5ct.conf";
+      source = "${config-colors.colors}/colors-qt5ct.conf";
     };
     ".config/hypr/colors.conf" = lib.mkIf isGui {
-      source = "${config-colors-colors}/colors-hyprland.conf";
+      source = "${config-colors.colors}/colors-hyprland.conf";
     };
     ".config/rofi/colors.rasi" = lib.mkIf isGui {
-      source = "${config-colors-colors}/colors-rofi-dark.rasi";
+      source = "${config-colors.colors}/colors-rofi-dark.rasi";
     };
     ".config/bat/themes/pywal16.tmTheme" = {
-      source = "${config-colors-colors}/colors-bat.tmTheme";
+      source = "${config-colors.colors}/colors-bat.tmTheme";
     };
     ".config/vesktop/themes/pywal16.css" = lib.mkIf isGui {
-      source = "${config-colors-colors}/colors-discord.css";
+      source = "${config-colors.colors}/colors-discord.css";
     };
     ".cache/ags/hyprpanel/options.json" = lib.mkIf isGui {
-      source = "${config-colors-colors}/colors-hyprpanel.json";
+      source = "${config-colors.colors}/colors-hyprpanel.json";
     };
     ".Xresources" = {
-      source = "${config-colors-colors}/colors.Xresources";
+      source = "${config-colors.colors}/colors.Xresources";
     };
-    ".config/hypr/hyprlock.conf" = lib.mkIf isGui {
-      source = ./configs/hyprlock.conf;
-    };
+    ".config/hypr/hyprlock.conf" = lib.mkIf isGui { source = ./configs/hyprlock.conf; };
     ".config/.gitignore" = {
       source = ./configs/gitignore;
     };

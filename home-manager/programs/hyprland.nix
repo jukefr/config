@@ -14,7 +14,7 @@ lib.mkIf isGui {
 
       "$mod" = "ALT";
 
-      misc = { 
+      misc = {
         middle_click_paste = false;
       };
 
