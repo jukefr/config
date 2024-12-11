@@ -6,8 +6,7 @@
   username,
   system,
   isGui,
-  customPkgs,
-  funcheck,
+  inputs,
   ...
 }:
 
@@ -37,8 +36,7 @@
         pkgs
         config
         lib
-        customPkgs
-        funcheck
+        inputs
         ;
     };
     backupFileExtension = "hm-bak";

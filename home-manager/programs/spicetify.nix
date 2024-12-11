@@ -37,10 +37,10 @@ lib.mkIf isGui {
       border-active = lib.removePrefix "#" config-colors.parsed.colors.color6;
       border-inactive = lib.removePrefix "#" config-colors.parsed.colors.color8;
       header = lib.removePrefix "#" config-colors.parsed.colors.color8;
-      highlight = lib.removePrefix "#" config-colors-parsed.colors.color0;
-      main = lib.removePrefix "#" config-colors-parsed.colors.color0;
-      notification = lib.removePrefix "#" config-colors-parsed.colors.color4;
-      notification-error = lib.removePrefix "#" config-colors-parsed.colors.color1;
+      highlight = lib.removePrefix "#" config-colors.parsed.colors.color0;
+      main = lib.removePrefix "#" config-colors.parsed.colors.color0;
+      notification = lib.removePrefix "#" config-colors.parsed.colors.color4;
+      notification-error = lib.removePrefix "#" config-colors.parsed.colors.color1;
       subtext = lib.removePrefix "#" config-colors.parsed.colors.color7;
       text = lib.removePrefix "#" config-colors.parsed.colors.color15;
     };

@@ -209,10 +209,10 @@ in
   home.packages =
     minTools
     ++ minDevTools
-    ++ [
-      inputs.custom-nixpkgs.python311Packages.c-formatter-42
-      inputs.custom-nixpkgs.python311Packages.header42
-    ]
+    ++ (with pkgs.python311Packages; [
+      (inputs.custom-nixpkgs.legacyPackages.${system}.python311Packages.c-formatter-42)
+      (inputs.custom-nixpkgs.legacyPackages.${system}.python311Packages.header42)
+    ])
     ++ lib.optionals isGui hyprland
     ++ lib.optionals isGui guiApps
     ++ lib.optionals isGui guiGames;
@@ -220,7 +220,7 @@ in
   home.sessionVariables = {
     EDITOR = "hx";
     BROWSER = "firefox";
-    PYTHONPATH = "${inputs.custom-nixpkgs.python311Packages.c-formatter-42}/lib/python3.11/site-packages:$PYTHONPATH";
+    PYTHONPATH = "${inputs.custom-nixpkgs.legacyPackages.${system}.python311Packages.c-formatter-42}/lib/python3.11/site-packages:$PYTHONPATH";
   };
 
   # programs.bash = {
