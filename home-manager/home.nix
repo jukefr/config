@@ -273,7 +273,7 @@ in
     ".config/rofi/colors.rasi" = lib.mkIf isGui {
       source = "${config-colors-colors}/colors-rofi-dark.rasi";
     };
-    ".config/bat/themes/pywal16.tmTheme" = lib.mkIf isGui {
+    ".config/bat/themes/pywal16.tmTheme" = {
       source = "${config-colors-colors}/colors-bat.tmTheme";
     };
     ".config/vesktop/themes/pywal16.css" = lib.mkIf isGui {
@@ -282,7 +282,7 @@ in
     ".cache/ags/hyprpanel/options.json" = lib.mkIf isGui {
       source = "${config-colors-colors}/colors-hyprpanel.json";
     };
-    ".Xresources" = lib.mkIf isGui {
+    ".Xresources" = {
       source = "${config-colors-colors}/colors.Xresources";
     };
     ".config/hypr/hyprlock.conf" = lib.mkIf isGui {
@@ -290,7 +290,7 @@ in
     };
     ".config/.gitignore" = {
       source = ./configs/gitignore;
-    }
+    };
   };
 
   # home.activation = lib.mkIf isGui {
