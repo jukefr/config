@@ -288,6 +288,9 @@ in
     ".config/hypr/hyprlock.conf" = lib.mkIf isGui {
       source = ./configs/hyprlock.conf;
     };
+    ".config/.gitignore" = {
+      source = ./configs/gitignore;
+    }
   };
 
   # home.activation = lib.mkIf isGui {
