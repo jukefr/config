@@ -15,7 +15,6 @@
 
     funcheck.url = "github:froz42/funcheck";
     funcheck.inputs.nixpkgs.follows = "nixpkgs";
-    funcheck.flake = true;
 
     hyprpanel.url = "github:Jas-SinghFSU/HyprPanel";
 

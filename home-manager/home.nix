@@ -67,7 +67,7 @@ let
     gdb
     vscode-extensions.ms-vscode.cpptools
     vscode-extensions.vadimcn.vscode-lldb
-    # funcheck.packages.${pkgs.system}.default # no workie
+    funcheck.packages.${pkgs.system}.default
 
     # PYTHON DEV
     python3
