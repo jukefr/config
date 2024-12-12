@@ -165,6 +165,7 @@ let
     code-cursor
     obs-studio
     vesktop
+    gimp-with-plugins
   ];
   guiGames = with pkgs; [
     # GAMES
