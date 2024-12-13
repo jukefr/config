@@ -50,6 +50,7 @@ let
     procps
     tree
     wget
+    ltrace
   ];
   minDevTools = with pkgs; [
     # C/C++ DEV
