@@ -167,6 +167,7 @@ let
     obs-studio
     vesktop
     gimp-with-plugins
+    bitwig-studio
   ];
   guiGames = with pkgs; [
     # GAMES
