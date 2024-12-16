@@ -25,7 +25,7 @@
     config-colors.inputs.nixpkgs.follows = "nixpkgs";
 
     binary-ninja-nix.url = "github:jchv/nix-binary-ninja";
-    binary-ninja-nix.nixpkgs.follows = "nixpkgs";
+    binary-ninja-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
