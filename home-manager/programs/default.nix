@@ -143,5 +143,13 @@
         config-colors
         ;
     })
+    (import ./binary-ninja.nix {
+      inherit
+        lib
+        isGui
+        inputs
+        pkgs
+        ;
+    })
   ];
 }

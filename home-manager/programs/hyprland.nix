@@ -143,6 +143,12 @@ lib.mkIf isGui {
       gestures = {
         workspace_swipe = true;
       };
+
+      "windowrulev2" = [
+        # "decorate true, title:^(so_long)$"
+        "nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0"
+      ];
+      
     };
   };
 }

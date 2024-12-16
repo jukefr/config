@@ -23,6 +23,9 @@
 
     config-colors.url = "git+https://codeberg.org/juke/config-colors.git";
     config-colors.inputs.nixpkgs.follows = "nixpkgs";
+
+    binary-ninja-nix.url = "github:jchv/nix-binary-ninja";
+    binary-ninja-nix.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -36,6 +39,7 @@
       nix-on-droid,
       spicetify-nix,
       config-colors,
+      binary-ninja-nix,
     }@inputs:
     let
       mkSystem =

@@ -203,6 +203,7 @@ in
         ;
     })
     inputs.spicetify-nix.homeManagerModules.default
+    inputs.binary-ninja-nix.hmModules.default
   ];
 
   home.username = username;
