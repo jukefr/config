@@ -204,6 +204,7 @@ in
     })
     inputs.spicetify-nix.homeManagerModules.default
     inputs.binary-ninja-nix.hmModules.binaryninja
+    inputs.hyprland.homeManagerModules.default
   ];
 
   home.username = username;

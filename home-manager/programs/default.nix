@@ -132,6 +132,7 @@
         config
         lib
         pkgs
+        inputs
         ;
     })
     (import ./spicetify.nix {

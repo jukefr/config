@@ -3,12 +3,17 @@
   hostname,
   lib,
   isGui,
+  inputs,
+  pkgs,
   ...
 }:
 
 lib.mkIf isGui {
   wayland.windowManager.hyprland = {
     enable = true;
+    plugins = [
+      inputs.hyprland-plugins.packages.${pkgs.system}.hyprbars
+    ];
     settings = {
       "source" = "colors.conf";
 
