@@ -11,9 +11,9 @@
 lib.mkIf isGui {
   wayland.windowManager.hyprland = {
     enable = true;
-    plugins = [
-      inputs.hyprland-plugins.packages.${pkgs.system}.hyprbars
-    ];
+    #plugins = [
+    #  inputs.hyprland-plugins.packages.${pkgs.system}.hyprbars
+    #];
     settings = {
       "source" = "colors.conf";
 
@@ -47,6 +47,7 @@ lib.mkIf isGui {
       bind = [
         "$mod, Return, exec, alacritty"
         "$mod, X, exec, hyprlock"
+        "$mod, Z, exec, ~/.local/bin/lock"
         "$mod, Q, killactive"
         "$mod SHIFT, M, exit"
         "$mod, Space, togglefloating"

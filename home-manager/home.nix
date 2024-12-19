@@ -189,6 +189,9 @@ in
 {
   # IMPORTS - conifig is calculated after all imports so you cant do conditionnals in imports
   imports = [
+    inputs.spicetify-nix.homeManagerModules.default
+    inputs.binary-ninja-nix.hmModules.binaryninja
+    #inputs.hyprland.homeManagerModules.default
     (import ./programs {
       inherit
         config
@@ -202,9 +205,6 @@ in
         config-colors
         ;
     })
-    inputs.spicetify-nix.homeManagerModules.default
-    inputs.binary-ninja-nix.hmModules.binaryninja
-    inputs.hyprland.homeManagerModules.default
   ];
 
   home.username = username;
@@ -225,7 +225,9 @@ in
   home.sessionVariables = {
     EDITOR = "hx";
     BROWSER = "firefox";
-    PYTHONPATH = "${inputs.custom-nixpkgs.legacyPackages.${system}.python311Packages.c-formatter-42}/lib/python3.11/site-packages:$PYTHONPATH";
+    PYTHONPATH = "${
+      inputs.custom-nixpkgs.legacyPackages.${system}.python311Packages.c-formatter-42
+    }/lib/python3.11/site-packages:$PYTHONPATH";
   };
 
   # programs.bash = {

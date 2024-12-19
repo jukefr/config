@@ -45,6 +45,8 @@
       spicetify-nix,
       config-colors,
       binary-ninja-nix,
+      hyprland,
+      hyprland-plugins,
     }@inputs:
     let
       mkSystem =
