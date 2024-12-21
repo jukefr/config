@@ -51,6 +51,9 @@ let
     tree
     wget
     ltrace
+    inputs.tidalcycles-nix.packages.${pkgs.system}.superdirt-start
+    inputs.tidalcycles-nix.packages.${pkgs.system}.superdirt-install
+    inputs.tidalcycles-nix.packages.${pkgs.system}.default
   ];
   minDevTools = with pkgs; [
     # C/C++ DEV

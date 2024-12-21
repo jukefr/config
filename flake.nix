@@ -34,6 +34,9 @@
 
     tidalcycles-nix.url = "github:mitchmindtree/tidalcycles.nix";
     tidalcycles-nix.inputs.nixpkgs.follows = "nixpkgs";
+
+    musnix.url = "github:musnix/musnix";
+    musnix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -50,7 +53,8 @@
       binary-ninja-nix,
       hyprland,
       hyprland-plugins,
-      todalcycles-nix,
+      tidalcycles-nix,
+      musnix,
     }@inputs:
     let
       mkSystem =
@@ -75,6 +79,7 @@
             modules = [
               ./nixos/hosts/${hostname}/configuration.nix
               ./nixos/custom.nix
+              inputs.musnix.nixosModules.musnix
             ];
           };
         };
