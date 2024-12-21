@@ -31,6 +31,9 @@
     hyprland.inputs.nixpkgs.follows = "nixpkgs";
     hyprland-plugins.url = "github:hyprwm/hyprland-plugins";
     hyprland-plugins.inputs.hyprland.follows = "hyprland";
+
+    tidalcycles-nix.url = "github:mitchmindtree/tidalcycles.nix";
+    tidalcycles-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -47,6 +50,7 @@
       binary-ninja-nix,
       hyprland,
       hyprland-plugins,
+      todalcycles-nix,
     }@inputs:
     let
       mkSystem =

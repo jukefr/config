@@ -168,6 +168,7 @@ let
     vesktop
     gimp-with-plugins
     bitwig-studio
+    bottles
   ];
   guiGames = with pkgs; [
     # GAMES
