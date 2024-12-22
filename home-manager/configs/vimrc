@@ -44,6 +44,8 @@ set shiftwidth=4
 set noexpandtab
 
 colorscheme wal
+hi NonText ctermbg=none
+hi Normal guibg=NONE ctermbg=NONE
 
 "map <leader>d :call CocAction('jumpDefinition', v:false)<CR>
 set backspace=indent,eol,start

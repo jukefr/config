@@ -143,6 +143,7 @@
       "networkmanager"
       "wheel"
       "libvirtd"
+      "audio"
     ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEw2w2QRlsB+7vF473xIgR9Iu9Hfppomv8/vChi0km0/ contact@juke.fr"
@@ -216,7 +217,15 @@
   };
 
   # Audio
-  services.pipewire.jack.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    jack.enable = true;
+  };
+  boot.kernelModules = [ "snd-virmidi" ];
+  musnix.enable = true;
 
   system.stateVersion = "24.11"; # Did you read the comment?
 }

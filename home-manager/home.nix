@@ -36,7 +36,7 @@ let
     unzip
     pkg-config
     sysstat
-    vim-full
+    # vim-full
     rustlings
     patchelf
     file
@@ -54,6 +54,7 @@ let
     inputs.tidalcycles-nix.packages.${pkgs.system}.superdirt-start
     inputs.tidalcycles-nix.packages.${pkgs.system}.superdirt-install
     inputs.tidalcycles-nix.packages.${pkgs.system}.default
+    alsa-utils
   ];
   minDevTools = with pkgs; [
     # C/C++ DEV
@@ -170,7 +171,7 @@ let
     obs-studio
     vesktop
     gimp-with-plugins
-    bitwig-studio
+    unstable.bitwig-studio
     bottles
   ];
   guiGames = with pkgs; [

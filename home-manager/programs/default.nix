@@ -152,5 +152,13 @@
         pkgs
         ;
     })
+    (import ./vim.nix {
+      inherit
+        lib
+        isGui
+        inputs
+        pkgs
+        ;
+    })
   ];
 }
