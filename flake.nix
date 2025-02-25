@@ -181,7 +181,7 @@
         }
         # Laptop
         {
-          honstame = "nixos-thinkpad";
+          hostname = "nixos-thinkpad";
           system = "x86_64-linux";
           username = "user";
           isGui = true;
