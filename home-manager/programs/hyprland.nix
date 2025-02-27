@@ -37,7 +37,7 @@ lib.mkIf isGui {
       exec-once = [
         "udiskie"
         "hyprpanel"
-        "dunst"
+        # "dunst"
         "swww init"
         "swww img ~/.config/wallpaper.png"
         "pywalfox install && pywalfox start"
