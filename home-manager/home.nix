@@ -167,7 +167,7 @@ let
     reaper
     vcv-rack
     vscode
-    code-cursor
+    unstable.code-cursor
     obs-studio
     vesktop
     gimp-with-plugins
