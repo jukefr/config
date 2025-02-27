@@ -68,7 +68,7 @@ let
     libbsd
     clang
     gdb
-    vscode-extensions.ms-vscode.cpptools
+    # vscode-extensions.ms-vscode.cpptools
     vscode-extensions.vadimcn.vscode-lldb
     inputs.funcheck.packages.${pkgs.system}.default
 
