@@ -173,6 +173,7 @@ let
     gimp-with-plugins
     unstable.bitwig-studio
     bottles
+    simple-scan
   ];
   guiGames = with pkgs; [
     # GAMES
