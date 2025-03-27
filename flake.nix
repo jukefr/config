@@ -180,6 +180,13 @@
           username = "nix-on-droid";
           isGui = false;
         }
+        # Laptop
+        {
+          hostname = "nixos-thinkpad";
+          system = "x86_64-linux";
+          username = "user";
+          isGui = true;
+        }
       ];
     in
     {

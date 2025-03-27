@@ -68,7 +68,7 @@ let
     libbsd
     clang
     gdb
-    vscode-extensions.ms-vscode.cpptools
+    # vscode-extensions.ms-vscode.cpptools
     vscode-extensions.vadimcn.vscode-lldb
     inputs.funcheck.packages.${pkgs.system}.default
 
@@ -167,12 +167,13 @@ let
     reaper
     vcv-rack
     vscode
-    code-cursor
+    unstable.code-cursor
     obs-studio
     vesktop
     gimp-with-plugins
     unstable.bitwig-studio
     bottles
+    simple-scan
   ];
   guiGames = with pkgs; [
     # GAMES
