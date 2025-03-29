@@ -144,6 +144,7 @@
       "wheel"
       "libvirtd"
       "audio"
+      "docker"
     ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEw2w2QRlsB+7vF473xIgR9Iu9Hfppomv8/vChi0km0/ contact@juke.fr"
@@ -172,6 +173,9 @@
   # Virt-Manager
   virtualisation.libvirtd.enable = true;
   programs.virt-manager.enable = true;
+
+  # Docker
+  virtualisation.docker.enable = true;
 
   # Virtualbox
   # virtualisation.virtualbox.host.enable = true;
