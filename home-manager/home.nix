@@ -199,8 +199,8 @@ in
   # IMPORTS - conifig is calculated after all imports so you cant do conditionnals in imports
   imports = [
     inputs.spicetify-nix.homeManagerModules.default
-    inputs.binary-ninja-nix.hmModules.binaryninja
-    #inputs.hyprland.homeManagerModules.default
+    # inputs.binary-ninja-nix.hmModules.binaryninja
+    # inputs.hyprland.homeManagerModules.default
     (import ./programs {
       inherit
         config
