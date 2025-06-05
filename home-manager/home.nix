@@ -55,6 +55,9 @@ let
     inputs.tidalcycles-nix.packages.${pkgs.system}.superdirt-install
     inputs.tidalcycles-nix.packages.${pkgs.system}.default
     alsa-utils
+    distrobox
+    podman-compose
+    gnome-boxes
   ];
   minDevTools = with pkgs; [
     # C/C++ DEV
