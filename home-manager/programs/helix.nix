@@ -1,4 +1,9 @@
-{ pkgs, config, inputs, ... }:
+{
+  pkgs,
+  config,
+  inputs,
+  ...
+}:
 
 {
   programs.helix = {
@@ -18,10 +23,10 @@
           git-ignore = false;
           hidden = false;
         };
-        # inline-diagnostics = {
-        # cursor-line = "hint";
-        # other-lines = "error";
-        # };
+        inline-diagnostics = {
+          cursor-line = "hint";
+          other-lines = "error";
+        };
       };
       keys = {
         normal = {
@@ -43,7 +48,7 @@
       }
       {
         name = "c";
-        formatter.command = "${config.home.homeDirectory}/.local/bin/42-formatter-helix";
+        formatter.command = "${config.home.homeDirectory}/.local/bin/42-formatter-helix %{buffer_name}";
         indent = {
           tab-width = 4;
           unit = "\t";
@@ -51,7 +56,7 @@
       }
       {
         name = "cpp";
-        formatter.command = "${config.home.homeDirectory}/.local/bin/42-formatter-helix";
+        formatter.command = "${config.home.homeDirectory}/.local/bin/42-formatter-helix %{buffer_name}";
         indent = {
           tab-width = 4;
           unit = "\t";

@@ -1,8 +1,13 @@
 #!/usr/bin/env sh
-file=$(
-    ps -p "${PPID}" -o "command=" \
-      | awk '{ print $NF }'
-  )
+
+# Old Hack Workaround Before Expansions
+# file=$(
+#     ps -p "${PPID}" -o "command=" \
+#       | awk '{ print $NF }'
+#   )
+
+file="$1"
+file=$(basename "$file")
 
 USER=kjullien MAIL=kjullien@student.42.fr header42 "$file" | c_formatter_42
 
