@@ -48,7 +48,8 @@
       }
       {
         name = "c";
-        formatter.command = "${config.home.homeDirectory}/.local/bin/42-formatter-helix %{buffer_name}";
+        formatter.command = "${config.home.homeDirectory}/.local/bin/42-formatter-helix";
+        formatter.args = [ "%{buffer_name}" ];
         indent = {
           tab-width = 4;
           unit = "\t";
@@ -56,7 +57,8 @@
       }
       {
         name = "cpp";
-        formatter.command = "${config.home.homeDirectory}/.local/bin/42-formatter-helix %{buffer_name}";
+        formatter.command = "${config.home.homeDirectory}/.local/bin/42-formatter-helix";
+        formatter.args = [ "%{buffer_name}" ];
         indent = {
           tab-width = 4;
           unit = "\t";

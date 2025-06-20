@@ -1,6 +1,9 @@
 #!/usr/bin/env sh
 
-# Old Hack Workaround Before Expansions
+# Gets file contents from /dev/stdin
+# Outputs results to /dev/stdout
+
+# Old Hack Workaround Before Expansions Was a Thing (currently need latest helix from master)
 # file=$(
 #     ps -p "${PPID}" -o "command=" \
 #       | awk '{ print $NF }'
@@ -9,6 +12,4 @@
 file="$1"
 file=$(basename "$file")
 
-# USER=kjullien MAIL=kjullien@student.42.fr header42 "$file" | c_formatter_42
-echo "$file"
-
+USER=kjullien MAIL=kjullien@student.42.fr header42 "$file" | c_formatter_42
