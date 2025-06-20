@@ -61,6 +61,7 @@
       hyprland-plugins,
       tidalcycles-nix,
       musnix,
+      helix-master,
     }@inputs:
     let
       mkSystem =
