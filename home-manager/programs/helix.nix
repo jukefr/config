@@ -20,7 +20,7 @@
           enable = true;
         };
         file-picker = {
-          git-ignore = false;
+          git-ignore = true;
           hidden = false;
         };
         inline-diagnostics = {

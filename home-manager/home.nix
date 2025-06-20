@@ -286,6 +286,9 @@ in
     ".cache/ags/hyprpanel/options.json" = lib.mkIf isGui {
       source = "${config-colors.colors}/colors-hyprpanel.json";
     };
+    ".cache/wal/colors.json" = lib.mkIf isGui {
+      source = "${config-colors.colors}/colors.json";
+    };
     ".Xresources" = {
       source = "${config-colors.colors}/colors.Xresources";
     };

@@ -31,6 +31,11 @@ lib.mkIf isGui {
           ]
         else if hostname == "nixos-vm" then
           [ "Virtual-1,1920x1080@59.95,0x0,1" ]
+        else if hostname == "nixos-thinkpad" then
+          [
+            "DP-1,2560x1440@59.95,0x-1440,1"
+            "eDP-1,1366x768@60,597x0,1"
+          ]
         else
           [ ];
 
