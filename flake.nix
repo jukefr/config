@@ -39,6 +39,9 @@
 
     musnix.url = "github:musnix/musnix";
     musnix.inputs.nixpkgs.follows = "nixpkgs";
+
+    helix-master.url = "github:helix-editor/helix/master";
+    helix-master.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
