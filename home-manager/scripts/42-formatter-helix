@@ -9,5 +9,6 @@
 file="$1"
 file=$(basename "$file")
 
-USER=kjullien MAIL=kjullien@student.42.fr header42 "$file" | c_formatter_42
+# USER=kjullien MAIL=kjullien@student.42.fr header42 "$file" | c_formatter_42
+echo "$file"
 
