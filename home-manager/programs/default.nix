@@ -44,6 +44,7 @@
         config
         lib
         pkgs
+        inputs
         ;
     })
     (import ./btop.nix {

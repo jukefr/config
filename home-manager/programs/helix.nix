@@ -1,8 +1,9 @@
-{ pkgs, config, ... }:
+{ pkgs, config, inputs, ... }:
 
 {
   programs.helix = {
     enable = true;
+    package = inputs.helix-master.packages.${pkgs.system}.default;
     settings = {
       theme = "base16_default";
       editor = {
