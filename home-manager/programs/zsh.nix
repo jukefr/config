@@ -42,7 +42,10 @@
         if [ ! -z ''${IN_NIX_SHELL+x} ]; then 
           echo "[ nix-shell]";
         fi
-      }
+        if [ ! -z ''${CONTAINER_ID+x} ]; then 
+          echo "[ $CONTAINER_ID]";
+        fi
+       }
       PROMPT="\$(in_nix_shell)$PROMPT"
     '';
 
