@@ -14,6 +14,14 @@ images=(
     "$HOME/.config/hypr/revy/10.png"
     "$HOME/.config/hypr/revy/11.png"
     "$HOME/.config/hypr/revy/12.png"
+    "$HOME/.config/hypr/revy/13.png"
+    "$HOME/.config/hypr/revy/14.png"
+    "$HOME/.config/hypr/revy/15.png"
+    "$HOME/.config/hypr/revy/16.png"
+    "$HOME/.config/hypr/revy/17.png"
+    "$HOME/.config/hypr/revy/18.png"
+    "$HOME/.config/hypr/revy/19.png"
+    "$HOME/.config/hypr/revy/20.png"
 )
  
 # Counter file to remember position, change path if necessary
