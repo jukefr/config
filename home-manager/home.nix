@@ -251,10 +251,6 @@ in
       source = ./scripts;
       recursive = true;
     };
-    ".config/hypr/revy" = {
-      source = ./scripts/revy;
-      recursive = true;
-    };
     ".vimrc" = {
       source = ./configs/vimrc;
     };
