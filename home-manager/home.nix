@@ -132,7 +132,7 @@ let
     pamixer # PulseAudio CLI
     gvfs
     ueberzugpp
-    nerdfonts
+    nerd-fonts.comic-shanns-mono
     alacritty
     pavucontrol
     hyprpanel
