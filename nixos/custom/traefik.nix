@@ -19,19 +19,24 @@ in
       api = {
         dashboard = true;
         debug = false;
+        insecure = false;
       };
 
       entryPoints = {
-        web = {
+        http = {
           address = ":80";
-          http.redirections.entrypoint = {
-            to = "websecure";
-            scheme = "https";
-            permanent = true;
+          http = {
+            encodeQuerySemicolons = true;
+            http2.maxConcurrentStreams = 250;
           };
         };
-        websecure = {
+        https = {
           address = ":443";
+          http = {
+            encodeQuerySemicolons = true;
+            http2.maxConcurrentStreams = 250;
+            http3 = { };
+          };
         };
       };
 
@@ -39,7 +44,7 @@ in
         docker = {
           endpoint = "unix:///var/run/docker.sock";
           exposedByDefault = false;
-          network = "traefik";
+          network = "coolify";
         };
         file = {
           filename = "/etc/traefik/dynamic/config.toml";
@@ -50,7 +55,11 @@ in
       certificatesResolvers.letsencrypt.acme = {
         email = "acme@juke.fr";
         storage = "/var/lib/traefik/acme.json";
-        httpChallenge.entryPoint = "web";
+        httpChallenge.entryPoint = "http";
+      };
+
+      ping = {
+        entryPoint = "http";
       };
 
       log = {
@@ -80,7 +89,7 @@ in
         traefik-dashboard = {
           rule = "Host(`traefik.9029927.xyz`)";
           service = "api@internal";
-          tls.certResolver = "letsencrypt";
+          entryPoints = [ "http" ];
         };
         coolify = {
           rule = "Host(`coolify.9029927.xyz`)";
