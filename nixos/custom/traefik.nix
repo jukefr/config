@@ -82,12 +82,23 @@ in
           service = "api@internal";
           tls.certResolver = "letsencrypt";
         };
+        coolify = {
+          rule = "Host(`coolify.9029927.xyz`)";
+          service = "coolify";
+          tls.certResolver = "letsencrypt";
+          middlewares = [ "coolify-headers" ];
+        };
       };
 
       http.services = {
         headscale = {
           loadBalancer.servers = [
             { url = "http://127.0.0.1:8085"; }
+          ];
+        };
+        coolify = {
+          loadBalancer.servers = [
+            { url = "http://127.0.0.1:8000"; }
           ];
         };
       };
@@ -97,6 +108,12 @@ in
           headers.customRequestHeaders = {
             X-Forwarded-Proto = "https";
             X-Forwarded-Host = "headscale.${domain}";
+          };
+        };
+        coolify-headers = {
+          headers.customRequestHeaders = {
+            X-Forwarded-Proto = "https";
+            X-Forwarded-Host = "coolify.9029927.xyz";
           };
         };
       };
