@@ -82,11 +82,11 @@ in
           tls.certResolver = "letsencrypt";
           middlewares = [ "headscale-headers" ];
         };
-        traefik-dashboard = {
-          rule = "Host(`traefik.9029927.xyz`)";
-          service = "api@internal";
-          entryPoints = [ "http" ];
-        };
+        # traefik-dashboard = {
+        #   rule = "Host(`traefik.9029927.xyz`)";
+        #   service = "api@internal";
+        #   entryPoints = [ "https" ];
+        # };
         coolify = {
           rule = "Host(`coolify.9029927.xyz`)";
           service = "coolify";
