@@ -48,7 +48,7 @@ in
       };
 
       certificatesResolvers.letsencrypt.acme = {
-        email = "acme@${domain}";
+        email = "acme@juke.fr";
         storage = "/var/lib/traefik/acme.json";
         httpChallenge.entryPoint = "web";
       };
@@ -78,7 +78,7 @@ in
           middlewares = [ "headscale-headers" ];
         };
         traefik-dashboard = {
-          rule = "Host(`traefik.${domain}`)";
+          rule = "Host(`traefik.9029927.xyz`)";
           service = "api@internal";
           tls.certResolver = "letsencrypt";
         };
