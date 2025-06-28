@@ -175,15 +175,15 @@
   programs.virt-manager.enable = true;
 
   # Docker
-  # virtualisation.docker.enable = true;
+  virtualisation.docker.enable = true;
 
   # Podman
-  virtualisation.containers.enable = true;
-  virtualisation.podman = {
-    enable = true;
-    dockerCompat = true;
-    defaultNetwork.settings.dns_enabled = true;
-  };
+  # virtualisation.containers.enable = true;
+  # virtualisation.podman = {
+    # enable = true;
+    # dockerCompat = true;
+    # defaultNetwork.settings.dns_enabled = true;
+  # };
 
   # Virtualbox
   # virtualisation.virtualbox.host.enable = true;
