@@ -124,6 +124,16 @@
           system
           ;
       })
+      (import ./custom/traefik.nix {
+        inherit
+          config
+          pkgs
+          lib
+          hostname
+          username
+          system
+          ;
+      })
       (import ./custom/minecraft.nix {
         inherit
           config

@@ -46,30 +46,14 @@ in
         };
       };
     };
-
-    nginx = {
-      enable = true;
-      virtualHosts."headscale.${domain}" = {
-        forceSSL = true;
-        enableACME = true;
-        locations = {
-          "/" = {
-            proxyPass = "http://localhost:${toString config.services.headscale.port}";
-            proxyWebsockets = true;
-          };
-          "/metrics" = {
-            proxyPass = "http://${config.services.headscale.settings.metrics_listen_addr}/metrics";
-          };
-        };
-      };
-    };
   };
 
   networking.firewall.allowedUDPPorts = [ derpPort ];
-  networking.firewall.allowedTCPPorts = [
-    80
-    443
-  ];
+  # Note: Ports 80 and 443 will be handled by Traefik container
+  # networking.firewall.allowedTCPPorts = [
+  #   80
+  #   443
+  # ];
 
   environment.systemPackages = [ config.services.headscale.package ];
 }
