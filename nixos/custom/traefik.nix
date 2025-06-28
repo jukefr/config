@@ -25,18 +25,14 @@ in
       entryPoints = {
         http = {
           address = ":80";
-          http = {
-            encodeQuerySemicolons = true;
-            http2.maxConcurrentStreams = 250;
-          };
+          http.encodeQuerySemicolons = true;
+          # http.http2.maxConcurrentStreams = 250;
         };
         https = {
           address = ":443";
-          http = {
-            encodeQuerySemicolons = true;
-            http2.maxConcurrentStreams = 250;
-            http3 = { };
-          };
+          http.encodeQuerySemicolons = true;
+          # http.http2.maxConcurrentStreams = 250;
+          # http.http3 = { };
         };
       };
 
