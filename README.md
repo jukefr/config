@@ -3,6 +3,7 @@ my nixos and home-manager config
 
 ![NixOS](https://img.shields.io/badge/NixOS-Flake-5277C3?style=flat-square&logo=nixos&logoColor=white)
 ![Linux](https://img.shields.io/badge/Home%20Manager-2D333B?style=flat-square)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)](https://github.com/jukefr/config/blob/main/LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/cmoswipe)
 
 ## 1. Clone and enter directory
